@@ -1,6 +1,6 @@
 {
  "generated": "2026-11-28",
- "checkedAt": "2026-11-28T12:20:02Z",
+ "checkedAt": "2026-11-28T17:13:21Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -20,16 +20,8 @@
    "LABEL_AVAILABLE": 2,
    "LABEL_VERIFIED": 78
   },
-  "alerts": 15,
-  "transitions": [
-   {
-    "id": "FDA:welgemda",
-    "drug": "Welgemda",
-    "from": "AWAITING_USPI",
-    "to": "LABEL_VERIFIED",
-    "note": "USPI verified: set ID 50260739-5e9d-4a53-b245-6ca348d49fbf, label version 3 of 2026-11-25"
-   }
-  ],
+  "alerts": 16,
+  "transitions": [],
   "closed": [],
   "retracted": []
  },
@@ -37,6 +29,13 @@
   {
    "id": "FDA:wilserdly",
    "drug": "Wilserdly",
+   "jurisdiction": "FDA",
+   "status": "LABEL_VERIFIED",
+   "message": "openFDA no longer returns the verified label — check DailyMed"
+  },
+  {
+   "id": "FDA:welgemda",
+   "drug": "Welgemda",
    "jurisdiction": "FDA",
    "status": "LABEL_VERIFIED",
    "message": "openFDA no longer returns the verified label — check DailyMed"
@@ -300,7 +299,8 @@
     "sha256": "d0fd3e9d4666cd72b9f65556b9d9b8984d260ad07d984f1f792d2fde28378cc9",
     "indications": "1 INDICATIONS AND USAGE WELGEMDA is indicated for the treatment of limb-girdle muscular dystrophy type 2I/R9 (LGMD2I/R9) in adult and pediatric patients weighing at least 30 kg. WELGEMDA is indicated for the treatment of limb-girdle muscular dystrophy type 2I/R9 (LGMD2I/R9) in adult and pediatric patients weighing at least 30 kg. ( 1 )",
     "note": "label read from DailyMed; openFDA does not serve this SPL yet"
-   }
+   },
+   "alert": "openFDA no longer returns the verified label — check DailyMed"
   },
   {
    "id": "FDA:livsayis",
