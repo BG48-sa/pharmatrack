@@ -1,7 +1,7 @@
 {
- "updated": "09/28/2026",
+ "updated": "11/03/2026",
  "source": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/list-fda-authorized-companion-diagnostic-devices-in-vitro-and-imaging-tools",
- "extracted": "2026-10-21",
+ "extracted": "2026-11-30",
  "columns": [
   "Diagnostic Name (Manufacturer)",
   "Indication - Sample Type",
@@ -280,6 +280,14 @@
    "EGFR (HER1)",
    "EGFR (HER1) protein expression",
    "P030044/S002\n(09/27/2006)"
+  ],
+  [
+   "Elecsys HBsAg II quant II RxDx (Roche Diagnostics)",
+   "Chronic Hepatitis B Virus (HBV) Infection – Serum and Plasma",
+   "HIBSAGO (bepirovirsen) NDA 221276",
+   "Hepatitis B Surface Antigen (HBsAg)",
+   "Antigens of the Hepatitis B Virus (HBV)",
+   "DEN260027\n(10/20/2026)"
   ],
   [
    "FerriScan (Resonance Health Analysis Services Pty Ltd)",
@@ -1139,11 +1147,27 @@
   ],
   [
    "OncoMate MSI Dx Analysis System (Promega Corporation)",
+   "Solid Tumors - Tissue",
+   "Keytruda (pembrolizumab) BLA 125514",
+   "MSI-High",
+   "Microsatellite instability-High (MSI-H)",
+   "P250046\n(09/15/2026)"
+  ],
+  [
+   "OncoMate MSI Dx Analysis System (Promega Corporation)",
    "Endometrial Carcinoma (EC) – Tissue",
    "Keytruda (pembrolizumab) BLA 125514 in combination with Lenvima (lenvatinib) NDA 206947",
    "Microsatellite stable/MSS (Not MSI-High)",
    "MSS (Not Microsatellite instability high/not MSI-H)",
    "P240026\n(11/05/2025)"
+  ],
+  [
+   "Oncomine Dx Express Test (Life Technologies Corporation)",
+   "Non-Small Cell Lung Cancer (NSCLC) - Tissue",
+   "HYRNUO (sevabertinib) NDA 219972",
+   "ERBB2 (HER2)",
+   "ERBB2/HER2 Activating mutations (SNVs in exons 18-21 within the tyrosine kinase domain and exon 20 insertions)",
+   "P240040/S005\n(09/09/2026)"
   ],
   [
    "Oncomine Dx Express Test (Life Technologies Corporation)",
@@ -1462,7 +1486,7 @@
    "Synovial sarcoma – Whole blood",
    "Tecelra (afamitresgene autoleucel) - BLA 125789",
    "HLA",
-   "Eligible alleles: HLA-A*02:01, HLA-A*02:02, HLA-A*02:03 or HLA-A*02:06 and their P-group alleles. Exclusion alleles: HLA-A*02:05 and its P-group alleles.",
+   "Eligible alleles: HLA-A*02:01, HLA-A*02:02, HLA-A*02:03 or HLA-A*02:06 and their P-group alleles.\nExclusion alleles: HLA-A*02:05 and its P-group alleles.",
    "BK241074\n(08/01/2024)"
   ],
   [

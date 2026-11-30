@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { NovelApproval, DrugDetailData } from '../types';
 import { getNovelYears, getNovelApprovals, filterNovel, novelSourceUrl } from '../services/novelApprovals';
-import { Sparkles, Activity, ExternalLink, Info, Search, ChevronRight } from 'lucide-react';
+import { getDataFreshness } from '../services/liveData';
+import { Sparkles, Activity, ExternalLink, Info, Search, ChevronRight, AlertTriangle } from 'lucide-react';
 
 interface NovelListProps {
   query: string;
@@ -20,6 +21,12 @@ const NovelList: React.FC<NovelListProps> = ({ query, onSelect }) => {
 
   const all = useMemo(() => getNovelApprovals(year), [year]);
   const entries = useMemo(() => filterNovel(all, query), [all, query]);
+
+  // The roster is a manual snapshot of the FDA page. When the data release's
+  // watchdog says FDA has approved novel drugs this snapshot does not list yet,
+  // say so on the current year instead of presenting "latest <date>" as current.
+  const roster = getDataFreshness()?.sources?.fda_novel_roster;
+  const behind = year === years[0] && roster?.status === 'STALE' ? roster : null;
 
   const yearTabClass = (active: boolean) =>
     `flex-1 py-1.5 text-sm font-semibold rounded-lg transition-colors ${
@@ -59,6 +66,19 @@ const NovelList: React.FC<NovelListProps> = ({ query, onSelect }) => {
         </span>
       </div>
 
+      {behind && (
+        <div className="flex items-start text-[11px] text-amber-800 leading-relaxed mb-3 bg-amber-50 border border-amber-200 rounded-lg p-2">
+          <AlertTriangle size={13} className="mr-1.5 mt-0.5 text-amber-600 shrink-0" />
+          <span>
+            This list may be behind FDA's page
+            {behind.missing
+              ? `: ${behind.missing} newer FDA approval${behind.missing === 1 ? ' is' : 's are'} not in it yet${behind.newestMissing ? ` (newest ${formatPretty(behind.newestMissing)})` : ''}`
+              : ''}
+            . The US tab already shows recent approvals; FDA's own list is linked below.
+          </span>
+        </div>
+      )}
+
       {entries.length === 0 ? (
         <div className="text-center py-12 px-6">
           <div className="bg-slate-100 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3">
@@ -73,7 +93,7 @@ const NovelList: React.FC<NovelListProps> = ({ query, onSelect }) => {
           <p className="text-slate-400 text-xs font-semibold mb-3">
             {entries.length} drug{entries.length === 1 ? '' : 's'}
             {query ? ` matching “${query}”` : ` approved in ${year}`}
-            {!query && all.length > 0 && ` · latest ${formatPretty(all[0].approvalDate)}`}
+            {!query && all.length > 0 && ` · ${behind ? 'list as of' : 'latest'} ${formatPretty(all[0].approvalDate)}`}
           </p>
           <div className="space-y-3">
             {entries.map((e: NovelApproval) => (

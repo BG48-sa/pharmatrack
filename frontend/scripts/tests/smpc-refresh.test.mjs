@@ -16,7 +16,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, chmodSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, chmodSync, rmSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -108,7 +108,7 @@ if (flag('-o')) fs.writeFileSync(flag('-o'), code === '200' ? fs.readFileSync(cf
 process.stdout.write(code);
 `;
 
-function world({ unchecked = [...CARRIED, 'm0502'], headOffset = 0 } = {}) {
+function world({ unchecked = [...CARRIED, 'm0502'], headOffset = 0, uncheckedWhy } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'smpc-refresh-'));
   const bin = join(root, 'bin');
   for (const d of ['smpc-data', '.smpc-cache', 'bin']) mkdirSync(join(root, d));
@@ -132,7 +132,7 @@ function world({ unchecked = [...CARRIED, 'm0502'], headOffset = 0 } = {}) {
   rows.push({ type: 'product-information', ema_product_number: 'EMEA/H/C/105000', last_updated_date: UPDATED, document_url: pi(NEW) });
   writeFileSync(join(root, 'ema-medicines.json'), JSON.stringify({ authorised }));
   writeFileSync(join(root, '.smpc-cache', 'epar-documents.json'), JSON.stringify({ meta: { timestamp: '2026-11-23T05:48:57Z' }, data: rows }));
-  writeFileSync(join(root, 'smpc-index.json'), JSON.stringify({ drugs: {}, unchecked, headOffset }));
+  writeFileSync(join(root, 'smpc-index.json'), JSON.stringify({ drugs: {}, unchecked, headOffset, ...(uncheckedWhy ? { uncheckedWhy } : {}) }));
 
   const log = join(root, 'requests.log');
   const cfgFile = join(root, 'fake-ema.json');
@@ -156,6 +156,9 @@ function world({ unchecked = [...CARRIED, 'm0502'], headOffset = 0 } = {}) {
       return JSON.parse(readFileSync(out, 'utf8'));
     },
     doc: (s) => JSON.parse(readFileSync(join(root, 'smpc-data', `${s}.json`), 'utf8')),
+    /** Age EMA's document list in the cache by `hours` (it is reused without a download only while < 6 h old). */
+    ageList(hours) { const f = join(root, '.smpc-cache', 'epar-documents.json'); const t = new Date(Date.now() - hours * 36e5); utimesSync(f, t, t); },
+    dropList: () => rmSync(join(root, '.smpc-cache', 'epar-documents.json')),
     snapshot: () => Object.fromEntries(readdirSync(join(root, 'smpc-data')).map((f) => [f.slice(0, -5), sha(readFileSync(join(root, 'smpc-data', f)))])),
     done: () => rmSync(root, { recursive: true, force: true }),
   };
@@ -233,8 +236,8 @@ test('EMA refuses only the optional checks: every changed label is fetched, the 
     assert.equal(inc.changed, 0, 'zero EMA-confirmed changes awaiting ingestion');
     assert.match(inc.reason, /blocking/);
     assert.deepEqual([inc.carry, inc.unlisted, inc.sample, inc.sampleSize], [2, 1, 8, 8]);
-    assert.deepEqual(run1.index.uncheckedWhy.m0900, { code: '429', plan: 'carry' });
-    assert.deepEqual(run1.index.uncheckedWhy.m0008, { code: 'suspended', plan: 'sample' });
+    assert.deepEqual(run1.index.uncheckedWhy.m0900, { code: '429', plan: 'carry', origin: 'sample' });
+    assert.deepEqual(run1.index.uncheckedWhy.m0008, { code: 'suspended', plan: 'sample', origin: 'sample' });
     assert.equal(run1.index.headOffset, 8);
     const d1 = w.drift();
     assert.deepEqual(d1.behind, []);
@@ -282,5 +285,67 @@ test('catch-up run (HEAD_SAMPLE=0): changed labels and backlog only, no new samp
     assert.deepEqual(requests, ['GET m0502', 'GET m0500', 'GET m0501', `GET ${NEW}`, 'HEAD m0900', 'HEAD m0901', `HEAD ${UNLISTED}`]);
     assert.equal(index.headOffset, 0, 'the rotation does not move');
     assert.equal(index.incomplete, undefined);
+  } finally { w.done(); }
+});
+
+// ─────────────── EMA's document list missing (26 and 30 Nov 2026) ───────────────
+
+const LIST = 'https://www.ema.europa.eu/en/documents/report/documents-output-epar_documents_json-report_en.json';
+
+test('no EMA document list and no last good copy: at most NOLIST_BUDGET direct checks, the rest recorded without a request', () => {
+  const w = world({ unchecked: [] });
+  try {
+    w.dropList();
+    const before = w.snapshot();
+    const { index, requests, out } = w.refresh({ HEAD: { '*': '200' }, GET: { '*': '200', [LIST]: '503' } }, { NOLIST_BUDGET: '5' });
+    assert.match(out, /checking 5 of 1010 stored labels directly/);
+    assert.equal(only(requests, 'HEAD').length, 5, 'not one HEAD per label (26.11.: 1,565 HEADs, all refused)');
+    assert.deepEqual(only(requests, 'GET').filter((s) => s !== LIST), [NEW], 'a medicine without an extract is still fetched');
+    const inc = index.incomplete;
+    assert.equal(inc.nolist, 1005);
+    assert.match(inc.reason, /no EMA document list/);
+    assert.deepEqual(index.uncheckedWhy.m0900, { code: 'nolist', plan: 'nolist', origin: 'unlisted' });
+    assert.equal(index.headOffset, 5, 'the next run without a list checks the next five');
+    sameExcept(before, w.snapshot(), []);
+    assert.ok(w.drift().incompleteProblem, 'a run without the list is a real gap');
+  } finally { w.done(); }
+});
+
+test('download fails but a last good list (30 h old) exists: it is used, the changed labels are fetched', () => {
+  const w = world({ unchecked: [] });
+  try {
+    w.ageList(30);
+    const { index, requests, out } = w.refresh({ HEAD: { '*': '200' }, GET: { '*': '200', [LIST]: '503' } });
+    assert.match(out, /using the last good EMA document list \(30 h old\)/);
+    assert.equal(index.emaListStale, true);
+    for (const s of CHANGED) assert.equal(w.doc(s).emaUpdated, UPDATED, `${s} fetched from the last good list`);
+    assert.equal(only(requests, 'HEAD').length, 11, 'the usual sample, not a full sweep');
+  } finally { w.done(); }
+});
+
+test('a list older than 96 h is not used as the fallback', () => {
+  const w = world({ unchecked: [] });
+  try {
+    w.ageList(100);
+    const { index } = w.refresh({ HEAD: { '*': '200' }, GET: { '*': '200', [LIST]: '503' } }, { NOLIST_BUDGET: '3' });
+    assert.equal(index.incomplete.nolist, 1007);
+  } finally { w.done(); }
+});
+
+test('the list is back after an outage: labels left unchecked only for want of the list are not sent to EMA again', () => {
+  // 30.11.2026: 1,534 labels left over from the outage of 26.11 were re-checked directly although the list was back.
+  const outage = Array.from({ length: 400 }, (_, i) => slug(i + 100));
+  const uncheckedWhy = Object.fromEntries(outage.map((s) => [s, { code: 'suspended', plan: 'carry' }]));   // as written on 30.11. (no origin)
+  uncheckedWhy.m0150 = { code: 'nolist', plan: 'nolist', origin: 'unlisted' };
+  uncheckedWhy.m0900 = { code: '429', plan: 'sample', origin: 'sample' };                                    // a refused cross-check: carried
+  const w = world({ unchecked: [...outage, 'm0900'], uncheckedWhy });
+  try {
+    const { index, requests } = w.refresh({ HEAD: { '*': '200' }, GET: { '*': '200' } });
+    const heads = only(requests, 'HEAD');
+    assert.ok(heads.includes('m0900'), 'the refused cross-check is carried');
+    assert.ok(!heads.some((s) => outage.includes(s) && !/^m000/.test(s)), 'no outage leftover is asked directly');
+    assert.equal(heads.length, 11, 'carried cross-check + unlisted + rotation of 9');
+    assert.equal(index.incomplete, undefined, 'EMA\'s list vouches for them: the run is complete');
+    assert.equal(w.drift().problems, 0);
   } finally { w.done(); }
 });

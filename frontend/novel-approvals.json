@@ -1,6 +1,76 @@
 {
   "2026": [
     {
+      "no": 57,
+      "brandName": "Ekitna",
+      "genericName": "bezuclastinib",
+      "approvalDate": "2026-11-24",
+      "indication": "To treat advanced gastrointestinal stromal tumors, in combination with sunitinib, in adults who have received prior treatment with imatinib"
+    },
+    {
+      "no": 56,
+      "brandName": "Welgemda",
+      "genericName": "ribitol",
+      "approvalDate": "2026-11-23",
+      "indication": "To treat limb-girdle muscular dystrophy type 2I/R9"
+    },
+    {
+      "no": 55,
+      "brandName": "Livsayis",
+      "genericName": "cemdisiran",
+      "approvalDate": "2026-11-18",
+      "indication": "To treat anti-acetylcholine receptor antibody-positive generalized myasthenia gravis"
+    },
+    {
+      "no": 54,
+      "brandName": "Infilbray",
+      "genericName": "venglustat",
+      "approvalDate": "2026-11-18",
+      "indication": "To treat the neurological symptoms of Type 3 Gaucher disease"
+    },
+    {
+      "no": 53,
+      "brandName": "Lembaz",
+      "genericName": "adrabetadex",
+      "approvalDate": "2026-11-17",
+      "indication": "To treat a severe form of Niemann-Pick disease type C"
+    },
+    {
+      "no": 52,
+      "brandName": "Nelkarmi",
+      "genericName": "neladalkib",
+      "approvalDate": "2026-11-17",
+      "indication": "To treat locally advanced or metastatic anaplastic lymphoma kinase-positive non-small cell lung cancer after certain previous therapies"
+    },
+    {
+      "no": 51,
+      "brandName": "Wilserdly",
+      "genericName": "giredestrant",
+      "approvalDate": "2026-11-16",
+      "indication": "To treat adults with estrogen receptor-positive, human epidermal growth factor receptor 2-negative, estrogen receptor 1-mutated locally advanced or metastatic breast cancer whose disease has recurred during or after endocrine-based adjuvant therapy, or has progressed on at least one endocrine-based regimen in the metastatic setting"
+    },
+    {
+      "no": 50,
+      "brandName": "Klygefa",
+      "genericName": "gefurulimab-gaks",
+      "approvalDate": "2026-11-13",
+      "indication": "To treat anti-acetylcholine receptor antibody-positive generalized myasthenia gravis"
+    },
+    {
+      "no": 49,
+      "brandName": "Pimjetmi",
+      "genericName": "pimicotinib",
+      "approvalDate": "2026-11-13",
+      "indication": "To treat adults with symptomatic tenosynovial giant cell tumors in whom surgical resection may cause worsening functional limitation or severe morbidity"
+    },
+    {
+      "no": 48,
+      "brandName": "Sunharbo",
+      "genericName": "asundexian",
+      "approvalDate": "2026-11-09",
+      "indication": "To reduce the risk of stroke in adults following a recent mild-to-moderate non-cardioembolic ischemic stroke or a high-risk transient ischemic attack"
+    },
+    {
       "no": 47,
       "brandName": "Hibsago",
       "genericName": "bepirovirsen",

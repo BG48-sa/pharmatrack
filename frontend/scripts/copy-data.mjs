@@ -125,7 +125,15 @@ if (existsSync(join(root, 'label-fingerprints.json'))) copyFileSync(join(root, '
   if (freshness) {
     copyFileSync(join(root, 'freshness.json'), join(outDir, 'freshness.json'));
     const fsources = {};
-    for (const [k, s] of Object.entries(freshness.sources || {})) fsources[k] = { status: s.status, sourceUpdatedAt: s.sourceUpdatedAt ?? null, ...(s.lag ? { lag: s.lag } : {}) };
+    // `missing` (manual FDA rosters): how many approvals the watchdog found on
+    // reachable mirrors that the snapshot lacks — the app says so on that tab
+    // instead of presenting the snapshot's newest date as current.
+    const missingOf = (s) => {
+      if (!Array.isArray(s.missing) || !s.missing.length) return {};
+      const newest = s.missing.map((m) => m?.date).filter(Boolean).sort().pop() || null;
+      return { missing: s.missing.length, newestMissing: newest };
+    };
+    for (const [k, s] of Object.entries(freshness.sources || {})) fsources[k] = { status: s.status, sourceUpdatedAt: s.sourceUpdatedAt ?? null, ...(s.lag ? { lag: s.lag } : {}), ...missingOf(s) };
     freshness = { checkedAt: freshness.checkedAt, status: freshness.status, currentThrough: freshness.currentThrough, sources: fsources };
   }
   let commit = process.env.GITHUB_SHA;

@@ -109,6 +109,30 @@ jobs:
       - name: Install pdftotext
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
 
+      # Last good EMA document list saved by the daily job (refresh-data.yml).
+      # ema-feed.mjs downloads a fresh one first and uses this copy only when
+      # that fails (at most 96 h old) — without any list every label would go
+      # to EMA's rate-limited PDF server (26.11.2026: 1,564 labels unchecked).
+      - name: Restore the last good EMA document list
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: /tmp/ema-list
+          key: ema-epar-list-none
+          restore-keys: ema-epar-list-
+      - name: Seed the extractor's cache with it
+        run: |
+          if [ -f /tmp/ema-list/epar-documents.json ]; then
+            mkdir -p frontend/scripts/smpc/.cache
+            cp /tmp/ema-list/epar-documents.json frontend/scripts/smpc/.cache/epar-documents.json
+            # the file's age decides whether it is reused (< 6 h) or only a fallback (<= 96 h):
+            # set it to the original download time, not the restore time
+            touch -d "$(cat /tmp/ema-list/fetched-at.txt)" frontend/scripts/smpc/.cache/epar-documents.json
+            echo "last good EMA document list downloaded $(cat /tmp/ema-list/fetched-at.txt)"
+          else
+            echo "no saved EMA document list"
+          fi
+
       - name: EU SmPC — refresh what changed at EMA
         run: |
           set -euo pipefail

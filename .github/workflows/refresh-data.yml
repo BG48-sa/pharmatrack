@@ -119,12 +119,26 @@ jobs:
           # PDFs (real URL + EMA's own date) — one ~28 MB download instead of a
           # HEAD request per EU medicine against EMA's rate-limited PDF server.
           # Optional: without it the script falls back to the HEAD probes.
-          curl -fsSL -A "Mozilla/5.0" --max-time 300 --retry 2 -o /tmp/epar-documents.json \
+          curl -fsSL -A "Mozilla/5.0" --max-time 300 --retry 4 --retry-delay 45 --retry-all-errors -o /tmp/epar-documents.json \
             "https://www.ema.europa.eu/en/documents/report/documents-output-epar_documents_json-report_en.json" \
             || { echo "WARN: EMA EPAR document list unavailable — HEAD probes instead"; rm -f /tmp/epar-documents.json; }
           feed=""; [ -f /tmp/epar-documents.json ] && feed="--ema-feed /tmp/epar-documents.json"
+          # Last good copy for the weekly label job (refresh-labels.yml restores
+          # it when its own download fails) — only a list that parses and is
+          # complete, so a truncated download never becomes the fallback.
+          if [ -f /tmp/epar-documents.json ] && python -c "import json,sys; j=json.load(open(sys.argv[1])); r=j if isinstance(j,list) else j.get('data'); sys.exit(0 if isinstance(r,list) and len(r)>=1000 else 1)" /tmp/epar-documents.json; then
+            mkdir -p /tmp/ema-list && cp -p /tmp/epar-documents.json /tmp/ema-list/epar-documents.json
+            date -u +%FT%TZ > /tmp/ema-list/fetched-at.txt
+          fi
           python frontend/scripts/label-reconciliation.py --probe --json frontend/pending-labels.json --md /tmp/labels.md $feed
           cat /tmp/labels.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the EMA document list as last good copy
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: /tmp/ema-list
+          key: ema-epar-list-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Warn when a label hand-over stays open
         if: steps.labels.outputs.alerts != '' && steps.labels.outputs.alerts != '0'
         run: echo "::warning::${{ steps.labels.outputs.alerts }} approval → label hand-over(s) open beyond their threshold — see the run summary (Approval → label reconciliation)"

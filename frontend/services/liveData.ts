@@ -149,7 +149,14 @@ export interface DataFreshness {
     usLabels?: string | null;
     pipelineRun?: string | null;
   };
-  sources?: Record<string, { status: 'OK' | 'STALE' | 'FAILED'; sourceUpdatedAt?: string | null; lag?: { behindDays: number; reference: string } }>;
+  sources?: Record<string, {
+    status: 'OK' | 'STALE' | 'FAILED';
+    sourceUpdatedAt?: string | null;
+    lag?: { behindDays: number; reference: string };
+    /** Manual rosters: approvals found on mirrors (Drugs@FDA, press releases) that the snapshot lacks. */
+    missing?: number;
+    newestMissing?: string | null;
+  }>;
 }
 export const getDataFreshness = (): DataFreshness | null => {
   const f = releaseManifest?.freshness;

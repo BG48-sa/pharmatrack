@@ -233,6 +233,7 @@ BM_GENES = {
     'Liver iron concentration imaging': ['LIC'], 'FGFR2': ['FGFR2'], 'FGFR3': ['FGFR3'], 'TMB': ['TMB'],
     'ACVR2A, BTBD7, DIDO1, MRE11, RYR3, SEC31A and SULF2': ['ACVR2A', 'BTBD7', 'DIDO1', 'MRE11', 'RYR3', 'SEC31A', 'SULF2'],
     'Antithrombin III': ['AT3', 'antithrombin'], 'KIT': ['KIT'], 'KMT2A': ['KMT2A'],
+    'Hepatitis B Surface Antigen (HBsAg)': ['HBsAg'],
     'Melanoma-associated antigen 4 (MAGE-A4)': ['MAGE-A4'], 't(9;21) Philadelphia chromosome': ['BCR-ABL1', 'Ph'],
     'AAVRh74var capsid neutralizing antibodies': ['AAVrh74'], 'AAVrh74': ['AAVrh74'],
     'PDGFRB': ['PDGFRB'], 'PDGFRA': ['PDGFRA'], 'POMC, PCSK1 and LEPR': ['POMC', 'PCSK1', 'LEPR'],

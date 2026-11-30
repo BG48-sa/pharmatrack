@@ -21,7 +21,14 @@
 //        independent cross-check HEAD_SAMPLE (default 100) further labels, in
 //        rotation, are asked directly for the PDF's Last-Modified, so the whole
 //        corpus is re-verified every few months even if the list missed a change.
-//        Without the list every label gets that HEAD check (the old sweep).
+//        Without the list (download failed after retries and no last good copy
+//        younger than 96 h, ema-feed.mjs) at most NOLIST_BUDGET (100) labels get
+//        that HEAD check, in rotation; the rest are recorded unchecked with code
+//        `nolist` and no request (26.11.2026 the old full sweep sent 1,565 HEADs,
+//        EMA refused them and nothing was checked). A label is carried into the
+//        next run as a direct check only when it was a refused rotating
+//        cross-check (uncheckedWhy.origin 'sample'); everything else is judged by
+//        EMA's list again once the list is back.
 //        Every other label is kept exactly as it is — a label never disappears
 //        because it was not checked; a run that stops early records the labels
 //        it did not reach (index.unchecked, carried into the next run) and marks
@@ -269,6 +276,19 @@ async function run() {
   const feedUpdated = new Map();                 // slug -> EMA list last_updated_date
   let feed = null, headOffset = 0, sampleSize = 0;
   const firstUp = new Set(prevIndex.unchecked || []); // labels a previous run did not reach
+  // Why a label was left unchecked last time ('sample' | 'unlisted' | 'feed' …).
+  // Only a refused rotating cross-check is carried into the next run as a direct
+  // check: a label that was asked directly only because EMA's list was missing
+  // (26.11.2026: 1,564 of them) is vouched for by the list once it is back — on
+  // 30.11. those 1,534 carried-over checks were sent to EMA anyway and refused.
+  const prevWhy = prevIndex.uncheckedWhy || {};
+  const originOf = (s) => prevWhy[s]?.origin || prevWhy[s]?.plan || null;
+  // No record at all (index from before uncheckedWhy): checked, as before.
+  const carryOk = (s) => firstUp.has(s) && (!prevWhy[s] || originOf(s) === 'sample');
+  // Without EMA's list, at most this many labels are asked directly per run (in
+  // rotation); the rest are recorded unchecked (code 'nolist') without a request.
+  const NOLIST_BUDGET = Math.max(0, parseInt(process.env.NOLIST_BUDGET ?? '100', 10) || 0);
+  let nolistSkipped = 0;
   if (changedOnly) {
     feed = loadFeed(CACHE, drugs);
     if (feed) for (const m of drugs) { const h = feed.lookup(m); if (h) { feedUpdated.set(slugOf(m), h.updated); if (h.url !== PI(slugOf(m))) feedUrl.set(slugOf(m), h.url); } }
@@ -278,21 +298,26 @@ async function run() {
     // Direct checks carried over from earlier runs come out of this run's
     // sample allowance: while a backlog is waiting the rotation pauses (and
     // resumes where it stopped) instead of adding 100 more every week.
-    const carried = stored.filter((s) => firstUp.has(s) && !changed.has(s) && feedUpdated.get(s)).length;
+    const carried = stored.filter((s) => carryOk(s) && !changed.has(s) && feedUpdated.get(s)).length;
     const freshN = feed ? Math.max(0, sampleN - carried) : Infinity;
-    const start = feed && stored.length ? (prevIndex.headOffset || 0) % stored.length : 0;
+    const start = stored.length ? (prevIndex.headOffset || 0) % stored.length : 0;
     const sample = new Set(freshN >= stored.length ? stored : [...stored, ...stored].slice(start, start + freshN));
-    headOffset = feed && stored.length ? (start + Math.min(freshN, stored.length)) % stored.length : 0;
+    // No list: the direct checks rotate through the corpus NOLIST_BUDGET at a time,
+    // labels a previous run did not reach first.
+    const nolistPick = feed ? null : new Set([...stored.filter((s) => firstUp.has(s)), ...[...stored, ...stored].slice(start, start + stored.length)].slice(0, NOLIST_BUDGET));
+    headOffset = stored.length ? (start + Math.min(feed ? freshN : NOLIST_BUDGET, stored.length)) % stored.length : 0;
     sampleSize = sample.size;
     for (const s of stored) {
       const u = feedUpdated.get(s);
-      plan.set(s, changed.has(s) ? 'feed' : (!u || sample.has(s) || firstUp.has(s)) ? 'head' : 'keep');
-      if (plan.get(s) === 'head') headKind.set(s, !u ? 'unlisted' : firstUp.has(s) ? 'carry' : 'sample');
+      if (!feed) { plan.set(s, nolistPick.has(s) ? 'head' : 'nolist'); if (nolistPick.has(s)) headKind.set(s, 'unlisted'); continue; }
+      plan.set(s, changed.has(s) ? 'feed' : (!u || sample.has(s) || carryOk(s)) ? 'head' : 'keep');
+      if (plan.get(s) === 'head') headKind.set(s, !u ? 'unlisted' : carryOk(s) ? 'carry' : 'sample');
     }
     const n = (k) => [...plan.values()].filter((v) => v === k).length;
     console.log(feed
       ? `EMA document list ${feed.timestamp || ''}: ${feed.found}/${drugs.length} medicines found; ${n('feed')} labels changed at EMA, ${n('head')} cross-checked directly (${carried} carried over, ${sampleSize} new from rotation #${start}), ${n('keep')} unchanged`
-      : `No EMA document list — checking all ${stored.length} stored labels directly`);
+      : `No EMA document list — checking ${nolistPick.size} of ${stored.length} stored labels directly (NOLIST_BUDGET), the rest wait for the list`);
+    if (feed?.stale) console.log('  (last good copy of the list — changes EMA published after its timestamp are picked up next run)');
   }
   // Order of work — EMA's request allowance goes to what matters most first:
   // 0 unchanged per EMA's list (no request at all), 1 labels EMA's list marks
@@ -302,11 +327,17 @@ async function run() {
   // carried over came first — 99 optional checks used up the allowance before
   // the 39 changed labels were tried.)
   const HEAD_RANK = { carry: 3, unlisted: 4, sample: 5 };
-  const rank = (m) => { const s = slugOf(m), p = plan.get(s); return p === 'keep' ? 0 : p === 'feed' ? 1 : !p ? 2 : HEAD_RANK[headKind.get(s)] ?? 5; };
+  const rank = (m) => { const s = slugOf(m), p = plan.get(s); return p === 'keep' || p === 'nolist' ? 0 : p === 'feed' ? 1 : !p ? 2 : HEAD_RANK[headKind.get(s)] ?? 5; };
   const queue = [...drugs].sort((a, b) => rank(a) - rank(b) || Number(firstUp.has(slugOf(b))) - Number(firstUp.has(slugOf(a))));
   const unchecked = [];                          // stored labels this run could not check
   const uncheckedWhy = {};                       // slug -> { code, plan }: HTTP status / timeout / budget / limit / abort, and the plan it was on
-  const noteUnchecked = (slug, code, kind) => { if (!unchecked.includes(slug)) unchecked.push(slug); uncheckedWhy[slug] = { code: String(code), plan: kind || plan.get(slug) || 'head' }; };
+  const noteUnchecked = (slug, code, kind) => {
+    if (!unchecked.includes(slug)) unchecked.push(slug);
+    const k = kind || plan.get(slug) || 'head';
+    // origin = why the label needed a check in the first place (a carried-over
+    // check keeps the origin of the run that first missed it).
+    uncheckedWhy[slug] = { code: String(code), plan: k, origin: k === 'carry' ? (originOf(slug) || 'sample') : k === 'nolist' ? 'unlisted' : k };
+  };
   const forgetUnchecked = (slug) => { const i = unchecked.indexOf(slug); if (i >= 0) unchecked.splice(i, 1); delete uncheckedWhy[slug]; };
   const headRetry = [], retried = new Set();     // HEAD checks EMA refused: retried once after a pause at the end of the run
   const HEAD_RETRY_PAUSE_MS = parseInt(process.env.HEAD_RETRY_PAUSE_MS || '60000', 10);
@@ -340,6 +371,7 @@ async function run() {
         if (prev) {
           const step = plan.get(slug) || 'head';
           if (step === 'keep') { unchanged++; keepExisting(slug, m); continue; } // EMA's list: not updated since our extract
+          if (step === 'nolist') { nolistSkipped++; keepExisting(slug, m); noteUnchecked(slug, 'nolist', 'nolist'); continue; } // no list, over the direct-check budget: no request
           if (!budgetSpent && Date.now() - startedAt > budgetMs) { budgetSpent = true; console.log(`\n⏱ time budget spent after ${done - 1} labels — the rest is kept unchecked until next week`); }
           if (fetched >= limit || budgetSpent) { keepExisting(slug, m); noteUnchecked(slug, fetched >= limit ? 'limit' : 'budget', step === 'head' ? headKind.get(slug) : step); continue; } // budget spent: not even checked this week
           if (step === 'feed') {
@@ -475,7 +507,7 @@ async function run() {
   // those labels stay listed exactly as they are and are checked first next run.
   for (const m of queue) {
     const slug = slugOf(m);
-    if (keepExisting(slug, m) && changedOnly && plan.get(slug) !== 'keep') noteUnchecked(slug, 'abort', plan.get(slug) === 'head' ? headKind.get(slug) : plan.get(slug));
+    if (keepExisting(slug, m) && changedOnly && plan.get(slug) !== 'keep') noteUnchecked(slug, plan.get(slug) === 'nolist' ? 'nolist' : 'abort', plan.get(slug) === 'head' ? headKind.get(slug) : plan.get(slug));
   }
   if (changedOnly) {
     const u = [...new Set(unchecked)];
@@ -486,19 +518,20 @@ async function run() {
     // is kept (they are "behind" in the drift report) — named, not hidden in `failed`.
     const downloadFailed = index.failed.filter((s) => index.failedWhy[s] === 'fetch' && existsSync(join(OUT_DIR, `${s}.json`)));
     if (downloadFailed.length) index.downloadFailed = downloadFailed;
-    if (aborted || budgetSpent || headSuspended || u.length) {
+    if (aborted || budgetSpent || headSuspended || nolistSkipped || u.length) {
       const kind = (k) => u.filter((s) => (uncheckedWhy[s]?.plan || '') === k).length;
       const codes = {}; for (const s of u) { const c = uncheckedWhy[s]?.code || '?'; codes[c] = (codes[c] || 0) + 1; }
       index.incomplete = {
-        reason: aborted ? 'EMA kept blocking requests' : budgetSpent ? 'time budget spent' : fetched >= limit ? 'download limit reached' : headSuspended ? 'EMA kept blocking direct checks, cross-check suspended' : 'some checks failed',
+        reason: aborted ? 'EMA kept blocking requests' : nolistSkipped ? `no EMA document list, direct checks limited to ${NOLIST_BUDGET}` : budgetSpent ? 'time budget spent' : fetched >= limit ? 'download limit reached' : headSuspended ? 'EMA kept blocking direct checks, cross-check suspended' : 'some checks failed',
         unchecked: u.length,
         changed: kind('feed'),                 // EMA's list says these changed and they were NOT fetched — a real gap
         sample: kind('sample'), sampleSize,    // rotating cross-check HEADs refused — EMA's list says these are unchanged
-        carry: kind('carry'), unlisted: kind('unlisted'),
+        carry: kind('carry'), unlisted: kind('unlisted'), nolist: kind('nolist'),
         repeat: repeat.length, codes,
       };
     }
-    if (feed) index.headOffset = headOffset;
+    index.headOffset = headOffset;
+    if (feed?.stale) index.emaListStale = true;
     if (feed?.timestamp) index.emaList = feed.timestamp;
   }
 

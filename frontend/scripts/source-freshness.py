@@ -290,6 +290,8 @@ def incomplete_gap(inc):
         why.append(f'run cut short ({inc.get("reason")})')
     if (inc.get('changed') or 0) > 0:
         why.append(f'{inc["changed"]} label(s) EMA marked as changed not fetched')
+    if (inc.get('nolist') or 0) > 0:
+        why.append(f'{inc["nolist"]} label(s) not checked: EMA document list unavailable')
     if (inc.get('repeat') or 0) > 0:
         why.append(f'{inc["repeat"]} label(s) unchecked two runs in a row')
     size = inc.get('sampleSize') or 0

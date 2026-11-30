@@ -99,6 +99,7 @@ const incompleteWhy = !inc ? [] : [
   legacy && 'no breakdown recorded',
   cutShort && `run cut short (${inc.reason})`,
   inc.changed > 0 && `${inc.changed} label(s) EMA marked as changed not fetched`,
+  inc.nolist > 0 && `${inc.nolist} label(s) not checked: EMA document list unavailable`,
   inc.repeat > 0 && `${inc.repeat} label(s) unchecked two runs in a row`,
   sampleShare > SAMPLE_FAIL_SHARE && `EMA refused ${inc.sample} of ${inc.sampleSize} cross-check HEADs`,
 ].filter(Boolean);
@@ -122,7 +123,7 @@ md.push(`**${problems ? `REVIEW NEEDED — ${problems} problem(s)` : 'OK — cor
 md.push('');
 const incompleteCell = !inc ? 'yes'
   : `no — ${inc.reason}: ${inc.unchecked} unchecked`
-    + (legacy ? '' : ` (changed at EMA: ${inc.changed}, cross-check sample: ${inc.sample} of ${inc.sampleSize}, carried over: ${inc.carry}, unlisted: ${inc.unlisted}, repeat: ${inc.repeat}${codes ? `; ${codes}` : ''})`)
+    + (legacy ? '' : ` (changed at EMA: ${inc.changed}, cross-check sample: ${inc.sample} of ${inc.sampleSize}, carried over: ${inc.carry}, unlisted: ${inc.unlisted}${inc.nolist ? `, no list: ${inc.nolist}` : ''}, repeat: ${inc.repeat}${codes ? `; ${codes}` : ''})`)
     + (incompleteProblem ? ` ⚠ ${incompleteWhy.join('; ')}` : " — EMA's list says these labels are unchanged: no gap, carried into the next run");
 md.push(`| check | count |\n|---|---|\n| labels behind EMA | ${behind.length} (over ${MAX_DAYS} days: ${behind.filter((x) => x.problem).length}) |\n| authorised medicines without a label | ${missing.length} (ingest failures: ${missing.filter((x) => x.known).length}, past tolerance: ${missing.filter((x) => x.problem).length}) |\n| labels of medicines no longer authorised | ${stale.length} |\n| labels not in EMA's list (not measurable) | ${notListed.length} |\n| downloads failed, old extract kept | ${downloadFailed.length ? downloadFailed.join(', ') : 0} |\n| last refresh complete | ${incompleteCell} |`);
 if (behind.length) {

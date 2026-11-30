@@ -8,7 +8,7 @@
 //   * whether EMA has updated it since our extract was made.
 // Used by extract-all.mjs (weekly changed-only refresh) and drift-report.mjs.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, mkdirSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const FEED_URL =
@@ -25,23 +25,43 @@ export const slugOf = (m) => ((m.url || '').split('/EPAR/')[1]?.trim() || '').re
  * Downloads (or reuses a copy younger than 6 h in cacheDir) and indexes the
  * list. Returns { lookup(m) → {url, updated} | null, timestamp, size } or null
  * when the list is unavailable or implausible — callers then fall back to
- * asking EMA's PDF server directly.
+ * asking EMA's PDF server directly (within a budget). `stale` = the last good
+ * copy was used because today's download failed.
  */
 export function loadFeed(cacheDir, medicines = []) {
   mkdirSync(cacheDir, { recursive: true });
   const file = join(cacheDir, 'epar-documents.json');
-  const fresh = existsSync(file) && Date.now() - statSync(file).mtimeMs < 6 * 36e5;
-  if (!fresh) {
+  const ageH = (f) => (existsSync(f) ? (Date.now() - statSync(f).mtimeMs) / 36e5 : Infinity);
+  // 26.11.2026: one failed download of this list sent every one of 1,565 labels
+  // to a direct check, EMA refused them (429) and the whole corpus stayed
+  // unchecked. So: retry with pauses, download to a temporary file (a failed
+  // transfer never destroys the last good copy), validate it, and fall back to
+  // the last good copy while it is at most LAST_GOOD_MAX_H old. An older list
+  // is still correct about everything up to its own clock; changes after it
+  // are picked up by the next run.
+  const LAST_GOOD_MAX_H = parseFloat(process.env.EMA_LIST_MAX_AGE_H || '96');
+  const parse = (f) => {
+    try { const j = JSON.parse(readFileSync(f, 'utf8')); const rows = Array.isArray(j) ? j : j.data; return Array.isArray(rows) ? { rows, meta: j.meta || {} } : null; } catch { return null; }
+  };
+  let got = null, stale = false;
+  if (ageH(file) < 6) got = parse(file);
+  if (!got) {
+    const tmp = `${file}.download`;
     try {
-      execFileSync('curl', ['-fsSL', '-A', 'Mozilla/5.0', '--max-time', '300', '--retry', '2', '-o', file, FEED_URL], { stdio: 'ignore' });
+      execFileSync('curl', ['-fsSL', '-A', 'Mozilla/5.0', '--max-time', '300', '--retry', '4', '--retry-delay', '45', '--retry-all-errors', '-o', tmp, FEED_URL], { stdio: 'ignore' });
+      got = parse(tmp);
+      if (got && got.rows.length >= 1000) renameSync(tmp, file); else { got = null; console.log('WARN: EMA EPAR document list download unreadable'); }
     } catch {
-      console.log('WARN: EMA EPAR document list unavailable — falling back to per-label checks');
-      return null;
+      console.log('WARN: EMA EPAR document list unavailable after retries');
+    }
+    rmSync(tmp, { force: true });
+    if (!got && ageH(file) <= LAST_GOOD_MAX_H) {
+      got = parse(file);
+      if (got) { stale = true; console.log(`WARN: using the last good EMA document list (${Math.round(ageH(file))} h old)`); }
     }
   }
-  let rows, meta;
-  try { const j = JSON.parse(readFileSync(file, 'utf8')); rows = Array.isArray(j) ? j : j.data; meta = j.meta || {}; } catch { rows = null; }
-  if (!Array.isArray(rows)) { console.log('WARN: EMA EPAR document list unreadable — falling back to per-label checks'); return null; }
+  if (!got) { console.log('WARN: no usable EMA EPAR document list — direct checks are limited to the fallback budget'); return null; }
+  const { rows, meta } = got;
 
   const byNum = new Map(), bySlug = new Map();
   for (const r of rows) {
@@ -62,7 +82,7 @@ export function loadFeed(cacheDir, medicines = []) {
     console.log(`WARN: EMA EPAR document list implausible (${bySlug.size} labels, ${found}/${medicines.length} medicines found) — falling back to per-label checks`);
     return null;
   }
-  return { lookup, timestamp: meta.timestamp || null, size: bySlug.size, found };
+  return { lookup, timestamp: meta.timestamp || null, size: bySlug.size, found, stale };
 }
 
 /**
