@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-30T10:23:49Z",
+ "checkedAt": "2026-11-30T15:41:32Z",
  "status": "STALE",
  "probed": true,
  "currentThrough": {
@@ -8,7 +8,7 @@
   "usApprovals": "2026-11-27",
   "usApprovalsAnnounced": "2026-11-24",
   "usLabels": "2026-11-30",
-  "pipelineRun": "2026-11-30T10:23:49Z"
+  "pipelineRun": "2026-11-30T15:41:32Z"
  },
  "sources": {
   "ema_medicines_report": {
@@ -20,8 +20,8 @@
    "sha256": "182f5dd01eff069f53ab0801163284a71ef2392588b232d2ee87d465bc3ff175",
    "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
    "sourceUpdatedAt": "2026-11-30",
-   "sourceAgeDays": 0.43,
-   "fetchedAt": "2026-11-30T10:22:01+00:00",
+   "sourceAgeDays": 0.65,
+   "fetchedAt": "2026-11-30T15:39:38+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
     "value": "2026-11-30T05:00:55Z",
@@ -36,7 +36,7 @@
    "count": 45,
    "sha256": "8a419bb2ab853d2f9e9a4283e0226ccf681241ea4c810f3b86d5089ea87e8aec",
    "sourceUpdatedAt": null,
-   "fetchedAt": "2026-11-30T10:22:02+00:00",
+   "fetchedAt": "2026-11-30T15:39:40+00:00",
    "fetchedAgeDays": 0.0,
    "notes": []
   },
@@ -61,7 +61,7 @@
     }
    },
    "sourceUpdatedAt": "2026-11-30T05:49:23Z",
-   "sourceAgeDays": 0.19,
+   "sourceAgeDays": 0.41,
    "fetchedAt": "2026-11-30",
    "probe": {
     "value": "2026-11-30T04:45:07Z",
@@ -81,8 +81,8 @@
    "sha256": "39364a4a68910251c5c0721d267fe3dda09e9909d17ee9574ccd427f52f72df8",
    "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251130+TO+20261207]",
    "sourceUpdatedAt": "2026-11-27",
-   "sourceAgeDays": 3.43,
-   "fetchedAt": "2026-11-30T10:22:10+00:00",
+   "sourceAgeDays": 3.65,
+   "fetchedAt": "2026-11-30T15:39:45+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
     "value": "2026-11-27",
@@ -99,7 +99,7 @@
    "url": "https://api.fda.gov/drug/label.json",
    "sourceUpdatedAt": "2026-11-30",
    "fetchedAt": "2026-11-30",
-   "sourceAgeDays": 0.43,
+   "sourceAgeDays": 0.65,
    "probe": {
     "value": "2026-11-27",
     "kind": "meta.last_updated"
@@ -109,67 +109,13 @@
   "fda_novel_roster": {
    "name": "FDA CDER novel drug approvals (roster)",
    "cadence": "FDA: within days of each approval; manual xlsx export",
-   "status": "STALE",
-   "count": 93,
+   "status": "OK",
+   "count": 103,
    "fetchedAt": null,
-   "sourceUpdatedAt": "2026-10-20",
-   "sourceAgeDays": 41.43,
-   "missing": [
-    {
-     "name": "Ekitna (bezuclastinib)",
-     "date": "2026-11-24",
-     "via": "Drugs@FDA TYPE 1"
-    },
-    {
-     "name": "Wilserdly (giredestrant)",
-     "date": "2026-11-23",
-     "via": "Drugs@FDA TYPE 1"
-    },
-    {
-     "name": "Welgemda (ribitol)",
-     "date": "2026-11-23",
-     "via": "Drugs@FDA TYPE 1"
-    },
-    {
-     "name": "Livsayis (cemdisiran)",
-     "date": "2026-11-18",
-     "via": "Drugs@FDA TYPE 1"
-    },
-    {
-     "name": "Infilbray (venglustat)",
-     "date": "2026-11-18",
-     "via": "Drugs@FDA TYPE 1"
-    },
-    {
-     "name": "Lembaz (adrabetadex)",
-     "date": "2026-11-17",
-     "via": "Drugs@FDA TYPE 1"
-    },
-    {
-     "name": "Nelkarmi (neladalkib)",
-     "date": "2026-11-17",
-     "via": "Drugs@FDA TYPE 1"
-    },
-    {
-     "name": "Klygefa (gefurulimab-gaks)",
-     "date": "2026-11-13",
-     "via": "Drugs@FDA TYPE 1"
-    },
-    {
-     "name": "Pimjetmi (pimicotinib)",
-     "date": "2026-11-10",
-     "via": "Drugs@FDA TYPE 1"
-    },
-    {
-     "name": "Sunharbo (asundexian)",
-     "date": "2026-11-09",
-     "via": "Drugs@FDA TYPE 1"
-    }
-   ],
-   "notes": [
-    "10 FDA approval(s) not in the roster, oldest 21 d ago: Ekitna (bezuclastinib) (2026-11-24, Drugs@FDA TYPE 1), Wilserdly (giredestrant) (2026-11-23, Drugs@FDA TYPE 1), Welgemda (ribitol) (2026-11-23, Drugs@FDA TYPE 1), Livsayis (cemdisiran) (2026-11-18, Drugs@FDA TYPE 1), Infilbray (venglustat) (2026-11-18, Drugs@FDA TYPE 1), Lembaz (adrabetadex) (2026-11-17, Drugs@FDA TYPE 1), Nelkarmi (neladalkib) (2026-11-17, Drugs@FDA TYPE 1), Klygefa (gefurulimab-gaks) (2026-11-13, Drugs@FDA TYPE 1), Pimjetmi (pimicotinib) (2026-11-10, Drugs@FDA TYPE 1), Sunharbo (asundexian) (2026-11-09, Drugs@FDA TYPE 1)",
-    "export the current year from fda.gov → scripts/data/novel-<year>.xlsx, run build-novel-approvals.py"
-   ]
+   "sourceUpdatedAt": "2026-11-24",
+   "sourceAgeDays": 6.65,
+   "missing": null,
+   "notes": []
   },
   "fda_announcements": {
    "name": "FDA press releases (announcements feed)",
@@ -177,9 +123,9 @@
    "status": "OK",
    "count": 25,
    "fetchedAt": "2026-11-30",
-   "fetchedAgeDays": 0.43,
+   "fetchedAgeDays": 0.65,
    "sourceUpdatedAt": "2026-11-24",
-   "sourceAgeDays": 6.43,
+   "sourceAgeDays": 6.65,
    "notes": []
   },
   "fda_cber_cgt": {
@@ -189,17 +135,17 @@
    "count": 55,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-10-30",
-   "sourceAgeDays": 31.43,
+   "sourceAgeDays": 31.65,
    "notes": []
   },
   "fda_cdx_list": {
    "name": "FDA companion diagnostics list",
    "cadence": "FDA: every few months",
    "status": "OK",
-   "count": 232,
-   "fetchedAt": "2026-10-21",
-   "sourceUpdatedAt": "2026-09-28",
-   "sourceAgeDays": 63.43,
+   "count": 235,
+   "fetchedAt": "2026-11-30",
+   "sourceUpdatedAt": "2026-11-03",
+   "sourceAgeDays": 27.65,
    "probe": {
     "kind": "openFDA device/pma companion-diagnostic decisions after list date",
     "count": 0,
@@ -216,7 +162,7 @@
    "version": "2.1 (revision 1)",
    "url": "EMA/4040/2026",
    "sourceUpdatedAt": "2026-01-19",
-   "sourceAgeDays": 315.43,
+   "sourceAgeDays": 315.65,
    "notes": []
   },
   "biomarkers_table": {
@@ -225,7 +171,7 @@
    "status": "OK",
    "count": 26,
    "sourceUpdatedAt": "2026-07-13",
-   "sourceAgeDays": 140.43,
+   "sourceAgeDays": 140.65,
    "notes": []
   },
   "pdufa_watchlist": {
@@ -241,5 +187,5 @@
    "notes": []
   }
  },
- "previousCheckedAt": "2026-11-29T12:33:50Z"
+ "previousCheckedAt": "2026-11-30T10:23:49Z"
 }

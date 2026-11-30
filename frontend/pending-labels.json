@@ -1,6 +1,6 @@
 {
  "generated": "2026-11-30",
- "checkedAt": "2026-11-30T10:23:49Z",
+ "checkedAt": "2026-11-30T15:41:30Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -21,15 +21,7 @@
    "LABEL_VERIFIED": 79
   },
   "alerts": 16,
-  "transitions": [
-   {
-    "id": "EMA:EMEA/H/C/007122",
-    "drug": "Rasonque",
-    "from": "LABEL_AVAILABLE",
-    "to": "LABEL_VERIFIED",
-    "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-11-30"
-   }
-  ],
+  "transitions": [],
   "closed": [],
   "retracted": []
  },
@@ -156,9 +148,10 @@
    "applicationNumber": "NDA221283",
    "approvalDate": "2026-11-24",
    "sources": [
-    "drugsfda"
+    "drugsfda",
+    "novel"
    ],
-   "summary": null,
+   "summary": "To treat advanced gastrointestinal stromal tumors, in combination with sunitinib, in adults who have received prior treatment with imatinib",
    "sponsor": "Cogent Biosciences Inc",
    "biosimilar": null,
    "status": "AWAITING_USPI",
@@ -206,9 +199,10 @@
    "applicationNumber": "NDA220791",
    "approvalDate": "2026-11-23",
    "sources": [
-    "drugsfda"
+    "drugsfda",
+    "novel"
    ],
-   "summary": null,
+   "summary": "To treat adults with estrogen receptor-positive, human epidermal growth factor receptor 2-negative, estrogen receptor 1-mutated locally advanced or metastatic breast cancer whose disease has recurred during or after endocrine-based adjuvant therapy, or has progressed on at least one endocrine-based regimen in the metastatic setting",
    "sponsor": "Genentech Inc",
    "biosimilar": null,
    "status": "LABEL_VERIFIED",
@@ -262,9 +256,10 @@
    "applicationNumber": "NDA220905",
    "approvalDate": "2026-11-23",
    "sources": [
-    "drugsfda"
+    "drugsfda",
+    "novel"
    ],
-   "summary": null,
+   "summary": "To treat limb-girdle muscular dystrophy type 2I/R9",
    "sponsor": "Ml Bio Solutions Inc",
    "biosimilar": null,
    "status": "LABEL_VERIFIED",
@@ -318,9 +313,10 @@
    "applicationNumber": "NDA221251",
    "approvalDate": "2026-11-18",
    "sources": [
-    "drugsfda"
+    "drugsfda",
+    "novel"
    ],
-   "summary": null,
+   "summary": "To treat anti-acetylcholine receptor antibody-positive generalized myasthenia gravis",
    "sponsor": "Regeneron Pharmaceuticals",
    "biosimilar": null,
    "status": "LABEL_VERIFIED",
@@ -374,9 +370,10 @@
    "applicationNumber": "NDA221144",
    "approvalDate": "2026-11-18",
    "sources": [
-    "drugsfda"
+    "drugsfda",
+    "novel"
    ],
-   "summary": null,
+   "summary": "To treat the neurological symptoms of Type 3 Gaucher disease",
    "sponsor": "Genzyme Corp A Sanofi Co",
    "biosimilar": null,
    "status": "LABEL_VERIFIED",
@@ -430,9 +427,10 @@
    "applicationNumber": "NDA220936",
    "approvalDate": "2026-11-17",
    "sources": [
-    "drugsfda"
+    "drugsfda",
+    "novel"
    ],
-   "summary": null,
+   "summary": "To treat locally advanced or metastatic anaplastic lymphoma kinase-positive non-small cell lung cancer after certain previous therapies",
    "sponsor": "Nuvalent",
    "biosimilar": null,
    "status": "LABEL_VERIFIED",
@@ -486,9 +484,10 @@
    "applicationNumber": "NDA220996",
    "approvalDate": "2026-11-17",
    "sources": [
-    "drugsfda"
+    "drugsfda",
+    "novel"
    ],
-   "summary": null,
+   "summary": "To treat a severe form of Niemann-Pick disease type C",
    "sponsor": "Mandos Llc",
    "biosimilar": null,
    "status": "LABEL_VERIFIED",
@@ -542,9 +541,10 @@
    "applicationNumber": "BLA761488",
    "approvalDate": "2026-11-13",
    "sources": [
-    "drugsfda"
+    "drugsfda",
+    "novel"
    ],
-   "summary": null,
+   "summary": "To treat anti-acetylcholine receptor antibody-positive generalized myasthenia gravis",
    "sponsor": "Alexion Pharm",
    "biosimilar": null,
    "status": "LABEL_VERIFIED",
@@ -623,9 +623,10 @@
    "applicationNumber": "NDA220414",
    "approvalDate": "2026-11-10",
    "sources": [
-    "drugsfda"
+    "drugsfda",
+    "novel"
    ],
-   "summary": null,
+   "summary": "To treat adults with symptomatic tenosynovial giant cell tumors in whom surgical resection may cause worsening functional limitation or severe morbidity",
    "sponsor": "Emd Serono",
    "biosimilar": null,
    "status": "LABEL_VERIFIED",
@@ -678,9 +679,10 @@
    "applicationNumber": "NDA221291",
    "approvalDate": "2026-11-09",
    "sources": [
-    "drugsfda"
+    "drugsfda",
+    "novel"
    ],
-   "summary": null,
+   "summary": "To reduce the risk of stroke in adults following a recent mild-to-moderate non-cardioembolic ischemic stroke or a high-risk transient ischemic attack",
    "sponsor": "Bayer Healthcare",
    "biosimilar": null,
    "status": "LABEL_VERIFIED",
