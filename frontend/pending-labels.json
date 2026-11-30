@@ -1,6 +1,6 @@
 {
  "generated": "2026-11-30",
- "checkedAt": "2026-11-30T00:46:27Z",
+ "checkedAt": "2026-11-30T10:23:49Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -12,16 +12,24 @@
  },
  "summary": {
   "total": 119,
-  "unresolved": 41,
+  "unresolved": 40,
   "byStatus": {
    "AWAITING_USPI": 18,
    "AWAITING_EC_DECISION": 13,
    "AWAITING_SMPC": 8,
-   "LABEL_AVAILABLE": 2,
-   "LABEL_VERIFIED": 78
+   "LABEL_AVAILABLE": 1,
+   "LABEL_VERIFIED": 79
   },
   "alerts": 16,
-  "transitions": [],
+  "transitions": [
+   {
+    "id": "EMA:EMEA/H/C/007122",
+    "drug": "Rasonque",
+    "from": "LABEL_AVAILABLE",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-11-30"
+   }
+  ],
   "closed": [],
   "retracted": []
  },
@@ -3158,9 +3166,9 @@
    "opinionDate": "2026-10-15",
    "summary": "Treatment of adult patients with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy.",
    "holder": "Revolution Medicines Netherlands B.V.",
-   "status": "LABEL_AVAILABLE",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-11-25",
+   "statusSince": "2026-11-30",
    "history": [
     {
      "date": "2026-10-18",
@@ -3176,6 +3184,11 @@
      "date": "2026-11-25",
      "status": "LABEL_AVAILABLE",
      "note": "product information listed by EMA (updated 2026-11-25) — awaiting the weekly label refresh"
+    },
+    {
+     "date": "2026-11-30",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-11-30"
     }
    ],
    "lastChecked": "2026-11-30",
@@ -3184,8 +3197,9 @@
    "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/rasonque-epar-product-information_en.pdf",
+    "retrieved": "2026-11-30",
     "detected": "2026-11-25",
-    "emaUpdated": "2026-11-25",
+    "sha256": "1f4637bd6ac34fdf652073c66007229a29cb0b2d6838cf7e30d3356c66bd3a32",
     "source": "EMA product information (Annex I, SmPC)",
     "emaNumber": "EMEA/H/C/007122"
    }
@@ -3256,7 +3270,8 @@
     "emaUpdated": "2026-11-26",
     "source": "EMA product information (Annex I, SmPC)",
     "emaNumber": "EMEA/H/C/006844"
-   }
+   },
+   "note": "weekly label refresh could not download the product information last run"
   },
   {
    "id": "EMA:EMEA/H/C/006743",
