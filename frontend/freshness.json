@@ -1,14 +1,14 @@
 {
- "checkedAt": "2026-11-30T15:41:32Z",
+ "checkedAt": "2026-12-01T04:14:21Z",
  "status": "STALE",
  "probed": true,
  "currentThrough": {
   "euCatalogue": "2026-11-30",
   "euLabels": "2026-11-30",
-  "usApprovals": "2026-11-27",
+  "usApprovals": "2026-11-30",
   "usApprovalsAnnounced": "2026-11-24",
   "usLabels": "2026-11-30",
-  "pipelineRun": "2026-11-30T15:41:32Z"
+  "pipelineRun": "2026-12-01T04:14:21Z"
  },
  "sources": {
   "ema_medicines_report": {
@@ -17,14 +17,14 @@
    "status": "OK",
    "count": 1576,
    "pending": 13,
-   "sha256": "182f5dd01eff069f53ab0801163284a71ef2392588b232d2ee87d465bc3ff175",
+   "sha256": "1081c0cc3d2b7dd272aaedfcc2622843b7dddbbf1eed8ae09a7826979660f1b8",
    "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
    "sourceUpdatedAt": "2026-11-30",
-   "sourceAgeDays": 0.65,
-   "fetchedAt": "2026-11-30T15:39:38+00:00",
+   "sourceAgeDays": 1.18,
+   "fetchedAt": "2026-12-01T04:12:24+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
-    "value": "2026-11-30T05:00:55Z",
+    "value": "2026-11-30T17:00:08Z",
     "kind": "Last-Modified"
    },
    "notes": []
@@ -36,7 +36,7 @@
    "count": 45,
    "sha256": "8a419bb2ab853d2f9e9a4283e0226ccf681241ea4c810f3b86d5089ea87e8aec",
    "sourceUpdatedAt": null,
-   "fetchedAt": "2026-11-30T15:39:40+00:00",
+   "fetchedAt": "2026-12-01T04:12:25+00:00",
    "fetchedAgeDays": 0.0,
    "notes": []
   },
@@ -61,10 +61,10 @@
     }
    },
    "sourceUpdatedAt": "2026-11-30T05:49:23Z",
-   "sourceAgeDays": 0.41,
+   "sourceAgeDays": 0.93,
    "fetchedAt": "2026-11-30",
    "probe": {
-    "value": "2026-11-30T04:45:07Z",
+    "value": "2026-11-30T16:45:25Z",
     "kind": "Last-Modified"
    },
    "notes": [
@@ -78,14 +78,14 @@
    "count": 3480,
    "approvals": 107,
    "newestOriginalApproval": "2026-11-24",
-   "sha256": "39364a4a68910251c5c0721d267fe3dda09e9909d17ee9574ccd427f52f72df8",
-   "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251130+TO+20261207]",
-   "sourceUpdatedAt": "2026-11-27",
-   "sourceAgeDays": 3.65,
-   "fetchedAt": "2026-11-30T15:39:45+00:00",
+   "sha256": "7aae8162f4fe8bc09197e39abb1fecc91f2192a0ec1c87a940e0db24ba79d00d",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251201+TO+20261208]",
+   "sourceUpdatedAt": "2026-11-30",
+   "sourceAgeDays": 1.18,
+   "fetchedAt": "2026-12-01T04:12:30+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
-    "value": "2026-11-27",
+    "value": "2026-11-30",
     "kind": "meta.last_updated"
    },
    "lag": null,
@@ -99,9 +99,9 @@
    "url": "https://api.fda.gov/drug/label.json",
    "sourceUpdatedAt": "2026-11-30",
    "fetchedAt": "2026-11-30",
-   "sourceAgeDays": 0.65,
+   "sourceAgeDays": 1.18,
    "probe": {
-    "value": "2026-11-27",
+    "value": "2026-11-30",
     "kind": "meta.last_updated"
    },
    "notes": []
@@ -113,20 +113,22 @@
    "count": 103,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-11-24",
-   "sourceAgeDays": 6.65,
+   "sourceAgeDays": 7.18,
    "missing": null,
    "notes": []
   },
   "fda_announcements": {
    "name": "FDA press releases (announcements feed)",
    "cadence": "daily",
-   "status": "OK",
+   "status": "STALE",
    "count": 25,
-   "fetchedAt": "2026-11-30",
-   "fetchedAgeDays": 0.65,
+   "fetchedAt": "2026-11-26",
+   "fetchedAgeDays": 5.18,
    "sourceUpdatedAt": "2026-11-24",
-   "sourceAgeDays": 6.65,
-   "notes": []
+   "sourceAgeDays": 7.18,
+   "notes": [
+    "our copy is 5 d old (expected within 1.5 d)"
+   ]
   },
   "fda_cber_cgt": {
    "name": "FDA CBER cell & gene therapy list",
@@ -135,7 +137,7 @@
    "count": 55,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-10-30",
-   "sourceAgeDays": 31.65,
+   "sourceAgeDays": 32.18,
    "notes": []
   },
   "fda_cdx_list": {
@@ -145,14 +147,22 @@
    "count": 235,
    "fetchedAt": "2026-11-30",
    "sourceUpdatedAt": "2026-11-03",
-   "sourceAgeDays": 27.65,
+   "sourceAgeDays": 28.18,
    "probe": {
     "kind": "openFDA device/pma companion-diagnostic decisions after list date",
-    "count": 0,
-    "lastUpdated": null
+    "count": 1,
+    "lastUpdated": "2026-11-23"
    },
-   "missing": null,
-   "notes": []
+   "missing": [
+    {
+     "num": "P190032/S031",
+     "date": "2026-11-16",
+     "device": "FoundationOne Liquid CDx (F1 Liquid CDx)"
+    }
+   ],
+   "notes": [
+    "1 companion-diagnostic approval(s) newer than the list date (within 30 d grace): FoundationOne Liquid CDx (F1 Liquid CDx) P190032/S031 (2026-11-16)"
+   ]
   },
   "eu_critical_medicines": {
    "name": "EU Union list of critical medicines (curated snapshot)",
@@ -162,7 +172,7 @@
    "version": "2.1 (revision 1)",
    "url": "EMA/4040/2026",
    "sourceUpdatedAt": "2026-01-19",
-   "sourceAgeDays": 315.65,
+   "sourceAgeDays": 316.18,
    "notes": []
   },
   "biomarkers_table": {
@@ -171,7 +181,7 @@
    "status": "OK",
    "count": 26,
    "sourceUpdatedAt": "2026-07-13",
-   "sourceAgeDays": 140.65,
+   "sourceAgeDays": 141.18,
    "notes": []
   },
   "pdufa_watchlist": {
@@ -179,13 +189,13 @@
    "cadence": "manual; sponsor/analyst-disclosed target dates",
    "status": "OK",
    "count": 38,
-   "upcoming": 26,
-   "nextDate": "2026-11-30",
+   "upcoming": 23,
+   "nextDate": "2026-12-12",
    "lastDate": "2027-06-14",
    "fetchedAt": null,
    "sourceUpdatedAt": null,
    "notes": []
   }
  },
- "previousCheckedAt": "2026-11-30T10:23:49Z"
+ "previousCheckedAt": "2026-11-30T15:41:32Z"
 }
