@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-04",
- "checkedAt": "2026-12-04T04:48:03Z",
+ "checkedAt": "2026-12-04T21:39:26Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -11,17 +11,32 @@
   "ecDecisionDays": 120
  },
  "summary": {
-  "total": 122,
+  "total": 123,
   "unresolved": 37,
   "byStatus": {
    "AWAITING_USPI": 16,
    "AWAITING_EC_DECISION": 13,
    "AWAITING_SMPC": 8,
    "LABEL_AVAILABLE": 0,
-   "LABEL_VERIFIED": 85
+   "LABEL_VERIFIED": 86
   },
   "alerts": 15,
-  "transitions": [],
+  "transitions": [
+   {
+    "id": "EMA:EMEA/H/C/006488",
+    "drug": "Zurzuvae",
+    "from": null,
+    "to": "AWAITING_SMPC",
+    "note": "new"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006488",
+    "drug": "Zurzuvae",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-07-12"
+   }
+  ],
   "closed": [],
   "retracted": []
  },
@@ -3394,6 +3409,44 @@
    "note": "weekly label refresh could not download the product information last run"
   },
   {
+   "id": "EMA:EMEA/H/C/006488",
+   "jurisdiction": "EMA",
+   "drug": "Zurzuvae",
+   "inn": "zuranolone",
+   "emaNumber": "EMEA/H/C/006488",
+   "slug": "zurzuvae",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/zurzuvae",
+   "opinionDate": "2025-07-24",
+   "decisionDate": "2026-11-13",
+   "holder": "Biogen Netherlands B.V.",
+   "decisionSource": "EMA medicines table",
+   "status": "LABEL_VERIFIED",
+   "firstSeen": "2026-12-04",
+   "statusSince": "2026-12-04",
+   "history": [
+    {
+     "date": "2026-12-04",
+     "status": "AWAITING_SMPC",
+     "note": "entered the queue"
+    },
+    {
+     "date": "2026-12-04",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-07-12"
+    }
+   ],
+   "lastChecked": "2026-12-04",
+   "summary": "Zurzuvae is indicated for the treatment of postpartum depression (PPD) in adults following childbirth (see section 5.1).",
+   "label": {
+    "url": "https://www.ema.europa.eu/en/documents/product-information/zurzuvae-epar-product-information_en.pdf",
+    "retrieved": "2026-07-12",
+    "detected": "2026-07-12",
+    "sha256": "62eb5534c0571bd69d8e53f4e7f35bff04afc7edbeb7e8c149509cd640c1441c",
+    "source": "EMA product information (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/006488"
+   }
+  },
+  {
    "id": "EMA:EMEA/H/C/006844",
    "jurisdiction": "EMA",
    "drug": "Pebrilzo",
@@ -4080,8 +4133,8 @@
    "drug": "Kizfizo",
    "inn": "temozolomide",
    "emaNumber": "EMEA/H/C/006892",
-   "slug": "kizfizo-0",
-   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/kizfizo-0",
+   "slug": "kizfizo",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/kizfizo",
    "opinionDate": "2026-10-15",
    "summary": "Treatment of adults with glioblastoma multiforme and children with malignant glioma",
    "holder": "ORPHELIA Pharma",
