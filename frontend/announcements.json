@@ -1,6 +1,16 @@
 {
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "items": [
+    {
+      "title": "FDA Grants Accelerated Approval to Velexbru (tirabrutinib) for the Treatment of Primary Central Nervous System Lymphoma",
+      "url": "https://www.drugs.com/newdrugs/fda-grants-accelerated-approval-velexbru-tirabrutinib-primary-central-nervous-lymphoma-6951.html",
+      "date": "2026-12-03",
+      "source": "Drugs.com",
+      "names": [
+        "tirabrutinib",
+        "velexbru"
+      ]
+    },
     {
       "title": "Novo’s Ozempic Pill, the Only Oral GLP-1 Peptide for Adults with Type 2 Diabetes, Now FDA-Approved in a Higher 25 mg Dose",
       "url": "https://www.drugs.com/newdrugs/novo-s-ozempic-pill-only-oral-glp-1-peptide-adults-type-2-diabetes-now-fda-approved-higher-25-mg-6950.html",
@@ -232,13 +242,6 @@
         "ranibizumab",
         "ranibizumab-blrz"
       ]
-    },
-    {
-      "title": "Pfizer’s Talzenna Plus Xtandi FDA-Approved for an Earlier Metastatic Prostate Cancer Treatment Setting",
-      "url": "https://www.drugs.com/newdrugs/pfizer-s-talzenna-plus-xtandi-fda-approved-earlier-metastatic-prostate-cancer-setting-6925.html",
-      "date": "2026-10-26",
-      "source": "Drugs.com",
-      "names": []
     }
   ]
 }
