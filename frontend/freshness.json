@@ -1,14 +1,14 @@
 {
- "checkedAt": "2026-12-05T01:21:57Z",
+ "checkedAt": "2026-12-05T12:35:52Z",
  "status": "OK",
  "probed": true,
  "currentThrough": {
-  "euCatalogue": "2026-12-04",
+  "euCatalogue": "2026-12-05",
   "euLabels": "2026-12-03",
   "usApprovals": "2026-12-04",
   "usApprovalsAnnounced": "2026-12-03",
   "usLabels": "2026-12-04",
-  "pipelineRun": "2026-12-05T01:21:57Z"
+  "pipelineRun": "2026-12-05T12:35:52Z"
  },
  "sources": {
   "ema_medicines_report": {
@@ -17,14 +17,14 @@
    "status": "OK",
    "count": 1577,
    "pending": 13,
-   "sha256": "8acef91b6db961061c4f022011a19c58e7f3d1b9979cded05dd596fb3ab855a3",
+   "sha256": "7df8daf9da1c64e3aa5812fac5e89bf90fe4ebdc25efb91a0eb2dc1c66de7aa2",
    "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
-   "sourceUpdatedAt": "2026-12-04",
-   "sourceAgeDays": 1.06,
-   "fetchedAt": "2026-12-05T01:20:11+00:00",
+   "sourceUpdatedAt": "2026-12-05",
+   "sourceAgeDays": 0.52,
+   "fetchedAt": "2026-12-05T12:34:37+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
-    "value": "2026-12-04T17:00:11Z",
+    "value": "2026-12-05T05:00:12Z",
     "kind": "Last-Modified"
    },
    "notes": []
@@ -36,7 +36,7 @@
    "count": 44,
    "sha256": "6a585a6fbef4494f9f8b2a2b976d209804c3afa5989d89dd91a3789507d1363d",
    "sourceUpdatedAt": null,
-   "fetchedAt": "2026-12-05T01:20:12+00:00",
+   "fetchedAt": "2026-12-05T12:34:38+00:00",
    "fetchedAgeDays": 0.0,
    "notes": []
   },
@@ -48,10 +48,10 @@
    "url": "https://www.ema.europa.eu/en/documents/report/documents-output-epar_documents_json-report_en.json",
    "incomplete": null,
    "sourceUpdatedAt": "2026-12-03T17:49:58Z",
-   "sourceAgeDays": 1.31,
+   "sourceAgeDays": 1.78,
    "fetchedAt": "2026-12-04",
    "probe": {
-    "value": "2026-12-04T16:45:23Z",
+    "value": "2026-12-05T04:45:07Z",
     "kind": "Last-Modified"
    },
    "notes": []
@@ -66,8 +66,8 @@
    "sha256": "b46f924fd652996e6fffe08508215def3235b70635a4578b24ace9096cb08558",
    "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251205+TO+20261212]",
    "sourceUpdatedAt": "2026-12-04",
-   "sourceAgeDays": 1.06,
-   "fetchedAt": "2026-12-05T01:20:17+00:00",
+   "sourceAgeDays": 1.52,
+   "fetchedAt": "2026-12-05T12:34:44+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
     "value": "2026-12-04",
@@ -90,7 +90,7 @@
    "url": "https://api.fda.gov/drug/label.json",
    "sourceUpdatedAt": "2026-12-04",
    "fetchedAt": "2026-12-04",
-   "sourceAgeDays": 1.06,
+   "sourceAgeDays": 1.52,
    "probe": {
     "value": "2026-12-04",
     "kind": "meta.last_updated"
@@ -104,7 +104,7 @@
    "count": 103,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-11-24",
-   "sourceAgeDays": 11.06,
+   "sourceAgeDays": 11.52,
    "missing": null,
    "notes": []
   },
@@ -114,9 +114,9 @@
    "status": "OK",
    "count": 25,
    "fetchedAt": "2026-12-05",
-   "fetchedAgeDays": 0.06,
+   "fetchedAgeDays": 0.52,
    "sourceUpdatedAt": "2026-12-03",
-   "sourceAgeDays": 2.06,
+   "sourceAgeDays": 2.52,
    "notes": []
   },
   "fda_cber_cgt": {
@@ -126,7 +126,7 @@
    "count": 55,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-10-30",
-   "sourceAgeDays": 36.06,
+   "sourceAgeDays": 36.52,
    "notes": []
   },
   "fda_cdx_list": {
@@ -136,7 +136,7 @@
    "count": 235,
    "fetchedAt": "2026-11-30",
    "sourceUpdatedAt": "2026-11-03",
-   "sourceAgeDays": 32.06,
+   "sourceAgeDays": 32.52,
    "probe": {
     "kind": "openFDA device/pma companion-diagnostic decisions after list date",
     "count": 1,
@@ -161,7 +161,7 @@
    "version": "2.1 (revision 1)",
    "url": "EMA/4040/2026",
    "sourceUpdatedAt": "2026-01-19",
-   "sourceAgeDays": 320.06,
+   "sourceAgeDays": 320.52,
    "notes": []
   },
   "biomarkers_table": {
@@ -170,7 +170,7 @@
    "status": "OK",
    "count": 26,
    "sourceUpdatedAt": "2026-07-13",
-   "sourceAgeDays": 145.06,
+   "sourceAgeDays": 145.52,
    "notes": []
   },
   "pdufa_watchlist": {
@@ -186,5 +186,5 @@
    "notes": []
   }
  },
- "previousCheckedAt": "2026-12-04T21:39:27Z"
+ "previousCheckedAt": "2026-12-05T01:21:57Z"
 }
