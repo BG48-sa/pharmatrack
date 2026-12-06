@@ -349,3 +349,39 @@ test('the list is back after an outage: labels left unchecked only for want of t
     assert.equal(w.drift().problems, 0);
   } finally { w.done(); }
 });
+
+test('drift: a medicine EMA has published nothing for is a warning, a broken join or a missing PI beside other documents stays red', () => {
+  // 6.12.2026: Onswik (EC decision 20.8.) had no document at all in EMA's list — only the
+  // medicine page — so the 90-day backstop turned every weekly run red for EMA's own delay.
+  const w = world({ unchecked: [] });
+  try {
+    const ago = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
+    const medsFile = join(w.root, 'ema-medicines.json');
+    const meds = JSON.parse(readFileSync(medsFile, 'utf8'));
+    const add = (s, num, days) => meds.authorised.push({ n: `Brand ${s}`, inn: `inn-${s}`, holder: 'Holder B.V.', num, d: ago(days), url: `https://www.ema.europa.eu/en/medicines/human/EPAR/${s}` });
+    add('quietmed', 'EMEA/H/C/990001', 120);        // nothing at EMA at all
+    add('joinbroken', 'EMEA/H/C/990002', 120);      // PI listed under its name, other number and PDF name
+    add('otherdocs', 'EMEA/H/C/990003', 120);       // EMA lists documents for it, but no PI
+    add('youngmed', 'EMEA/H/C/990004', 20);         // nothing at EMA, young: never red anyway
+    writeFileSync(medsFile, JSON.stringify(meds));
+    const listFile = join(w.root, '.smpc-cache', 'epar-documents.json');
+    const list = JSON.parse(readFileSync(listFile, 'utf8'));
+    list.data.push(
+      { type: 'product-information', medicine_name: 'Brand joinbroken', ema_product_number: 'EMEA/H/C/999999', last_updated_date: `${ago(30)}T08:00:00Z`, document_url: pi('jb-renamed') },
+      { type: 'epar', medicine_name: 'Brand otherdocs', ema_product_number: 'EMEA/H/C/990003', last_updated_date: `${ago(100)}T08:00:00Z`, document_url: 'https://www.ema.europa.eu/en/documents/overview/otherdocs-epar-medicine-overview_en.pdf' },
+    );
+    writeFileSync(listFile, JSON.stringify(list));
+    const failed = ['quietmed', 'joinbroken', 'otherdocs', 'youngmed'];
+    writeFileSync(join(w.root, 'smpc-index.json'), JSON.stringify({ drugs: {}, unchecked: [], failed, failedWhy: Object.fromEntries(failed.map((s) => [s, '404'])) }));
+    w.ageList(0);
+    const d = w.drift();
+    const bySlug = Object.fromEntries(d.missing.map((x) => [x.slug, x]));
+    assert.equal(bySlug.quietmed.problem, false, 'EMA published nothing: warning only');
+    assert.match(bySlug.quietmed.why, /no document at all/);
+    assert.equal(bySlug.joinbroken.problem, true, 'PI listed under the name but missed by the join: ours to fix');
+    assert.match(bySlug.joinbroken.why, /join misses it/);
+    assert.equal(bySlug.otherdocs.problem, true, 'other documents but no PI after 90 days: backstop stays red');
+    assert.equal(bySlug.youngmed.problem, false);
+    assert.equal(failed.filter((s) => bySlug[s].problem).length, 2, 'exactly the two of ours turn the run red');
+  } finally { w.done(); }
+});

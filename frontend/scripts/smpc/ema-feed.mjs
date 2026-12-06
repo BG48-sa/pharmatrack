@@ -63,8 +63,12 @@ export function loadFeed(cacheDir, medicines = []) {
   if (!got) { console.log('WARN: no usable EMA EPAR document list — direct checks are limited to the fallback budget'); return null; }
   const { rows, meta } = got;
 
-  const byNum = new Map(), bySlug = new Map();
+  const byNum = new Map(), bySlug = new Map(), piByName = new Map();
+  const anyNum = new Set(), anyName = new Set();        // every document type, not only the PI
   for (const r of rows) {
+    const n = numOf(r.ema_product_number), nm = nameKey(r.medicine_name);
+    if (n) anyNum.add(n);
+    if (nm) anyName.add(nm);
     if (r?.type !== 'product-information' || !r.last_updated_date) continue;
     const url = String(r.document_url || '');
     const m = PDF_SLUG.exec(url);
@@ -73,17 +77,31 @@ export function loadFeed(cacheDir, medicines = []) {
     const num = String(r.ema_product_number || '').split('/').slice(0, 4).join('/').toUpperCase();
     if (num) byNum.set(num, hit);
     bySlug.set(m[1], hit);
+    if (nm) piByName.set(nm, hit);
   }
   // EMA product number first (exact), else the PDF name (older snapshots carry no number).
   const lookup = (med) => (med.num && byNum.get(med.num)) || bySlug.get(slugOf(med)) || null;
+  // For a medicine lookup() misses: has EMA published anything for it at all?
+  //   piByName  a PI listed under the medicine's name — our join is broken
+  //   any       some document (any type) under its number or name
+  // 6.12.2026: Onswik (EC decision 20.8.) had nothing in the list but the
+  // medicine page with a CHMP summary of opinion — EMA publishing late, not a
+  // broken join, yet the 90-day backstop turned every label run red.
+  const published = (med) => ({
+    piByName: piByName.get(nameKey(med.n)) || null,
+    any: (!!med.num && anyNum.has(numOf(med.num))) || anyName.has(nameKey(med.n)),
+  });
 
   const found = medicines.filter((med) => lookup(med)).length;
   if (bySlug.size < 1000 || (medicines.length && found < 0.9 * medicines.length)) {
     console.log(`WARN: EMA EPAR document list implausible (${bySlug.size} labels, ${found}/${medicines.length} medicines found) — falling back to per-label checks`);
     return null;
   }
-  return { lookup, timestamp: meta.timestamp || null, size: bySlug.size, found, stale };
+  return { lookup, published, timestamp: meta.timestamp || null, size: bySlug.size, found, stale };
 }
+
+const numOf = (v) => String(v || '').split('/').slice(0, 4).join('/').toUpperCase();
+const nameKey = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 
 /**
  * Has EMA updated the product information since our extract (prev) was made?

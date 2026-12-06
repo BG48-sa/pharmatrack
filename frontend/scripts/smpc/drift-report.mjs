@@ -18,10 +18,15 @@
 //   • a missing extract EMA's document list names a PI PDF for, still not
 //     ingested LISTED_GRACE_DAYS after EMA listed it — EMA has published, the
 //     failure is ours (wrong URL / product number, parse error, block)
-//   • a missing extract with nothing listed at EMA FAILED_MAX_DAYS after the
-//     decision — a backstop for a broken product-number join; before that it is
-//     EMA publishing late, which the approval → label queue
-//     (scripts/label-reconciliation.py) already reports as a warning after 30 days
+//   • a missing extract whose PI EMA's list carries under the medicine's NAME
+//     (but not its number) LISTED_GRACE_DAYS after EMA listed it — a broken join
+//   • a missing extract with no PI listed at EMA FAILED_MAX_DAYS after the
+//     decision while EMA's list does carry other documents for the medicine —
+//     a backstop for a broken join; before that it is EMA publishing late, which
+//     the approval → label queue (scripts/label-reconciliation.py) already
+//     reports as a warning after 30 days. When EMA's list carries NO document of
+//     any type for the medicine (number or name), EMA has published nothing yet:
+//     reported, never a problem (6.12.2026: Onswik, 106 d, turned every run red)
 //   • an incomplete refresh that left a REAL gap: the run was cut short (EMA
 //     blocking, time budget, download limit), a label EMA's list had marked as
 //     changed was not fetched, a label stayed unchecked two runs in a row, or
@@ -72,7 +77,12 @@ for (const [slug, m] of meds) {
     let problem, why;
     if (!known) { problem = age !== null && age > MAX_DAYS; why = 'not attempted by the refresh'; }
     else if (listed) { problem = listedDays !== null && listedDays > LISTED_GRACE_DAYS; why = `EMA lists the PI since ${day(listed.updated)}, ingest failed (${reason}) — ours to fix`; }
-    else { problem = age !== null && age > FAILED_MAX_DAYS; why = `${reason}; EMA has not published the PI (not in EMA's list) — queue warning, red only after ${FAILED_MAX_DAYS} d`; }
+    else {
+      const pub = feed ? feed.published(m) : null;
+      if (pub?.piByName) { problem = daysSince(pub.piByName.updated) > LISTED_GRACE_DAYS; why = `EMA lists a PI under the name ${m.n} since ${day(pub.piByName.updated)}, but the product-number join misses it (${reason}) — ours to fix`; }
+      else if (pub && !pub.any) { problem = false; why = `${reason}; EMA has published no document at all for it yet (only the medicine page) — EMA's delay, warning only`; }
+      else { problem = age !== null && age > FAILED_MAX_DAYS; why = `${reason}; EMA has not published the PI (not in EMA's list) — queue warning, red only after ${FAILED_MAX_DAYS} d`; }
+    }
     missing.push({ slug, brand: m.n, authorised: m.d || null, days: age, known, reason, emaListed: listed ? day(listed.updated) : null, problem, why });
     continue;
   }

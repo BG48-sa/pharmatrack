@@ -97,7 +97,12 @@ indication wording from the SmPC extract (`indSrc: "smpc"`, `indRet` = retrieval
   the product-information PDF and we still have no extract 7 days later
   (`--listed-grace-days`: EMA has published, the failure is ours), or as a
   backstop 90 days after the decision with nothing listed at EMA
-  (`--failed-max-days`: a broken product-number join). Before that, a medicine
+  (`--failed-max-days`: a broken product-number join) — but only while EMA's list
+  carries OTHER documents for the medicine; with no document of any type under
+  its number or name (`feed.published()`), EMA has published nothing yet and it
+  stays a warning however long (6.12.2026: Onswik, 106 d, made every run red).
+  A PI listed under the medicine's NAME but missed by the number join is red
+  after 7 days. Before that, a medicine
   authorised via the Union Register while EMA's table still says "Opinion"
   (`ec: "register"`; on 19.10.2026 seven, Nylaspeg/Onswik 60 days) is the
   approval → label queue's warning (30 d), not a red run.
@@ -447,3 +452,10 @@ indication wording from the SmPC extract (`indSrc: "smpc"`, `indRet` = retrieval
 - smpc/extract-all.mjs no longer re-parses a cached text that is OLDER than the stored extract
   and not its source (the weekly CI refresh replaces extracts without touching the Mac's cache —
   a local REPARSE would have put 643 superseded labels back); FORCE=1 downloads again.
+
+## Pipeline alert (failed runs)
+Both workflows end with an `alert` job running `frontend/scripts/pipeline-alert.sh`:
+one GitHub issue (label `pipeline-alert`, title "Pipeline alert: <workflow> is failing")
+opens once the weekly label job fails once / the daily data job fails twice in a row,
+gets a comment per further failure, and closes itself on the next successful run.
+Added 6.12.2026 after the label job failed every run from 16.11. to 4.12. unnoticed.

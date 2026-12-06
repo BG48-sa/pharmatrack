@@ -338,3 +338,23 @@ jobs:
             sleep 10
           done
           [ "$ok" = 1 ] || { echo "::error::could not push the release archive after 3 attempts (the deploy itself succeeded)"; exit 1; }
+
+  # One GitHub issue while this job keeps failing: opened after 2 failed runs in
+  # a row (it runs 4× a day, one transient EMA / openFDA hiccup is normal), a
+  # comment per further failure, closed by the next successful run.
+  alert:
+    needs: [refresh]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Open / update / close the pipeline alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.refresh.result }}
+        run: bash frontend/scripts/pipeline-alert.sh "$RESULT" 2

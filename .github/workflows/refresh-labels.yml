@@ -296,3 +296,23 @@ jobs:
         run: |
           echo "::error::EU label corpus does not match EMA (${{ steps.drift.outputs.problems }} problem(s)) — see the run summary / smpc-drift.md"
           exit 1
+
+  # A failed run used to go unnoticed for weeks (16.11.–4.12.2026). One GitHub
+  # issue per failing workflow, opened on the first failure (a weekly job), a
+  # comment per further failure, closed by the next successful run.
+  alert:
+    needs: [plan, labels]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Open / update / close the pipeline alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.plan.result == 'failure' && 'failure' || needs.labels.result }}
+        run: bash frontend/scripts/pipeline-alert.sh "$RESULT" 1
