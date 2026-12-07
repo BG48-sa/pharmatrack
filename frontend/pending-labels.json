@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-07",
- "checkedAt": "2026-12-07T11:34:33Z",
+ "checkedAt": "2026-12-07T22:09:31Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -16,12 +16,20 @@
   "byStatus": {
    "AWAITING_USPI": 16,
    "AWAITING_EC_DECISION": 13,
-   "AWAITING_SMPC": 8,
-   "LABEL_AVAILABLE": 0,
+   "AWAITING_SMPC": 7,
+   "LABEL_AVAILABLE": 1,
    "LABEL_VERIFIED": 86
   },
   "alerts": 15,
-  "transitions": [],
+  "transitions": [
+   {
+    "id": "EMA:EMEA/H/C/006558",
+    "drug": "Klygefa",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_AVAILABLE",
+    "note": "product information listed by EMA (updated 2026-12-07) — awaiting the weekly label refresh"
+   }
+  ],
   "closed": [],
   "retracted": []
  },
@@ -3778,9 +3786,9 @@
    "opinionDate": "2026-09-17",
    "summary": "Treatment of adult patients with generalised myasthemia gravis (gMG)",
    "holder": "Alexion Europe",
-   "status": "AWAITING_SMPC",
+   "status": "LABEL_AVAILABLE",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-11-18",
+   "statusSince": "2026-12-07",
    "history": [
     {
      "date": "2026-10-18",
@@ -3791,12 +3799,24 @@
      "date": "2026-11-18",
      "status": "AWAITING_SMPC",
      "note": "authorised 2026-11-12 (EU Union Register)"
+    },
+    {
+     "date": "2026-12-07",
+     "status": "LABEL_AVAILABLE",
+     "note": "product information listed by EMA (updated 2026-12-07) — awaiting the weekly label refresh"
     }
    ],
    "lastChecked": "2026-12-07",
    "decisionDate": "2026-11-12",
-   "decisionSource": "EU Union Register",
-   "note": "weekly label refresh could not download the product information last run"
+   "decisionSource": "EMA medicines table",
+   "note": "weekly label refresh could not download the product information last run",
+   "label": {
+    "url": "https://www.ema.europa.eu/en/documents/product-information/klygefa-epar-product-information_en.pdf",
+    "detected": "2026-12-07",
+    "emaUpdated": "2026-12-07",
+    "source": "EMA product information (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/006558"
+   }
   },
   {
    "id": "EMA:EMEA/H/C/006698",

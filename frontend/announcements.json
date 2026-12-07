@@ -1,6 +1,13 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-07",
   "items": [
+    {
+      "title": "FDA Approves Genentech’s Gazyva for Systemic Lupus Erythematosus, the Most Common Form of Lupus",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-genentech-s-gazyva-systemic-lupus-erythematosus-most-common-lupus-6952.html",
+      "date": "2026-12-04",
+      "source": "Drugs.com",
+      "names": []
+    },
     {
       "title": "FDA Grants Accelerated Approval to Velexbru (tirabrutinib) for the Treatment of Primary Central Nervous System Lymphoma",
       "url": "https://www.drugs.com/newdrugs/fda-grants-accelerated-approval-velexbru-tirabrutinib-primary-central-nervous-lymphoma-6951.html",
@@ -230,17 +237,6 @@
         "ilumya",
         "tildrakizumab",
         "tildrakizumab-asmn"
-      ]
-    },
-    {
-      "title": "FDA Approves Lucamzi (ranibizumab-blrz), a Biosimilar to Lucentis",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-lucamzi-ranibizumab-blrz-biosimilar-lucentis-6926.html",
-      "date": "2026-10-27",
-      "source": "Drugs.com",
-      "names": [
-        "lucamzi",
-        "ranibizumab",
-        "ranibizumab-blrz"
       ]
     }
   ]
