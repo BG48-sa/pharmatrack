@@ -139,7 +139,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ value, onSearch, onClear, isLoadi
           type="search"
           inputMode="search"
           enterKeyHint="search"
-          className="block w-full pl-10 pr-10 py-2.5 bg-slate-100 border-transparent rounded-xl leading-5 text-slate-900 placeholder-slate-500 focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent sm:text-sm transition-all"
+          className={`block w-full pl-10 ${localValue ? 'pr-36' : 'pr-10'} py-2.5 bg-slate-100 border-transparent rounded-xl leading-5 text-slate-900 placeholder-slate-500 focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent sm:text-sm transition-all`}
           placeholder={placeholder}
           value={localValue}
           onChange={(e) => setLocalValue(e.target.value)}
@@ -153,6 +153,14 @@ const SearchBar: React.FC<SearchBarProps> = ({ value, onSearch, onClear, isLoadi
             <Loader2 className="h-5 w-5 text-blue-500 animate-spin mr-1" />
           ) : localValue ? (
             <>
+              {/* Visible submit: Return/Enter is not obvious on every keyboard (8.12.2026 review). */}
+              <button
+                type="submit"
+                className="mr-1 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-semibold active:bg-blue-700"
+                aria-label="Search"
+              >
+                Search
+              </button>
               <button
                 type="button"
                 onClick={toggleSave}

@@ -668,10 +668,19 @@ def main():
     s = Source('fda_announcements', 'FDA press releases (announcements feed)', 'daily')
     s.set(count=len(ann.get('items') or []))
     check_ours(s, ann.get('generated'), now)
+    ann_items = ann.get('items') or []
+    fda_items = [r for r in ann_items if r.get('source') == 'FDA']
+    s.set(fdaItems=len(fda_items), thirdPartyItems=len(ann_items) - len(fda_items))
     if ann_dates:
         check_upstream(s, ann_dates[0], now)
     else:
         s.mark(STALE, 'no announcements in the feed')
+    # FDA's own press releases come through Google News; the rest is third-party
+    # news (Drugs.com). A feed with none of FDA's own items means that mirror
+    # broke (Nov–Dec 2026: Google changed the publisher suffix, every FDA item
+    # was dropped for weeks and nobody saw it).
+    if ann_items and not fda_items:
+        s.mark(STALE, 'no FDA press release in the feed — only third-party (Drugs.com) items; check the Google News filter in build-announcements.py')
     check_against_previous(s, prev_src.get(s.key))
     sources.append(s)
 
@@ -755,6 +764,9 @@ def main():
         # US approvals: the openFDA dataset date; plus FDA's own announcements.
         'usApprovals': day((us_recent.get('source') or {}).get('openfdaLastUpdated')),
         'usApprovalsAnnounced': ref,
+        # The newest ORIGINAL approval Drugs@FDA actually holds (can trail the
+        # dataset date by days to weeks: openFDA refreshed ≠ openFDA current).
+        'usApprovalsNewest': day(((us_recent.get('items') or [{}])[0] or {}).get('orig')),
         'usLabels': day(uspi_idx.get('generated')),
         'pipelineRun': iso(now),
     }
@@ -771,7 +783,7 @@ def main():
     icon = {OK: '🟢', STALE: '🟡', FAILED: '🔴'}
     md = [f'## Source freshness — {now.date().isoformat()} — **{overall}**', '',
           f'EU catalogue through **{current_through["euCatalogue"]}** · EU labels through **{current_through["euLabels"]}** · '
-          f'US approvals (openFDA) through **{current_through["usApprovals"]}**'
+          f'US approvals: openFDA dataset of **{current_through["usApprovals"]}**, newest original approval in it **{current_through["usApprovalsNewest"]}**'
           + (f', announced through **{ref}**' if ref else '') + f' · US labels through **{current_through["usLabels"]}**', '',
           '| source | status | source data as of | age | our copy | records | notes |', '|---|---|---|---|---|---|---|']
     for s in sources:

@@ -104,7 +104,8 @@ export const primeBundledData = (): Promise<number> => (primed ??= applySnapshot
 
 /**
  * Fetch all snapshots in parallel from the live site and apply each one that
- * succeeds. Resolves to the number of snapshots that were refreshed (0 =
+ * succeeds. Resolves to the number of snapshots that were applied — fresh from
+ * the network, or (offline) the last verified release from the cache (0 =
  * everything kept the shipped copy). Never throws.
  */
 // sha256 lives in labelFiles.ts (no app imports there, so services that load label
@@ -146,6 +147,8 @@ export interface DataFreshness {
     euLabels?: string | null;
     usApprovals?: string | null;
     usApprovalsAnnounced?: string | null;
+    /** Newest ORIGINAL approval Drugs@FDA holds — can trail the dataset date (openFDA refreshed ≠ openFDA current). */
+    usApprovalsNewest?: string | null;
     usLabels?: string | null;
     pipelineRun?: string | null;
   };
@@ -163,23 +166,66 @@ export const getDataFreshness = (): DataFreshness | null => {
   return f && f.currentThrough ? (f as DataFreshness) : null;
 };
 
-/** "EU data through 6 Oct 2026 · US approvals through 2 Oct 2026" — or null when the release carries no freshness block. */
+const fmtDay = (iso?: string | null, year = true): string | null => {
+  if (!iso) return null;
+  const d = new Date(iso.slice(0, 10));
+  return isNaN(d.getTime()) ? null : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}) });
+};
+
+/**
+ * The three US dates kept apart (8.12.2026 review: "US approvals through 7 Dec"
+ * read as "complete to 7 Dec" while the newest approval openFDA held was 24 Nov):
+ *   refreshed  openFDA's dataset date — when FDA last published the dataset
+ *   newest     the newest ORIGINAL approval inside it (upstream lag shows here)
+ *   announced  the newest approval FDA / press announced (announcements feed)
+ * newest < announced = FDA's database is behind its own announcements (upstream
+ * delay); refreshed old = our ingestion stalled. Null without a freshness block.
+ */
+export const usFreshness = (): { refreshed: string | null; newest: string | null; announced: string | null; lagDays: number | null } | null => {
+  const f = getDataFreshness();
+  if (!f) return null;
+  const ct = f.currentThrough;
+  const newestRaw = ct.usApprovalsNewest || (releaseManifest?.counts?.usRecentNewest ? String(releaseManifest.counts.usRecentNewest).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3') : null);
+  const ann = ct.usApprovalsAnnounced || null;
+  const lagDays = newestRaw && ann && ann > newestRaw ? Math.round((Date.parse(ann) - Date.parse(newestRaw)) / 864e5) : null;
+  return { refreshed: ct.usApprovals || null, newest: newestRaw, announced: ann, lagDays };
+};
+
+/** "US: openFDA data of 7 Dec 2026 · newest approval in it 24 Nov · FDA announcements through 4 Dec" */
+export const describeUsFreshness = (): string | null => {
+  const u = usFreshness();
+  if (!u || !u.refreshed) return null;
+  const parts = [`US: openFDA data of ${fmtDay(u.refreshed)}`];
+  if (u.newest) parts.push(`newest approval in it ${fmtDay(u.newest, false)}`);
+  if (u.announced) parts.push(`FDA announcements through ${fmtDay(u.announced, false)}`);
+  return parts.join(' · ');
+};
+
+/** "EU data through 6 Oct 2026 · US: openFDA data of … · newest approval in it … · FDA announcements through …" — or null when the release carries no freshness block. */
 export const describeDataFreshness = (): string | null => {
   const f = getDataFreshness();
   if (!f) return null;
-  const fmt = (iso?: string | null) => {
-    if (!iso) return null;
-    const d = new Date(iso.slice(0, 10));
-    return isNaN(d.getTime()) ? null : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  };
   const parts: string[] = [];
-  const eu = fmt(f.currentThrough.euCatalogue);
-  const us = fmt(f.currentThrough.usApprovals);
-  const usAnn = fmt(f.currentThrough.usApprovalsAnnounced);
+  const eu = fmtDay(f.currentThrough.euCatalogue);
   if (eu) parts.push(`EU data through ${eu}`);
-  if (us) parts.push(`US approvals through ${us}${usAnn && f.currentThrough.usApprovalsAnnounced! > (f.currentThrough.usApprovals || '') ? ` (FDA announcements through ${usAnn})` : ''}`);
+  const us = describeUsFreshness();
+  if (us) parts.push(us);
   return parts.length ? parts.join(' · ') : null;
 };
+
+/** The weekly EU label check, from the label index: what it could not re-check
+ *  against EMA (rate limit / time budget) and which downloads failed (old
+ *  extract kept). Those labels are not wrong — they were not re-verified. */
+export interface EuLabelCheck {
+  /** Day of the last weekly label run. */
+  generated?: string;
+  /** Slugs not re-checked against EMA in that run. */
+  unchecked: string[];
+  /** Slugs EMA changed whose new version failed to download (previous extract still shown). */
+  downloadFailed: string[];
+}
+let euLabelCheck: EuLabelCheck | null = null;
+export const getEuLabelCheck = (): EuLabelCheck | null => euLabelCheck;
 
 export interface LabelIndex {
   drugs: Record<string, { brand?: string; inn?: string; sha?: string; match?: 'brand' | 'substance'; usGeneric?: string | null }>;
@@ -216,6 +262,13 @@ export const loadLabelIndex = async (corpus: 'smpc' | 'uspi'): Promise<LabelInde
   try {
     const idx = JSON.parse(text);
     if (!idx?.drugs) return null;
+    if (corpus === 'smpc') {
+      euLabelCheck = {
+        generated: idx.generated,
+        unchecked: Array.isArray(idx.unchecked) ? idx.unchecked : [],
+        downloadFailed: Array.isArray(idx.downloadFailed) ? idx.downloadFailed : [],
+      };
+    }
     return { drugs: idx.drugs, generated: idx.generated, release: idx.release, verified };
   } catch { return null; }
 };
@@ -272,6 +325,10 @@ const loadStoredRelease = async (): Promise<Record<string, string> | null> => {
       if (!res) return null;
       texts[file] = await res.text();
     }
+    // The manifest that belongs to this set (stored with it since the release
+    // cache exists) — so release id and freshness dates match the data shown.
+    const man = await cache.match(REMOTE_BASE + 'release.json');
+    if (man) texts['release.json'] = await man.text();
     return texts;
   } catch { return null; }
 };
@@ -305,8 +362,20 @@ export const refreshLiveData = async (): Promise<number> => {
     // Network unavailable or the published set failed verification: stay on the
     // last complete verified release (from the release cache), otherwise on the
     // shipped snapshots. No file is ever applied on its own.
+    // The cached release is applied AND reported (updated > 0), so every view
+    // recomputes over it — but freshHits stays 0: it does not move the "last
+    // synced" time and is never presented as a fresh download.
     const stored = await loadStoredRelease();
-    if (stored) applyTexts(stored);
+    if (stored) {
+      updated = applyTexts(stored);
+      if (updated && stored['release.json']) {
+        try {
+          const m = JSON.parse(stored['release.json']);
+          releaseInfo = { id: String(m.id || ''), generated: String(m.generated || '') };
+          releaseManifest = m;
+        } catch { /* keep the persisted identity */ }
+      }
+    }
     freshHits = 0;
   }
   done = true;

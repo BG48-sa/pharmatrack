@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useScrollLock } from '../services/scrollLock';
 import { X, FileText, ExternalLink, ChevronDown, Loader2, Highlighter } from 'lucide-react';
 import { loadLabelFile } from '../services/labelFiles';
+import { getEuLabelCheck } from '../services/liveData';
 import { diffSections, DiffUnit, SectionDiff } from '../services/labelDiff';
 import { noteLabelCompare } from '../services/appReview';
 
@@ -381,6 +382,18 @@ const LabelComparePanel: React.FC<Props> = ({ columns, onClose, available, corpu
                           : `SmPC text retrieved ${fmtCorpusDate(d!.retrieved || '')}`}
                       </div>
                     )}
+                    {cols[i].source === 'eu' && (() => {
+                      // The last weekly label check could not re-verify this one
+                      // against EMA: say so, the text shown is the last verified one.
+                      const chk = getEuLabelCheck();
+                      if (chk?.downloadFailed.includes(cols[i].slug)) return (
+                        <div className="text-[10px] font-semibold text-amber-700 leading-snug mt-0.5">EMA has published a newer version; its download failed in the last weekly run — this is the previous verified text</div>
+                      );
+                      if (chk?.unchecked.includes(cols[i].slug)) return (
+                        <div className="text-[10px] text-amber-700 leading-snug mt-0.5">not re-checked against EMA in the last weekly run (EMA rate limit) — last verified text shown</div>
+                      );
+                      return null;
+                    })()}
                     {cols[i].source === 'us' && (
                       <div className="text-[10px] text-slate-400 leading-snug" title="openFDA/DailyMed carry the label currently in use (Structured Product Labeling). FDA notes it can differ from the last FDA-approved labeling listed in Drugs@FDA.">
                         current in-use label (DailyMed) — can differ from the last FDA-approved version

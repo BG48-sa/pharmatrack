@@ -60,8 +60,15 @@ const publishLabels = (srcDir, outSub, indexName, releaseId) => {
     } catch { /* skip */ }
   }
   const idxFile = join(root, indexName);
-  const stamp = existsSync(idxFile) ? (JSON.parse(readFileSync(idxFile, 'utf8')).generated || 'dev') : 'dev';
-  const indexText = JSON.stringify({ generated: stamp, release: releaseId, count: files.length, drugs });
+  const srcIdx = existsSync(idxFile) ? JSON.parse(readFileSync(idxFile, 'utf8')) : {};
+  const stamp = srcIdx.generated || 'dev';
+  // What the last weekly run could NOT re-verify (EMA rate limit / time budget)
+  // and which changed labels failed to download (previous extract kept) — the
+  // app names those labels as "not re-checked" instead of implying all are current.
+  const known = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string' && drugs[x]) : []);
+  const unchecked = known(srcIdx.unchecked), downloadFailed = known(srcIdx.downloadFailed);
+  const indexText = JSON.stringify({ generated: stamp, release: releaseId, count: files.length,
+    ...(unchecked.length ? { unchecked } : {}), ...(downloadFailed.length ? { downloadFailed } : {}), drugs });
   writeFileSync(join(outDir, indexName), indexText);
   console.log(`[copy-data] published ${files.length} ${outSub.toUpperCase()} files + manifest`);
   const matches = {};

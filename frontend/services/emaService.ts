@@ -27,6 +27,10 @@ export const __setEmaData = (d: EmaData): void => { data = d; };
 
 export const emaGeneratedDate = (): string => data.generated;
 
+/** True once an EU catalogue has been applied. An empty list before that is
+ *  "still loading" (or "unavailable"), never "no authorised medicines". */
+export const emaCatalogueLoaded = (): boolean => (data.authorised?.length || 0) > 0;
+
 // CHMP opinion -> European Commission decision is ~67 days by law.
 const EC_DECISION_LAG_DAYS = 67;
 

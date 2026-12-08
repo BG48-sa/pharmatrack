@@ -5,12 +5,12 @@ import { findDiseaseMatches, buildDiseaseComparison, DiseaseEntity, DiseaseMatch
 import DiseaseClassCard from './components/DiseaseClassCard';
 import { buildBiomarkerComparison, Biomarker } from './services/biomarkers';
 import { getUpcomingPdufa } from './services/pdufa';
-import { primeBundledData, refreshLiveData, getLastRefresh, getReleaseInfo, getReleaseManifest, loadLabelIndex, describeDataFreshness } from './services/liveData';
+import { primeBundledData, refreshLiveData, getLastRefresh, getReleaseInfo, getReleaseManifest, loadLabelIndex, describeDataFreshness, getEuLabelCheck } from './services/liveData';
 import { searchTrials, TrialRegion, lastTrialTotal } from './services/clinicalTrials';
 import { DrugDataResponse, Trial, DrugDetailData } from './types';
 import DrugList from './components/DrugList';
 import PdufaList from './components/PdufaList';
-import { AnnouncementBanner, AnnouncementHint } from './components/AnnouncementList';
+import { AnnouncementBanner, AnnouncementHint, UsFreshnessLine } from './components/AnnouncementList';
 import TrialList from './components/TrialList';
 import NovelList from './components/NovelList';
 import EuropeView from './components/EuropeView';
@@ -32,7 +32,7 @@ import { getWatched, setWatched as persistWatched } from './services/watchlist';
 import { setUsLabelIndex } from './services/usLabels';
 import { syncIndicationAlerts } from './services/notifications';
 import { consumeSpotlightOpen } from './services/spotlight';
-import { recentApprovals, approvalToDetail } from './services/emaService';
+import { recentApprovals, approvalToDetail, emaCatalogueLoaded } from './services/emaService';
 import { drugKey } from './services/notes';
 import { storeGet, storeSet } from './services/storage';
 import { useMediaQuery } from './services/useMediaQuery';
@@ -456,6 +456,12 @@ export default function App() {
   // Bumped once the runtime data refresh lands, so views recompute over the
   // fresher snapshots (bundled data renders first; this swaps in live data).
   const [dataVersion, setDataVersion] = useState(0);
+  // Whether the data snapshots have arrived: 'loading' until the shipped copy or
+  // the live release is applied, 'unavailable' when both attempts brought
+  // nothing. Views show this instead of a false "no results" (8.12.2026: a slow
+  // reload showed "No authorised medicines · 0 of 0" before 1,577 appeared).
+  const [dataState, setDataState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
+  const [dataAttempt, setDataAttempt] = useState(0);
 
   // A window kept open for days runs the build it was opened with. The release
   // manifest names the pipeline commit that published the data; when it differs
@@ -521,7 +527,7 @@ export default function App() {
     let cancelled = false;
     primeBundledData().then((applied) => {
       if (cancelled) return;
-      if (applied > 0) setDataVersion((v) => v + 1);
+      if (applied > 0) { setDataVersion((v) => v + 1); setDataState('ready'); }
       loadDefaultData();
     });
     return () => {
@@ -538,7 +544,11 @@ export default function App() {
     refreshLiveData().then((updated) => {
       if (cancelled) return;
       checkForNewBuild();
-      if (updated === 0) return;
+      if (updated === 0) {
+        setDataState((st) => (st === 'ready' || emaCatalogueLoaded() ? 'ready' : 'unavailable'));
+        return;
+      }
+      setDataState('ready');
       setDataVersion((v) => v + 1);
       loadIndexes(); // re-check the label indexes against the release just applied
       if (!isSearchMode) loadDefaultData();
@@ -547,7 +557,7 @@ export default function App() {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [dataAttempt]);
 
   // Monotonic request ids: a slow, superseded response must never overwrite
   // the result of a newer search (or of a clear).
@@ -834,6 +844,9 @@ export default function App() {
         {view === 'europe' ? (
           <EuropeView
             key={`eu-${dataVersion}`}
+            dataState={dataState}
+            labelCheck={getEuLabelCheck() /* App re-renders when the label index arrives (setSmpcIndex) */}
+            onRetryData={() => { setDataState('loading'); setDataAttempt((n) => n + 1); }}
             query={europeQuery}
             onSelect={setDetail}
             lastVisitISO={lastVisit}
@@ -876,6 +889,7 @@ export default function App() {
                     ? `Found ${activeData.drugs.length} approved drug(s) matching "${currentQuery}".`
                     : 'The newest original FDA approvals (new NDAs and BLAs from Drugs@FDA, rebuilt nightly, plus CBER cell & gene therapies), with EMA authorisation dates. New formulations of existing drugs and generics are left out. Search by drug, ingredient, company, disease/indication, or class — or tap 351(k) Biosimilars or Cell & gene therapy.'}
                 </p>
+                {!isSearchMode && <UsFreshnessLine />}
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-[11px] text-slate-500">
                   <span className="font-semibold text-slate-600">Official generics registers:</span>
                   <a href="https://www.fda.gov/drugs/drug-and-biologic-approval-and-ind-activity-reports/first-generic-drug-approvals" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-blue-600 active:text-blue-800 font-medium">

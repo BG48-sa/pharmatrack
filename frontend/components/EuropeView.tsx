@@ -12,8 +12,11 @@ import {
   pipelineToDetail,
   splitAreas,
   distinctMedicines,
+  emaCatalogueLoaded,
   EmaFilter,
 } from '../services/emaService';
+import { getDataFreshness, EuLabelCheck } from '../services/liveData';
+import Loader from './Loader';
 import { EmaMedicine, EmaPipelineItem, EmaGoneItem, DrugDetailData } from '../types';
 import EmaBadges from './EmaBadges';
 import { findDiseaseMatches, DiseaseEntity, classForInn } from '../services/diseaseEntities';
@@ -35,7 +38,50 @@ interface Props {
   onWatchIndication?: (term: string) => void;
   /** Open the side-by-side comparison for a curated disease drug class. */
   onCompareDisease?: (e: DiseaseEntity) => void;
+  /** Whether the data snapshots have arrived (App.tsx). Until the EU catalogue
+   *  is applied the tab says "loading" / "unavailable", never "no medicines". */
+  dataState?: 'loading' | 'ready' | 'unavailable';
+  onRetryData?: () => void;
+  /** Result of the last weekly EU label check (from the label index, once loaded). */
+  labelCheck?: EuLabelCheck | null;
 }
+
+const fmtShort = (iso?: string | null): string | null => {
+  if (!iso) return null;
+  const d = new Date(iso.slice(0, 10));
+  return isNaN(d.getTime()) ? null : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+};
+
+/** One line per source under the sub-tabs: how current the catalogue and the
+ *  label texts are, and — when the last weekly label check could not re-check
+ *  everything against EMA — how many labels were not re-verified (they are
+ *  shown from their last verified extract, not treated as wrong). */
+const EuSourceStatus: React.FC<{ check?: EuLabelCheck | null }> = ({ check }) => {
+  const f = getDataFreshness();
+  const cat = fmtShort(f?.currentThrough.euCatalogue);
+  const labels = fmtShort(f?.currentThrough.euLabels || check?.generated);
+  const notRechecked = (check?.unchecked.length || 0);
+  const failed = check?.downloadFailed.length || 0;
+  const labelsStale = f?.sources?.ema_epar_documents?.status === 'STALE' || notRechecked > 0 || failed > 0;
+  if (!cat && !labels) return null;
+  return (
+    <p className="text-[11px] text-slate-500 leading-snug mb-3 flex flex-wrap gap-x-2">
+      {cat && <span>Catalogue: EMA report of {cat}</span>}
+      {labels && (
+        <span>
+          · Label texts checked against EMA {labels}
+          {labelsStale && (notRechecked || failed) ? (
+            <span className="text-amber-700">
+              {' '}— {notRechecked ? `${notRechecked} not re-checked (EMA rate limit)` : ''}
+              {notRechecked && failed ? ', ' : ''}
+              {failed ? `${failed} update${failed === 1 ? '' : 's'} not yet downloaded` : ''}; those show their last verified version
+            </span>
+          ) : null}
+        </span>
+      )}
+    </p>
+  );
+};
 
 type SubView = 'approved' | 'expected' | 'withdrawn';
 
@@ -190,7 +236,7 @@ const ShowMore: React.FC<{ shown: number; total: number; onMore: () => void }> =
     </button>
   ) : null;
 
-const EuropeView: React.FC<Props> = ({ query, onSelect, lastVisitISO, onSearchTrials, watchedTerms, onWatchIndication, onCompareDisease }) => {
+const EuropeView: React.FC<Props> = ({ query, onSelect, lastVisitISO, onSearchTrials, watchedTerms, onWatchIndication, onCompareDisease, dataState = 'ready', onRetryData, labelCheck }) => {
   const [sub, setSub] = useState<SubView>('approved');
   const [filter, setFilter] = useState<EmaFilter>('all');
   // Unread tracking: a record is NEW while DrugRadar first imported it within
@@ -282,6 +328,27 @@ const EuropeView: React.FC<Props> = ({ query, onSelect, lastVisitISO, onSearchTr
       active ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500'
     }`;
 
+  // No catalogue applied yet: loading or unavailable — never "0 of 0" / "No
+  // authorised medicines", which would be a false negative.
+  if (!emaCatalogueLoaded()) {
+    return dataState === 'unavailable' ? (
+      <div role="alert" className="mx-4 my-10 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-5 text-center">
+        <p className="font-bold text-slate-900">EU catalogue unavailable right now</p>
+        <p className="text-[13px] text-slate-600 mt-1 leading-relaxed">
+          The EMA medicine list could not be loaded (no connection, or the download failed). This is not a search result —
+          nothing has been removed.
+        </p>
+        {onRetryData && (
+          <button onClick={onRetryData} className="mt-3 px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white active:bg-blue-700">
+            Try again
+          </button>
+        )}
+      </div>
+    ) : (
+      <Loader message="Loading the EU catalogue…" />
+    );
+  }
+
   return (
     <div className="px-4">
       {/* Announce result counts to screen readers as the search/filter changes. */}
@@ -306,6 +373,8 @@ const EuropeView: React.FC<Props> = ({ query, onSelect, lastVisitISO, onSearchTr
           </button>
         )}
       </div>
+
+      <EuSourceStatus check={labelCheck} />
 
       {/* Filter chips — Advanced therapy is the CAT remit, surfaced first. */}
       <div className="flex gap-2 overflow-x-auto pb-1 mb-3 hide-scrollbar" style={{ scrollbarWidth: 'none' }}>

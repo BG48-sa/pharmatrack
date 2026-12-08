@@ -6,9 +6,21 @@ Why these sources: fda.gov itself is Akamai-protected and rejects plain HTTP
 clients, so the press releases are read through feeds that mirror them:
   1. Google News RSS restricted to site:fda.gov — surfaces the FDA's own
      press releases (titles verbatim, links via news.google.com redirect).
-  2. Drugs.com "New Drug Approvals" feed — manufacturer announcements whose
-     titles usually carry "Brand (generic)" names, which gives the app
-     searchable drug names for the no-results hint.
+  2. Drugs.com "New Drug Approvals" feed — THIRD-PARTY news (manufacturer
+     announcements re-published by Drugs.com, not the FDA) whose titles usually
+     carry "Brand (generic)" names. The app labels these items as third-party.
+
+Google News names the publisher at the end of each title. Until December 2026
+that was "- fda.gov"; it is now "- U.S. Food and Drug Administration (.gov)".
+The old suffix test silently dropped every FDA item from about mid-November
+2026, so the feed became Drugs.com-only. FDA items are now recognised by the
+item's <source url="…fda.gov"> element OR either suffix.
+
+Drug names: headline heuristics (parentheses, INN suffixes) PLUS a dictionary of
+names DrugRadar already knows (EU and US catalogues, US labels, Novel list) — a
+brand found in the headline also brings its INN ("Ozempic" → semaglutide), so a
+search for either finds the announcement. Generic English words that happen to
+end like an INN ("peptide", "nucleotide") are never names.
 
 Output (frontend/announcements.json):
   { "generated": "YYYY-MM-DD",
@@ -42,7 +54,54 @@ DRUGSCOM_FEED = 'https://www.drugs.com/feeds/new_drug_approvals.xml'
 NAME_STOPWORDS = {
     'fda', 'us', 'u.s.', 'covid', 'hiv', 'ema', 'eu', 'the', 'and', 'or',
     'update', 'updated', 'new', 'first', 'gene', 'therapy', 'chemotherapy',
+    # English / class words with an INN-like ending (3.12.2026: "Ozempic Pill,
+    # the Only Oral GLP-1 Peptide" was tagged only "peptide")
+    'peptide', 'peptides', 'polypeptide', 'nucleotide', 'oligonucleotide',
+    'oligonucleotides', 'statin', 'statins', 'insulin', 'vaccine', 'antibody',
+    'pill', 'tablet', 'injection', 'dose', 'higher', 'oral', 'adults', 'patients',
+    'syndrome', 'disease', 'disorder', 'cancer', 'tumor', 'tumors', 'lymphoma',
 }
+
+# Publisher suffixes Google News appends to FDA's own pages.
+FDA_SUFFIX = re.compile(r'\s*-\s*(fda\.gov|U\.S\. Food and Drug Administration(\s*\(\.gov\))?)\s*$', re.I)
+
+FRONTEND = Path(__file__).resolve().parent.parent
+
+
+def known_names(root: Path = FRONTEND) -> dict[str, set[str]]:
+    """Drug names DrugRadar already knows, lowercase single words → the names to
+    tag when the word appears in a headline (itself + the INN of a brand).
+    Missing / unreadable files are skipped: the heuristics still work alone."""
+    out: dict[str, set[str]] = {}
+
+    def load(name):
+        try:
+            return json.loads((root / name).read_text(encoding='utf-8'))
+        except Exception:  # noqa: BLE001
+            return None
+
+    def add(brand: str | None, inn: str | None) -> None:
+        b = (brand or '').strip().lower()
+        i = (inn or '').strip().lower()
+        i_word = i.split()[0] if i else ''
+        i_ok = bool(re.fullmatch(r'[a-z][a-z\-]{5,}', i_word)) and i_word not in NAME_STOPWORDS
+        if re.fullmatch(r'[a-z][a-z\-]{3,}', b) and b not in NAME_STOPWORDS:
+            out.setdefault(b, {b}).update({i_word} if i_ok else set())
+        if i_ok:
+            out.setdefault(i_word, {i_word})
+
+    for d in ((load('uspi-index.json') or {}).get('drugs') or {}).values():
+        add(d.get('brand'), d.get('inn') or d.get('usGeneric'))
+    for m in (load('ema-medicines.json') or {}).get('authorised') or []:
+        add(m.get('n'), m.get('inn') or m.get('sub'))
+    for it in (load('us-recent.json') or {}).get('items') or []:
+        for p in it.get('products') or []:
+            ings = p.get('active_ingredients') or []
+            add(p.get('brand_name'), ings[0].get('name') if len(ings) == 1 else None)
+    for year in (load('novel-approvals.json') or {}).values():
+        for r in year if isinstance(year, list) else []:
+            add(r.get('brandName'), r.get('genericName'))
+    return out
 
 
 def fetch(url: str) -> ET.Element | None:
@@ -63,10 +122,15 @@ def parse_date(item: ET.Element) -> str | None:
         return None
 
 
-def extract_names(title: str) -> list[str]:
+def extract_names(title: str, known: dict[str, set[str]] | None = None) -> list[str]:
     """Pull probable drug names out of a headline: 'Rasonque (daraxonrasib)'
-    yields both words. Heuristic by design — empty is fine (title still shown)."""
+    yields both words; a known brand anywhere in the title ('Genentech’s
+    Gazyva for …') yields itself and its INN. Empty is fine (title still shown)."""
     names: list[str] = []
+    for word in re.findall(r"[A-Za-z][A-Za-z\-]{3,}", title):
+        hit = (known or {}).get(word.lower())
+        if hit:
+            names.extend(hit)
     for inner in re.findall(r'\(([A-Za-z][A-Za-z \-]{2,60})\)', title):
         for word in re.split(r'[ /]+and[ /]+|[,/]| with ', inner):
             word = word.strip().strip('-')
@@ -94,7 +158,15 @@ def extract_names(title: str) -> list[str]:
     return sorted(set(names))
 
 
-def collect() -> list[dict]:
+def is_fda_item(item: ET.Element, title: str) -> bool:
+    src = item.find('source')
+    if src is not None and 'fda.gov' in (src.get('url') or '').lower():
+        return True
+    return bool(FDA_SUFFIX.search(title))
+
+
+def collect(known: dict[str, set[str]] | None = None) -> list[dict]:
+    known = known_names() if known is None else known
     cutoff = (datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)).strftime('%Y-%m-%d')
     items: list[dict] = []
 
@@ -105,9 +177,9 @@ def collect() -> list[dict]:
         for item in root.iter('item'):
             title = (item.findtext('title') or '').strip()
             # Google appends the publisher — keep only FDA's own pages.
-            if not title.lower().endswith('- fda.gov'):
+            if not is_fda_item(item, title):
                 continue
-            title = re.sub(r'\s*-\s*fda\.gov$', '', title, flags=re.I)
+            title = FDA_SUFFIX.sub('', title)
             # Generic fda.gov index pages sometimes match the query ("Fast
             # Track Approvals", "What Is the Approval Process…"). Real press
             # headlines start with "FDA <verb>s …".
@@ -121,7 +193,7 @@ def collect() -> list[dict]:
                 'url': (item.findtext('link') or '').strip(),
                 'date': date,
                 'source': 'FDA',
-                'names': extract_names(title),
+                'names': extract_names(title, known),
             })
 
     root = fetch(DRUGSCOM_FEED)
@@ -140,7 +212,7 @@ def collect() -> list[dict]:
                 'url': (item.findtext('link') or '').strip(),
                 'date': date,
                 'source': 'Drugs.com',
-                'names': extract_names(title),
+                'names': extract_names(title, known),
             })
 
     # Dedupe on normalized title, newest first, cap.
@@ -170,7 +242,11 @@ def main() -> int:
     }
     out_path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     named = sum(1 for i in items if i['names'])
-    print(f'[announcements] wrote {len(items)} items ({named} with drug names) -> {out_path}')
+    fda = sum(1 for i in items if i['source'] == 'FDA')
+    print(f'[announcements] wrote {len(items)} items ({fda} from FDA, {len(items) - fda} from Drugs.com; '
+          f'{named} with drug names) -> {out_path}')
+    if not fda:
+        print('[announcements] WARN: no FDA press release in the feed — only third-party items', file=sys.stderr)
     return 0
 
 

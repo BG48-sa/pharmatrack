@@ -43,7 +43,9 @@ export const findAnnouncements = (query: string): Announcement[] => {
   if (q.length < 4) return [];
   return getAnnouncements(60).filter(
     (a) =>
-      a.names.some((n) => n.includes(q) || q.includes(n)) ||
+      // a name inside the query only counts when it is a real word of it
+      // ("ozempic pill" → ozempic), never a generic fragment
+      a.names.some((n) => n.includes(q) || (n.length >= 5 && new RegExp(`\\b${n.replace(/[^a-z0-9-]/g, '')}\\b`).test(q))) ||
       a.title.toLowerCase().includes(q),
   );
 };
