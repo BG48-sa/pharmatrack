@@ -1035,7 +1035,7 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="w-full max-w-md mx-auto sm:max-w-xl pad:max-w-5xl px-4 pt-5 pb-8 mt-2 border-t border-slate-200">
+      <footer className="w-full max-w-md mx-auto sm:max-w-xl pad:max-w-5xl px-4 pt-5 pb-[calc(env(safe-area-inset-bottom)+2rem)] mt-2 border-t border-slate-200">
         <p className="text-[11px] leading-relaxed text-slate-400">
           <span className="font-semibold text-slate-500">For informational purposes only — not medical advice.</span>{' '}
           DrugRadar is an independent project and is <span className="font-medium text-slate-500">not affiliated with, endorsed by, or verified by</span> the
