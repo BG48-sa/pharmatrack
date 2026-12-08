@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-08",
- "checkedAt": "2026-12-08T03:11:00Z",
+ "checkedAt": "2026-12-08T20:52:51Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -11,17 +11,39 @@
   "ecDecisionDays": 120
  },
  "summary": {
-  "total": 123,
-  "unresolved": 37,
+  "total": 125,
+  "unresolved": 38,
   "byStatus": {
-   "AWAITING_USPI": 16,
+   "AWAITING_USPI": 17,
    "AWAITING_EC_DECISION": 13,
    "AWAITING_SMPC": 7,
    "LABEL_AVAILABLE": 1,
-   "LABEL_VERIFIED": 86
+   "LABEL_VERIFIED": 87
   },
   "alerts": 14,
-  "transitions": [],
+  "transitions": [
+   {
+    "id": "FDA:velexbru",
+    "drug": "Velexbru",
+    "from": null,
+    "to": "AWAITING_USPI",
+    "note": "new"
+   },
+   {
+    "id": "FDA:jyelei",
+    "drug": "Jyelei",
+    "from": null,
+    "to": "AWAITING_USPI",
+    "note": "new"
+   },
+   {
+    "id": "FDA:velexbru",
+    "drug": "Velexbru",
+    "from": "AWAITING_USPI",
+    "to": "LABEL_VERIFIED",
+    "note": "USPI verified: set ID 619b658a-c202-48d7-9b4c-0c0891e52cca, label version 2 of 2026-12-03"
+   }
+  ],
   "closed": [],
   "retracted": []
  },
@@ -126,6 +148,86 @@
   }
  ],
  "entries": [
+  {
+   "id": "FDA:velexbru",
+   "jurisdiction": "FDA",
+   "drug": "Velexbru",
+   "inn": "tirabrutinib",
+   "applicationNumber": "NDA219758",
+   "approvalDate": "2026-12-03",
+   "sources": [
+    "drugsfda"
+   ],
+   "summary": null,
+   "sponsor": "Deciphera Pharms",
+   "biosimilar": null,
+   "status": "LABEL_VERIFIED",
+   "firstSeen": "2026-12-08",
+   "statusSince": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "AWAITING_USPI",
+     "note": "entered the queue"
+    },
+    {
+     "date": "2026-12-08",
+     "status": "LABEL_VERIFIED",
+     "note": "USPI verified: set ID 619b658a-c202-48d7-9b4c-0c0891e52cca, label version 2 of 2026-12-03"
+    }
+   ],
+   "lastChecked": "2026-12-08",
+   "checks": {
+    "applicationMatch": true,
+    "nameMatch": true,
+    "nameBasis": "brand",
+    "indicationsPresent": true,
+    "prescription": true,
+    "harmonised": true
+   },
+   "label": {
+    "setId": "619b658a-c202-48d7-9b4c-0c0891e52cca",
+    "splId": "5771ded7-05de-4109-bb58-8b965df5ce21",
+    "effective": "2026-12-03",
+    "version": "2",
+    "detected": "2026-12-08",
+    "retrieved": "2026-12-08",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=619b658a-c202-48d7-9b4c-0c0891e52cca",
+    "source": "openFDA drug label (US Prescribing Information)",
+    "usBrand": "Velexbru",
+    "usGeneric": "TIRABRUTINIB",
+    "applicationNumber": "NDA219758",
+    "harmonised": true,
+    "sha256": "ba2f29deb8556986fd8c784bf27c990cd8d550d7603e46d4b1c345ae78d5b28a",
+    "indications": "1 INDICATIONS AND USAGE VELEXBRU is a kinase inhibitor indicated for the treatment of adult patients with primary central nervous system lymphoma (PCNSL) who have received at least 1 prior line of therapy, including a high-dose methotrexate-based regimen. This indication is approved under accelerated approval based on response rate and durability of response [see Clinical Studies ( 14.1 )] . Continued approval for this indication may be contingent upon verification and description of clinical benefit in a confirmatory trial. VELEXBRU is a kinase inhibitor indicated for the treatment of adult patients with primary central nervous system lymphoma (PCNSL) who have received at least 1 prior line of therapy, including a high-dose methotrexate-based regimen. ( 1 ) This indication is approved under accelerated approval based on response rate and durability of response. Continued approval for this indication may be contingent upon verification and description of clinical benefit in a confirmatory trial."
+   }
+  },
+  {
+   "id": "FDA:jyelei",
+   "jurisdiction": "FDA",
+   "drug": "Jyelei",
+   "inn": "aflibercept-cyyn",
+   "applicationNumber": "BLA761435",
+   "approvalDate": "2026-12-03",
+   "sources": [
+    "drugsfda"
+   ],
+   "summary": null,
+   "sponsor": "Alvotech Usa Inc",
+   "biosimilar": true,
+   "status": "AWAITING_USPI",
+   "firstSeen": "2026-12-08",
+   "statusSince": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "status": "AWAITING_USPI",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-08",
+   "note": "biosimilar: no SPL at openFDA or DailyMed 5 days after approval — expected until commercial launch"
+  },
   {
    "id": "FDA:ekitna",
    "jurisdiction": "FDA",
