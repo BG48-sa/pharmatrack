@@ -12,15 +12,6 @@
       ]
     },
     {
-      "title": "FDA grants accelerated approval to tirabrutinib for primary central nervous system lymphoma",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPaFZScXFCQ25CYl9sN25KM0pfc1g5bWFHMW9CcVJOZUo1OHdmNzc4VDdMa19POWpHTGFHVUFNcFdxSFEzeHpjYkR5QVcxSTg0VGRMSTkyVkRCNkEwYWlkYXVZUXI3X3dZXzFPVDh3b1hqMTZPaXFoS2dnaUdxNllGWFotYlZqMUZsQmgyVmdwSnFDOGFUN0xjYmZ1aUo0SWltNlRJUHRsX0ZmbHNlTnFrYV9PZTR5dWpoRnlWVVQ5NThlWFpjTEE?oc=5",
-      "date": "2026-12-03",
-      "source": "FDA",
-      "names": [
-        "tirabrutinib"
-      ]
-    },
-    {
       "title": "FDA Grants Accelerated Approval to Velexbru (tirabrutinib) for the Treatment of Primary Central Nervous System Lymphoma",
       "url": "https://www.drugs.com/newdrugs/fda-grants-accelerated-approval-velexbru-tirabrutinib-primary-central-nervous-lymphoma-6951.html",
       "date": "2026-12-03",
@@ -168,15 +159,6 @@
       "names": []
     },
     {
-      "title": "FDA grants accelerated approval to neladalkib",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPeHFUa2tXZGg5eUlUTVIySkxla3hiSGtyV0dBY3VMbkY0TWpIQ2lDNmlqYnRlTGJzMG5PcENjV0wzU0lxMm8wWkhpN3RsU1ZEYlRnOTQ0cGRZYUNYYk96bk5mM3Q0aVdsaUFLaU5KSk5iUlNWa0l4NE1xUzh6Y0pUb2lTY1ZIQk5nZi1QbXNncUk4SE9fUjBiSlpYS0g4N3o0ZC16NnNiTWl0ZUwwSnpMUzB1M1FwUUZDZmZQcTVreDlrRVN3YlBGM2dpazBjSjNxSkpOaDZ3?oc=5",
-      "date": "2026-11-17",
-      "source": "FDA",
-      "names": [
-        "neladalkib"
-      ]
-    },
-    {
       "title": "FDA Approves Lembaz (adrabetadex) to Improve Survival in Infantile-Onset Niemann-Pick Disease, Type C",
       "url": "https://www.drugs.com/newdrugs/fda-approves-lembaz-adrabetadex-improve-survival-infantile-onset-niemann-pick-type-c-6941.html",
       "date": "2026-11-17",
@@ -231,6 +213,29 @@
       "date": "2026-11-16",
       "source": "Drugs.com",
       "names": []
+    },
+    {
+      "title": "FDA Approves Pebrilzo (pertuzumab-qcay), a Biosimilar to Perjeta",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-pebrilzo-pertuzumab-qcay-biosimilar-perjeta-6935.html",
+      "date": "2026-11-16",
+      "source": "Drugs.com",
+      "names": [
+        "pebrilzo",
+        "perjeta",
+        "pertuzumab",
+        "pertuzumab-qcay"
+      ]
+    },
+    {
+      "title": "FDA Approves Klygefa (gefurulimab) for the Treatment of Generalised Myasthenia Gravis",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-klygefa-gefurulimab-generalised-myasthenia-gravis-6933.html",
+      "date": "2026-11-16",
+      "source": "Drugs.com",
+      "names": [
+        "gefurulimab",
+        "gefurulimab-gaks",
+        "klygefa"
+      ]
     }
   ]
 }
