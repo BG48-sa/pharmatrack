@@ -357,6 +357,10 @@ const DrugDetail: React.FC<DrugDetailProps> = ({ data, onClose, onViewTrials, on
   // the whole result list for as long as a medicine was selected.
   const sheetShown = !useMediaQuery('(min-width: 800px)');
   useScrollLock(sheetShown);
+  // Once the sheet is scrolled past its title, a slim bar keeps the medicine's
+  // name (and the close button) in view — further down (access status, HTA
+  // sources, notes) it was no longer clear which medicine the section is for.
+  const [pinTitle, setPinTitle] = useState(false);
 
   return (
     <div role="dialog" aria-modal="true" aria-label="Medicine detail"
@@ -366,7 +370,21 @@ const DrugDetail: React.FC<DrugDetailProps> = ({ data, onClose, onViewTrials, on
       <div
         className="bg-white rounded-t-3xl sm:rounded-3xl p-6 w-full sm:max-w-md max-h-[88vh] overflow-y-auto overscroll-contain shadow-2xl relative animate-in slide-in-from-bottom-4 duration-300 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]"
         onClick={(e) => e.stopPropagation()}
+        onScroll={(e) => setPinTitle((e.currentTarget as HTMLDivElement).scrollTop > 110)}
       >
+        <div className="sticky -top-6 z-20 -mx-6 -mt-6 h-0">
+          {pinTitle && (
+            <div className="bg-white/95 backdrop-blur-xl border-b border-slate-100 rounded-t-3xl pl-6 pr-3 py-2 flex items-center gap-2 min-w-0">
+              <span className="font-bold text-slate-900 truncate">{data.brandName}</span>
+              {data.genericName && data.genericName !== '—' && data.genericName.toLowerCase() !== data.brandName.toLowerCase() && (
+                <span className="text-xs text-slate-500 truncate">{data.genericName}</span>
+              )}
+              <button onClick={onClose} className="ml-auto shrink-0 p-2 text-slate-400 hover:text-slate-600 bg-slate-50 rounded-full" aria-label="Close">
+                <X size={18} />
+              </button>
+            </div>
+          )}
+        </div>
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 bg-slate-50 rounded-full z-10"

@@ -65,21 +65,19 @@ const EuSourceStatus: React.FC<{ check?: EuLabelCheck | null }> = ({ check }) =>
   const labelsStale = f?.sources?.ema_epar_documents?.status === 'STALE' || notRechecked > 0 || failed > 0;
   if (!cat && !labels) return null;
   return (
-    <p className="text-[11px] text-slate-500 leading-snug mb-3 flex flex-wrap gap-x-2">
-      {cat && <span>Catalogue: EMA report of {cat}</span>}
+    <div className="text-[11px] text-slate-500 leading-snug mb-3 space-y-0.5">
+      {cat && <p>EU catalogue: EMA report of {cat}</p>}
       {labels && (
-        <span>
-          · Label texts checked against EMA {labels}
+        <p>
+          Label texts: checked against EMA {labels}
           {labelsStale && (notRechecked || failed) ? (
             <span className="text-amber-700">
-              {' '}— {notRechecked ? `${notRechecked} not re-checked (EMA rate limit)` : ''}
-              {notRechecked && failed ? ', ' : ''}
-              {failed ? `${failed} update${failed === 1 ? '' : 's'} not yet downloaded` : ''}; those show their last verified version
+              {' '}({[notRechecked ? `${notRechecked} not re-checked — EMA rate limit` : '', failed ? `${failed} update${failed === 1 ? '' : 's'} pending` : ''].filter(Boolean).join(', ')}; last verified text shown)
             </span>
           ) : null}
-        </span>
+        </p>
       )}
-    </p>
+    </div>
   );
 };
 
