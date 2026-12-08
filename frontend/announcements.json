@@ -1,12 +1,24 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "items": [
     {
       "title": "FDA Approves Genentech’s Gazyva for Systemic Lupus Erythematosus, the Most Common Form of Lupus",
       "url": "https://www.drugs.com/newdrugs/fda-approves-genentech-s-gazyva-systemic-lupus-erythematosus-most-common-lupus-6952.html",
       "date": "2026-12-04",
       "source": "Drugs.com",
-      "names": []
+      "names": [
+        "gazyva",
+        "obinutuzumab"
+      ]
+    },
+    {
+      "title": "FDA grants accelerated approval to tirabrutinib for primary central nervous system lymphoma",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPaFZScXFCQ25CYl9sN25KM0pfc1g5bWFHMW9CcVJOZUo1OHdmNzc4VDdMa19POWpHTGFHVUFNcFdxSFEzeHpjYkR5QVcxSTg0VGRMSTkyVkRCNkEwYWlkYXVZUXI3X3dZXzFPVDh3b1hqMTZPaXFoS2dnaUdxNllGWFotYlZqMUZsQmgyVmdwSnFDOGFUN0xjYmZ1aUo0SWltNlRJUHRsX0ZmbHNlTnFrYV9PZTR5dWpoRnlWVVQ5NThlWFpjTEE?oc=5",
+      "date": "2026-12-03",
+      "source": "FDA",
+      "names": [
+        "tirabrutinib"
+      ]
     },
     {
       "title": "FDA Grants Accelerated Approval to Velexbru (tirabrutinib) for the Treatment of Primary Central Nervous System Lymphoma",
@@ -24,7 +36,18 @@
       "date": "2026-12-03",
       "source": "Drugs.com",
       "names": [
-        "peptide"
+        "ozempic",
+        "semaglutide"
+      ]
+    },
+    {
+      "title": "FDA approves bezuclastinib in combination with sunitinib for advanced gastrointestinal stromal tumors",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYzBhS2Z0Vm9xSlRZbjVTTjQ5WmdGYkxBWWJnSE1NejdDZkpNQUtvMUpxQVljUk02WUZoTmVDaDVIaXFtMVNSX05WM2ltYVZhVXlWbVFXMmFZR180aHczdng0ZHB0RkY4eURpT1pxOFcxZ3h4bm1XQjJIUkJlbTdCd1I3MWt5VW1WeHNrN3EyWDdoOXVVSzM2YndwSnFUSllRTjVZNXlhdVRuaDh4MDg1TDhMMWo2a3dDZVppcWF3NExIbWxod1BlMkZ1X1U?oc=5",
+      "date": "2026-11-24",
+      "source": "FDA",
+      "names": [
+        "bezuclastinib",
+        "sunitinib"
       ]
     },
     {
@@ -33,7 +56,8 @@
       "date": "2026-11-24",
       "source": "Drugs.com",
       "names": [
-        "bacfenssi"
+        "bacfenssi",
+        "doxycycline"
       ]
     },
     {
@@ -44,6 +68,29 @@
       "names": [
         "bezuclastinib",
         "ekitna"
+      ]
+    },
+    {
+      "title": "FDA Approves First Treatment for Limb-Girdle Muscular Dystrophy Type 2I/R9",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQeDZ3RFZDX3V1X1NkVHZHU3dYZUk2VWU2VW90SGEtUExSb2lsMG1XcUhzV1BrNmFVMEt4S2R6MzFVTTBxV1JEU25QLWI2NzV1cnpMYmQwZEQ5SEdrQXlNWFpTVTFOVnJ4SDQ5aFMybk5HVVVPd2QzM21TRUtPanI4ejdJdkx3bU5nZDF3VVc3Q1dRUUJrdHpfenVMWW55OTdNMFVNRTJ2c05nNUNGTTM5dXpkZkQwTDZ5YjlMN3pR?oc=5",
+      "date": "2026-11-23",
+      "source": "FDA",
+      "names": []
+    },
+    {
+      "title": "FDA Approves First New Hormone Therapy for Early-Stage Breast Cancer in More Than 20 Years",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPazMzdXBST3J1UDA3TzZZWWFMNXFuNXNLLUtCTkd1eE1tYmt1UWtiYVVncF9rVzJKUW15S2hmYjExUXAzZUVpSlUwOGoyVWtxbFA1eGRPLXRyRWhSaHhDdU9mTUNJamdwWF9QdS1mV1F1bTVjVFItYkNwRUdhMi1pWVBtSnl2MXFaYjZLcDR5YUhsNFBIemlDYlo1WURvQkUzYlpJYklGMDZQeVNyVUVDU0MxakNVdE9YQ3lnRHFObk1QUVcybG04SFRn?oc=5",
+      "date": "2026-11-23",
+      "source": "FDA",
+      "names": []
+    },
+    {
+      "title": "FDA approves giredestrant",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOTnhCcHFkX1FSY0ZTanFtYzhKYjRXSnpXLUxOLVBmTUF3VzNuNmdWdXdnMXdmWGRrOW4wNWtyXzQwRFl5Y1REUmxxdW5NNnhHVXR6MkdUdV93WW1UNV9Tb01EQXZCMVd1UkFIUUFYcnBDWVJOdFVjcGZCYXF1Y09Zb0NuN3duMkNYc3VuRGFtY0lIcHBuSzRtZks4Sl9YS1d5ZS13TVd3bTBuTVlKX3A2TWxBMjc0aHEwdUdpdnIxeV9JSGtNTktYQ0IwbHMweUt1a241R05B?oc=5",
+      "date": "2026-11-23",
+      "source": "FDA",
+      "names": [
+        "giredestrant"
       ]
     },
     {
@@ -82,8 +129,16 @@
       "date": "2026-11-20",
       "source": "Drugs.com",
       "names": [
-        "syndrome"
+        "sogroya",
+        "somapacitan"
       ]
+    },
+    {
+      "title": "FDA Approves First Drug to Treat Neurological Symptoms of Type 3 Gaucher Disease",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOcXhIZGs1N0hiTlZ4NElWOFAwZ1dOR1JCSG1DWmRUaDhvaEV2VkRwelViU3duQV9fb2tOdkphTUdWdFVBLU9PZG5kYlN6WFVqazQyUVBDTG5EY0cwN0F5Tm1lOHVNSVZIc1VPWmFfYXI5TWRoZEZUZXVHWWtRQXlHenVXeFhZc3V4WldRZW1rTWdZbktWSlJtbFJuczlrc203eDNTcUs4OW1kNTlrQ2tkd1hIYVVDV2ctRGR2Rk1iMWFhQTFO?oc=5",
+      "date": "2026-11-18",
+      "source": "FDA",
+      "names": []
     },
     {
       "title": "FDA Approves Infilbray (venglustat) to Treat Neurological Manifestations of Type 3 Gaucher Disease",
@@ -103,6 +158,22 @@
       "names": [
         "cemdisiran",
         "livsayis"
+      ]
+    },
+    {
+      "title": "FDA Approves First Drug Shown to Help Patients with Infantile-Onset Niemann-Pick Disease Type C Live Longer",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNdERNNDR4QkROU1Vxc1Z6VlZ1d292cWs3emUtLUcxT2VLTGliYVA2MTI0c1pfc29ZRjdrZ0F0RWw2TGhzTTI4aS1hcm1tQVVxdGZOR283c1FNdUY0Ymw1NkZ3a21KeF9kTTdBR3YtNGdHNHgtOEU3RkdsbjVVZmY3VF9hck1OVW9CdUpqNFo4ZjEtcXZSeE50a2hyQW5fcWd3WXd5emQwcG5Xc2dLVTMyT3hiT1J5OHdSUzZoZ21nRzYtd3NmVDI0bk9NN0NVT3BLc1VvUDhjTm5tTXE0dDhscHpVSW13QQ?oc=5",
+      "date": "2026-11-17",
+      "source": "FDA",
+      "names": []
+    },
+    {
+      "title": "FDA grants accelerated approval to neladalkib",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPeHFUa2tXZGg5eUlUTVIySkxla3hiSGtyV0dBY3VMbkY0TWpIQ2lDNmlqYnRlTGJzMG5PcENjV0wzU0lxMm8wWkhpN3RsU1ZEYlRnOTQ0cGRZYUNYYk96bk5mM3Q0aVdsaUFLaU5KSk5iUlNWa0l4NE1xUzh6Y0pUb2lTY1ZIQk5nZi1QbXNncUk4SE9fUjBiSlpYS0g4N3o0ZC16NnNiTWl0ZUwwSnpMUzB1M1FwUUZDZmZQcTVreDlrRVN3YlBGM2dpazBjSjNxSkpOaDZ3?oc=5",
+      "date": "2026-11-17",
+      "source": "FDA",
+      "names": [
+        "neladalkib"
       ]
     },
     {
@@ -130,7 +201,19 @@
       "url": "https://www.drugs.com/newdrugs/novartis-cosentyx-becomes-first-only-fda-approved-anti-il-17-biologic-polymyalgia-rheumatica-6939.html",
       "date": "2026-11-17",
       "source": "Drugs.com",
-      "names": []
+      "names": [
+        "cosentyx",
+        "secukinumab"
+      ]
+    },
+    {
+      "title": "FDA approves pimicotinib for symptomatic tenosynovial giant cell tumor",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQaXg1UDd4V0FfeklrUjl0YlNSRFNibnRUd3JWajhxR0EtTEFUVlFCOHdoOEl6RlVySVJpNTM3U0xNVHJ5SW5RMHoyZVJRWkxvcmRZaEZVUTlCdkRCWUhEOG5hZDJsR2FvVmFaV2t5RTlacjZWalNWM2JKd256a3cxT1RVWnBGZ1hUNlRnUGxoX1hadnFXSGluNTBuaTJQdzBrbmo5V1lXRkNHUVBFMVE?oc=5",
+      "date": "2026-11-16",
+      "source": "FDA",
+      "names": [
+        "pimicotinib"
+      ]
     },
     {
       "title": "FDA Approves Wilserdly (giredestrant) for ER-Positive, ESR1-Mutated Advanced Breast Cancer",
@@ -148,96 +231,6 @@
       "date": "2026-11-16",
       "source": "Drugs.com",
       "names": []
-    },
-    {
-      "title": "FDA Approves Pebrilzo (pertuzumab-qcay), a Biosimilar to Perjeta",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-pebrilzo-pertuzumab-qcay-biosimilar-perjeta-6935.html",
-      "date": "2026-11-16",
-      "source": "Drugs.com",
-      "names": [
-        "pebrilzo",
-        "pertuzumab",
-        "pertuzumab-qcay"
-      ]
-    },
-    {
-      "title": "FDA Approves Klygefa (gefurulimab) for the Treatment of Generalised Myasthenia Gravis",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-klygefa-gefurulimab-generalised-myasthenia-gravis-6933.html",
-      "date": "2026-11-16",
-      "source": "Drugs.com",
-      "names": [
-        "gefurulimab",
-        "klygefa"
-      ]
-    },
-    {
-      "title": "Genentech’s Gazyva Becomes the First FDA-Approved Treatment for Primary Membranous Nephropathy",
-      "url": "https://www.drugs.com/newdrugs/genentech-s-gazyva-becomes-first-fda-approved-primary-membranous-nephropathy-6934.html",
-      "date": "2026-11-15",
-      "source": "Drugs.com",
-      "names": []
-    },
-    {
-      "title": "Perioperative Imfinzi Approved in the US in Novel Regimen with Neoadjuvant Enfortumab Vedotin for Patients with Muscle-Invasive Bladder Cancer",
-      "url": "https://www.drugs.com/newdrugs/perioperative-imfinzi-approved-us-novel-regimen-neoadjuvant-enfortumab-vedotin-patients-muscle-6932.html",
-      "date": "2026-11-13",
-      "source": "Drugs.com",
-      "names": [
-        "enfortumab"
-      ]
-    },
-    {
-      "title": "FDA Approves Pimjetmi (pimicotinib) for Patients with Tenosynovial Giant Cell Tumor",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-pimjetmi-pimicotinib-patients-tenosynovial-giant-cell-tumor-6931.html",
-      "date": "2026-11-10",
-      "source": "Drugs.com",
-      "names": [
-        "pimicotinib",
-        "pimjetmi"
-      ]
-    },
-    {
-      "title": "FDA Approves Sunharbo (asundexian) in Combination with Antiplatelet Therapy for Secondary Stroke Prevention",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-sunharbo-asundexian-combination-antiplatelet-therapy-secondary-stroke-prevention-6930.html",
-      "date": "2026-11-09",
-      "source": "Drugs.com",
-      "names": [
-        "asundexian",
-        "sunharbo"
-      ]
-    },
-    {
-      "title": "Johnson & Johnson Announces U.S. FDA Approval of Rybrevant Faspro (amivantamab and hyaluronidase-lpuj) as First and Only Dual-Targeted Therapy for Advanced Head and Neck Cancer",
-      "url": "https://www.drugs.com/newdrugs/johnson-johnson-announces-u-s-fda-approval-rybrevant-faspro-amivantamab-hyaluronidase-lpuj-first-6929.html",
-      "date": "2026-11-05",
-      "source": "Drugs.com",
-      "names": [
-        "amivantamab",
-        "faspro",
-        "hyaluronidase-lpuj"
-      ]
-    },
-    {
-      "title": "FDA Grants Accelerated Approval to Voceryq (doruxapapogene ralaplasmid and lalikinogene sifuplasmid-gxfd) for Recurrent Respiratory Papillomatosis",
-      "url": "https://www.drugs.com/newdrugs/fda-grants-accelerated-approval-voceryq-doruxapapogene-ralaplasmid-lalikinogene-sifuplasmid-gxfd-6928.html",
-      "date": "2026-10-30",
-      "source": "Drugs.com",
-      "names": [
-        "doruxapapogene",
-        "lalikinogene",
-        "voceryq"
-      ]
-    },
-    {
-      "title": "Ilumya (tildrakizumab-asmn) Approved in the U.S. for the Treatment of Adults with Active Psoriatic Arthritis",
-      "url": "https://www.drugs.com/newdrugs/ilumya-tildrakizumab-asmn-approved-u-s-adults-active-psoriatic-arthritis-6927.html",
-      "date": "2026-10-30",
-      "source": "Drugs.com",
-      "names": [
-        "ilumya",
-        "tildrakizumab",
-        "tildrakizumab-asmn"
-      ]
     }
   ]
 }

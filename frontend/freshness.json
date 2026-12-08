@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-08T06:17:16Z",
+ "checkedAt": "2026-12-08T14:37:04Z",
  "status": "STALE",
  "probed": true,
  "currentThrough": {
@@ -7,8 +7,9 @@
   "euLabels": "2026-12-07",
   "usApprovals": "2026-12-07",
   "usApprovalsAnnounced": "2026-12-04",
+  "usApprovalsNewest": "2026-11-24",
   "usLabels": "2026-12-07",
-  "pipelineRun": "2026-12-08T06:17:16Z"
+  "pipelineRun": "2026-12-08T14:37:04Z"
  },
  "sources": {
   "ema_medicines_report": {
@@ -20,8 +21,8 @@
    "sha256": "bf5ac59566c9c4259cd4f0459cc5ba79de5b900c756497f0298a14434ebe7fab",
    "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
    "sourceUpdatedAt": "2026-12-08",
-   "sourceAgeDays": 0.26,
-   "fetchedAt": "2026-12-08T06:15:50+00:00",
+   "sourceAgeDays": 0.61,
+   "fetchedAt": "2026-12-08T14:35:43+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
     "value": "2026-12-08T05:00:07Z",
@@ -34,9 +35,9 @@
    "cadence": "daily download, no own watermark",
    "status": "OK",
    "count": 44,
-   "sha256": "3e6a445a812ef95504bad96b524fc969ed83584972edf24d15d672c0d16e16e4",
+   "sha256": "ae04c490950a6f533dc6a92a6ea636a04478d07f26d7999b3e5f1433baa49082",
    "sourceUpdatedAt": null,
-   "fetchedAt": "2026-12-08T06:15:51+00:00",
+   "fetchedAt": "2026-12-08T14:35:44+00:00",
    "fetchedAgeDays": 0.0,
    "notes": []
   },
@@ -62,7 +63,7 @@
     }
    },
    "sourceUpdatedAt": "2026-12-07T05:54:00Z",
-   "sourceAgeDays": 1.02,
+   "sourceAgeDays": 1.36,
    "fetchedAt": "2026-12-07",
    "probe": {
     "value": "2026-12-08T04:45:07Z",
@@ -79,11 +80,11 @@
    "count": 3509,
    "approvals": 109,
    "newestOriginalApproval": "2026-11-24",
-   "sha256": "864c701e751c258699fceb450d9c3423605ecb2c62f436a6509a1d5b799f19dd",
+   "sha256": "939e36b0e86ac36e9e0629108baa3e30f787de1da0fb17eba10c8ca6a4525dc3",
    "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251208+TO+20261215]",
    "sourceUpdatedAt": "2026-12-07",
-   "sourceAgeDays": 1.26,
-   "fetchedAt": "2026-12-08T06:15:55+00:00",
+   "sourceAgeDays": 1.61,
+   "fetchedAt": "2026-12-08T14:35:52+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
     "value": "2026-12-07",
@@ -106,9 +107,9 @@
    "url": "https://api.fda.gov/drug/label.json",
    "sourceUpdatedAt": "2026-12-07",
    "fetchedAt": "2026-12-07",
-   "sourceAgeDays": 1.26,
+   "sourceAgeDays": 1.61,
    "probe": {
-    "value": "2026-12-07",
+    "value": "2026-12-08",
     "kind": "meta.last_updated"
    },
    "notes": []
@@ -120,7 +121,7 @@
    "count": 103,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-11-24",
-   "sourceAgeDays": 14.26,
+   "sourceAgeDays": 14.61,
    "missing": null,
    "notes": []
   },
@@ -130,9 +131,11 @@
    "status": "OK",
    "count": 25,
    "fetchedAt": "2026-12-08",
-   "fetchedAgeDays": 0.26,
+   "fetchedAgeDays": 0.61,
+   "fdaItems": 9,
+   "thirdPartyItems": 16,
    "sourceUpdatedAt": "2026-12-04",
-   "sourceAgeDays": 4.26,
+   "sourceAgeDays": 4.61,
    "notes": []
   },
   "fda_cber_cgt": {
@@ -142,7 +145,7 @@
    "count": 55,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-10-30",
-   "sourceAgeDays": 39.26,
+   "sourceAgeDays": 39.61,
    "notes": []
   },
   "fda_cdx_list": {
@@ -152,7 +155,7 @@
    "count": 235,
    "fetchedAt": "2026-11-30",
    "sourceUpdatedAt": "2026-11-03",
-   "sourceAgeDays": 35.26,
+   "sourceAgeDays": 35.61,
    "probe": {
     "kind": "openFDA device/pma companion-diagnostic decisions after list date",
     "count": 1,
@@ -177,7 +180,7 @@
    "version": "2.1 (revision 1)",
    "url": "EMA/4040/2026",
    "sourceUpdatedAt": "2026-01-19",
-   "sourceAgeDays": 323.26,
+   "sourceAgeDays": 323.61,
    "notes": []
   },
   "biomarkers_table": {
@@ -186,7 +189,7 @@
    "status": "OK",
    "count": 26,
    "sourceUpdatedAt": "2026-07-13",
-   "sourceAgeDays": 148.26,
+   "sourceAgeDays": 148.61,
    "notes": []
   },
   "pdufa_watchlist": {
@@ -202,5 +205,5 @@
    "notes": []
   }
  },
- "previousCheckedAt": "2026-12-08T03:11:01Z"
+ "previousCheckedAt": "2026-12-08T06:17:16Z"
 }
