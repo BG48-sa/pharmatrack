@@ -2,6 +2,16 @@
   "generated": "2026-12-09",
   "items": [
     {
+      "title": "FDA Approves Arayhu (atomoxetine) Oral Solution for the Treatment of ADHD",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-arayhu-atomoxetine-oral-solution-adhd-6957.html",
+      "date": "2026-12-07",
+      "source": "Drugs.com",
+      "names": [
+        "arayhu",
+        "atomoxetine"
+      ]
+    },
+    {
       "title": "FDA Approves Jyelei (aflibercept-cyyn), an Interchangeable Biosimilar to Eylea",
       "url": "https://www.drugs.com/newdrugs/fda-approves-jyelei-aflibercept-cyyn-interchangeable-biosimilar-eylea-6953.html",
       "date": "2026-12-04",
@@ -225,16 +235,6 @@
       "source": "FDA",
       "names": [
         "pimicotinib"
-      ]
-    },
-    {
-      "title": "FDA Approves Wilserdly (giredestrant) for ER-Positive, ESR1-Mutated Advanced Breast Cancer",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-wilserdly-giredestrant-er-positive-esr1-mutated-advanced-breast-cancer-6938.html",
-      "date": "2026-11-16",
-      "source": "Drugs.com",
-      "names": [
-        "giredestrant",
-        "wilserdly"
       ]
     }
   ]

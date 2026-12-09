@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-09",
- "checkedAt": "2026-12-09T00:19:56Z",
+ "checkedAt": "2026-12-09T03:57:18Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -12,16 +12,24 @@
  },
  "summary": {
   "total": 125,
-  "unresolved": 38,
+  "unresolved": 37,
   "byStatus": {
-   "AWAITING_USPI": 17,
+   "AWAITING_USPI": 16,
    "AWAITING_EC_DECISION": 13,
    "AWAITING_SMPC": 7,
    "LABEL_AVAILABLE": 1,
-   "LABEL_VERIFIED": 87
+   "LABEL_VERIFIED": 88
   },
-  "alerts": 14,
-  "transitions": [],
+  "alerts": 13,
+  "transitions": [
+   {
+    "id": "FDA:hovilpri",
+    "drug": "Hovilpri",
+    "from": "AWAITING_USPI",
+    "to": "LABEL_VERIFIED",
+    "note": "USPI verified: set ID 7c1ab798-3544-48b3-a35f-b99f11ac9c9b, label version 1 of 2026-10-09"
+   }
+  ],
   "closed": [],
   "retracted": []
  },
@@ -67,13 +75,6 @@
    "jurisdiction": "FDA",
    "status": "AWAITING_USPI",
    "message": "no US prescribing information at openFDA or DailyMed 54 days after approval"
-  },
-  {
-   "id": "FDA:hovilpri",
-   "drug": "Hovilpri",
-   "jurisdiction": "FDA",
-   "status": "AWAITING_USPI",
-   "message": "no US prescribing information at openFDA or DailyMed 61 days after approval"
   },
   {
    "id": "FDA:lyrfigtu",
@@ -1274,9 +1275,9 @@
    ],
    "summary": "To treat adults with weakened immune systems who have mucocutaneous lesions caused by herpes simplex virus infection and have not responded to other therapies",
    "sponsor": "Aicuris Anti-infect",
-   "status": "AWAITING_USPI",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-10-21",
+   "statusSince": "2026-12-09",
    "history": [
     {
      "date": "2026-10-21",
@@ -1287,10 +1288,39 @@
      "date": "2026-10-24",
      "status": "AWAITING_USPI",
      "note": "merged FDA:hovilpr into FDA:hovilpri: same medicine as Hovilpri (INN + approval date) — brand misspelt at Drugs@FDA"
+    },
+    {
+     "date": "2026-12-09",
+     "status": "LABEL_VERIFIED",
+     "note": "USPI verified: set ID 7c1ab798-3544-48b3-a35f-b99f11ac9c9b, label version 1 of 2026-10-09"
     }
    ],
    "lastChecked": "2026-12-09",
-   "alert": "no US prescribing information at openFDA or DailyMed 61 days after approval"
+   "checks": {
+    "applicationMatch": true,
+    "nameMatch": true,
+    "nameBasis": "brand",
+    "indicationsPresent": true,
+    "prescription": false,
+    "harmonised": true
+   },
+   "label": {
+    "setId": "7c1ab798-3544-48b3-a35f-b99f11ac9c9b",
+    "splId": "7c1ab798-3544-48b3-a35f-b99f11ac9c9b",
+    "effective": "2026-10-09",
+    "version": "1",
+    "detected": "2026-12-09",
+    "retrieved": "2026-12-09",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7c1ab798-3544-48b3-a35f-b99f11ac9c9b",
+    "source": "DailyMed SPL (US Prescribing Information; not yet served by openFDA)",
+    "usBrand": "HOVILPRI",
+    "usGeneric": "pritelivir",
+    "applicationNumber": "NDA221154",
+    "harmonised": false,
+    "sha256": "3288822c4ae2e5d32d0e03342ce86c593fdb2b09fab2e11a41587930804619bb",
+    "indications": "1 INDICATIONS AND USAGE HOVILPRI is indicated in immunocompromised adults for the treatment of mucocutaneous lesions caused by herpes simplex virus (HSV) infection that is refractory (with or without documented resistance) to treatment with acyclovir, valacyclovir, or famciclovir [see Clinical Studies ( 14.1 )] . HOVILPRI is a herpes simplex virus (HSV) helicase-primase inhibitor indicated in immunocompromised adults for the treatment of mucocutaneous lesions caused by herpes simplex virus (HSV) infection that is refractory (with or without documented resistance) to treatment with acyclovir, valacyclovir, or famciclovir. ( 1 )",
+    "note": "label read from DailyMed; openFDA does not serve this SPL yet"
+   }
   },
   {
    "id": "FDA:emcitate",
