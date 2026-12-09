@@ -1,6 +1,18 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "items": [
+    {
+      "title": "FDA Approves Jyelei (aflibercept-cyyn), an Interchangeable Biosimilar to Eylea",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-jyelei-aflibercept-cyyn-interchangeable-biosimilar-eylea-6953.html",
+      "date": "2026-12-04",
+      "source": "Drugs.com",
+      "names": [
+        "aflibercept",
+        "aflibercept-cyyn",
+        "eylea",
+        "jyelei"
+      ]
+    },
     {
       "title": "FDA Approves Genentech’s Gazyva for Systemic Lupus Erythematosus, the Most Common Form of Lupus",
       "url": "https://www.drugs.com/newdrugs/fda-approves-genentech-s-gazyva-systemic-lupus-erythematosus-most-common-lupus-6952.html",
@@ -224,13 +236,6 @@
         "giredestrant",
         "wilserdly"
       ]
-    },
-    {
-      "title": "U.S. FDA Approves Igalmi as First At-Home Acute Treatment for Agitation Associated with Schizophrenia, Schizoaffective Disorder, or Bipolar I or II Disorder in Adults",
-      "url": "https://www.drugs.com/newdrugs/u-s-fda-approves-igalmi-first-home-acute-agitation-associated-schizophrenia-schizoaffective-6936.html",
-      "date": "2026-11-16",
-      "source": "Drugs.com",
-      "names": []
     }
   ]
 }
