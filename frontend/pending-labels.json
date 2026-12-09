@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-09",
- "checkedAt": "2026-12-09T03:57:18Z",
+ "checkedAt": "2026-12-09T17:20:32Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -16,18 +16,18 @@
   "byStatus": {
    "AWAITING_USPI": 16,
    "AWAITING_EC_DECISION": 13,
-   "AWAITING_SMPC": 7,
-   "LABEL_AVAILABLE": 1,
+   "AWAITING_SMPC": 6,
+   "LABEL_AVAILABLE": 2,
    "LABEL_VERIFIED": 88
   },
-  "alerts": 13,
+  "alerts": 14,
   "transitions": [
    {
-    "id": "FDA:hovilpri",
-    "drug": "Hovilpri",
-    "from": "AWAITING_USPI",
-    "to": "LABEL_VERIFIED",
-    "note": "USPI verified: set ID 7c1ab798-3544-48b3-a35f-b99f11ac9c9b, label version 1 of 2026-10-09"
+    "id": "EMA:EMEA/H/C/006757",
+    "drug": "Gevalka",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_AVAILABLE",
+    "note": "product information listed by EMA (updated 2026-12-09) — awaiting the weekly label refresh"
    }
   ],
   "closed": [],
@@ -75,6 +75,13 @@
    "jurisdiction": "FDA",
    "status": "AWAITING_USPI",
    "message": "no US prescribing information at openFDA or DailyMed 54 days after approval"
+  },
+  {
+   "id": "FDA:hovilpri",
+   "drug": "Hovilpri",
+   "jurisdiction": "FDA",
+   "status": "LABEL_VERIFIED",
+   "message": "openFDA no longer returns the verified label — check DailyMed"
   },
   {
    "id": "FDA:lyrfigtu",
@@ -1320,7 +1327,8 @@
     "sha256": "3288822c4ae2e5d32d0e03342ce86c593fdb2b09fab2e11a41587930804619bb",
     "indications": "1 INDICATIONS AND USAGE HOVILPRI is indicated in immunocompromised adults for the treatment of mucocutaneous lesions caused by herpes simplex virus (HSV) infection that is refractory (with or without documented resistance) to treatment with acyclovir, valacyclovir, or famciclovir [see Clinical Studies ( 14.1 )] . HOVILPRI is a herpes simplex virus (HSV) helicase-primase inhibitor indicated in immunocompromised adults for the treatment of mucocutaneous lesions caused by herpes simplex virus (HSV) infection that is refractory (with or without documented resistance) to treatment with acyclovir, valacyclovir, or famciclovir. ( 1 )",
     "note": "label read from DailyMed; openFDA does not serve this SPL yet"
-   }
+   },
+   "alert": "openFDA no longer returns the verified label — check DailyMed"
   },
   {
    "id": "FDA:emcitate",
@@ -3479,9 +3487,9 @@
    "opinionDate": "2026-09-17",
    "summary": "The treatment of adult patients with anaplastic lymphoma kinase (ALK)-positive advanced non-small cell lung cancer (NSCLC)",
    "holder": "SFL Pharmaceuticals Deutschland GmbH",
-   "status": "AWAITING_SMPC",
+   "status": "LABEL_AVAILABLE",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-11-19",
+   "statusSince": "2026-12-09",
    "history": [
     {
      "date": "2026-10-18",
@@ -3492,12 +3500,24 @@
      "date": "2026-11-19",
      "status": "AWAITING_SMPC",
      "note": "authorised 2026-11-16 (EU Union Register)"
+    },
+    {
+     "date": "2026-12-09",
+     "status": "LABEL_AVAILABLE",
+     "note": "product information listed by EMA (updated 2026-12-09) — awaiting the weekly label refresh"
     }
    ],
    "lastChecked": "2026-12-09",
    "decisionDate": "2026-11-16",
-   "decisionSource": "EU Union Register",
-   "note": "weekly label refresh could not download the product information last run"
+   "decisionSource": "EMA medicines table",
+   "note": "weekly label refresh could not download the product information last run",
+   "label": {
+    "url": "https://www.ema.europa.eu/en/documents/product-information/gevalka-epar-product-information_en.pdf",
+    "detected": "2026-12-09",
+    "emaUpdated": "2026-12-09",
+    "source": "EMA product information (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/006757"
+   }
   },
   {
    "id": "EMA:EMEA/H/C/006488",
