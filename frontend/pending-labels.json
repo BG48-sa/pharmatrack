@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-10",
- "checkedAt": "2026-12-10T04:35:01Z",
+ "checkedAt": "2026-12-10T15:44:16Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -12,24 +12,46 @@
  },
  "summary": {
   "total": 124,
-  "unresolved": 37,
+  "unresolved": 34,
   "byStatus": {
    "AWAITING_USPI": 16,
-   "AWAITING_EC_DECISION": 13,
+   "AWAITING_EC_DECISION": 12,
    "AWAITING_SMPC": 6,
-   "LABEL_AVAILABLE": 2,
-   "LABEL_VERIFIED": 87
+   "LABEL_AVAILABLE": 0,
+   "LABEL_VERIFIED": 90
   },
-  "alerts": 14,
-  "transitions": [],
-  "closed": [
+  "alerts": 13,
+  "transitions": [
    {
-    "id": "FDA:ambelvist",
-    "drug": "Ambelvist",
-    "status": "LABEL_VERIFIED",
-    "why": "verified; approval older than 180 days — covered by the regular label corpus"
+    "id": "EMA:EMEA/H/C/006731",
+    "drug": "Lifyorli",
+    "from": "AWAITING_EC_DECISION",
+    "to": "AWAITING_SMPC",
+    "note": "authorised 2026-12-03 (EU Union Register)"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006757",
+    "drug": "Gevalka",
+    "from": "LABEL_AVAILABLE",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-10"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006558",
+    "drug": "Klygefa",
+    "from": "LABEL_AVAILABLE",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-10"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006517",
+    "drug": "Evlarco",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-10"
    }
   ],
+  "closed": [],
   "retracted": []
  },
  "alerts": [
@@ -113,13 +135,6 @@
   {
    "id": "EMA:EMEA/H/C/006838",
    "drug": "Riociguat Accord",
-   "jurisdiction": "EMA",
-   "status": "AWAITING_SMPC",
-   "message": "no SmPC extract 83 days after the EU authorisation"
-  },
-  {
-   "id": "EMA:EMEA/H/C/006517",
-   "drug": "Evlarco",
    "jurisdiction": "EMA",
    "status": "AWAITING_SMPC",
    "message": "no SmPC extract 83 days after the EU authorisation"
@@ -3373,6 +3388,36 @@
    "note": "biosimilar: no SPL at openFDA or DailyMed 217 days after approval — expected until commercial launch"
   },
   {
+   "id": "EMA:EMEA/H/C/006731",
+   "jurisdiction": "EMA",
+   "drug": "Lifyorli",
+   "inn": "relacorilant",
+   "emaNumber": "EMEA/H/C/006731",
+   "slug": "lifyorli",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/lifyorli",
+   "opinionDate": "2026-09-17",
+   "summary": "Treatment of adult patients with platinum-resistant epithelial ovarian, fallopian tube, or primary peritoneal cancer",
+   "holder": "Corcept Therapeutics Netherlands B.V.",
+   "status": "AWAITING_SMPC",
+   "firstSeen": "2026-10-18",
+   "statusSince": "2026-12-10",
+   "history": [
+    {
+     "date": "2026-10-18",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    },
+    {
+     "date": "2026-12-10",
+     "status": "AWAITING_SMPC",
+     "note": "authorised 2026-12-03 (EU Union Register)"
+    }
+   ],
+   "lastChecked": "2026-12-10",
+   "decisionDate": "2026-12-03",
+   "decisionSource": "EU Union Register"
+  },
+  {
    "id": "EMA:EMEA/H/C/007122",
    "jurisdiction": "EMA",
    "drug": "Rasonque",
@@ -3432,9 +3477,9 @@
    "opinionDate": "2026-09-17",
    "summary": "The treatment of adult patients with anaplastic lymphoma kinase (ALK)-positive advanced non-small cell lung cancer (NSCLC)",
    "holder": "SFL Pharmaceuticals Deutschland GmbH",
-   "status": "LABEL_AVAILABLE",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-12-09",
+   "statusSince": "2026-12-10",
    "history": [
     {
      "date": "2026-10-18",
@@ -3450,6 +3495,11 @@
      "date": "2026-12-09",
      "status": "LABEL_AVAILABLE",
      "note": "product information listed by EMA (updated 2026-12-09) — awaiting the weekly label refresh"
+    },
+    {
+     "date": "2026-12-10",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-10"
     }
    ],
    "lastChecked": "2026-12-10",
@@ -3458,8 +3508,9 @@
    "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/gevalka-epar-product-information_en.pdf",
+    "retrieved": "2026-12-10",
     "detected": "2026-12-09",
-    "emaUpdated": "2026-12-09",
+    "sha256": "df26be6386a918080895b1dd85a11bee3741ebc2c48a9e684056b5df01b9488e",
     "source": "EMA product information (Annex I, SmPC)",
     "emaNumber": "EMEA/H/C/006757"
    }
@@ -3849,9 +3900,9 @@
    "opinionDate": "2026-09-17",
    "summary": "Treatment of adult patients with generalised myasthemia gravis (gMG)",
    "holder": "Alexion Europe",
-   "status": "LABEL_AVAILABLE",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-12-07",
+   "statusSince": "2026-12-10",
    "history": [
     {
      "date": "2026-10-18",
@@ -3867,6 +3918,11 @@
      "date": "2026-12-07",
      "status": "LABEL_AVAILABLE",
      "note": "product information listed by EMA (updated 2026-12-07) — awaiting the weekly label refresh"
+    },
+    {
+     "date": "2026-12-10",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-10"
     }
    ],
    "lastChecked": "2026-12-10",
@@ -3875,8 +3931,9 @@
    "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/klygefa-epar-product-information_en.pdf",
+    "retrieved": "2026-12-10",
     "detected": "2026-12-07",
-    "emaUpdated": "2026-12-07",
+    "sha256": "09ed8cb2bb6ca42fc7ec50b48983309356a5d44e25b39a5c7f5ee1dfa4e480c5",
     "source": "EMA product information (Annex I, SmPC)",
     "emaNumber": "EMEA/H/C/006558"
    }
@@ -4709,43 +4766,32 @@
    "decisionDate": "2026-09-18",
    "holder": "A. Menarini International Licensing S.A.",
    "decisionSource": "EU Union Register",
-   "status": "AWAITING_SMPC",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-10-18",
+   "statusSince": "2026-12-10",
    "history": [
     {
      "date": "2026-10-18",
      "status": "AWAITING_SMPC",
      "note": "entered the queue"
+    },
+    {
+     "date": "2026-12-10",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-10"
     }
    ],
    "lastChecked": "2026-12-10",
    "summary": "Treatment of primary hypercholesterolaemia or mixed dyslipidaemia.",
    "note": "weekly label refresh could not download the product information last run",
-   "alert": "no SmPC extract 83 days after the EU authorisation"
-  },
-  {
-   "id": "EMA:EMEA/H/C/006731",
-   "jurisdiction": "EMA",
-   "drug": "Lifyorli",
-   "inn": "relacorilant",
-   "emaNumber": "EMEA/H/C/006731",
-   "slug": "lifyorli",
-   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/lifyorli",
-   "opinionDate": "2026-09-17",
-   "summary": "Treatment of adult patients with platinum-resistant epithelial ovarian, fallopian tube, or primary peritoneal cancer",
-   "holder": "Corcept Therapeutics Netherlands B.V.",
-   "status": "AWAITING_EC_DECISION",
-   "firstSeen": "2026-10-18",
-   "statusSince": "2026-10-18",
-   "history": [
-    {
-     "date": "2026-10-18",
-     "status": "AWAITING_EC_DECISION",
-     "note": "entered the queue"
-    }
-   ],
-   "lastChecked": "2026-12-10"
+   "label": {
+    "url": "https://www.ema.europa.eu/en/documents/product-information/evlarco-epar-product-information_en.pdf",
+    "retrieved": "2026-12-10",
+    "detected": "2026-12-10",
+    "sha256": "ddc14ad6d223c1412a1172b3adf2dcc146b15f2912de6987452eafee0fd7830b",
+    "source": "EMA product information (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/006517"
+   }
   },
   {
    "id": "EMA:EMEA/H/C/006626",
