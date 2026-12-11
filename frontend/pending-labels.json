@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "checkedAt": "2026-12-11T06:48:59Z",
+ "checkedAt": "2026-12-11T09:27:28Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -20,16 +20,8 @@
    "LABEL_AVAILABLE": 2,
    "LABEL_VERIFIED": 91
   },
-  "alerts": 11,
-  "transitions": [
-   {
-    "id": "FDA:lyrfigtu",
-    "drug": "Lyrfigtu",
-    "from": "AWAITING_USPI",
-    "to": "LABEL_VERIFIED",
-    "note": "USPI verified: set ID c68ab3d3-c6ef-4a73-8021-d80aa1be22a9, label version 1 of 2026-09-29"
-   }
-  ],
+  "alerts": 12,
+  "transitions": [],
   "closed": [],
   "retracted": []
  },
@@ -79,6 +71,13 @@
   {
    "id": "FDA:hovilpri",
    "drug": "Hovilpri",
+   "jurisdiction": "FDA",
+   "status": "LABEL_VERIFIED",
+   "message": "openFDA no longer returns the verified label — check DailyMed"
+  },
+  {
+   "id": "FDA:lyrfigtu",
+   "drug": "Lyrfigtu",
    "jurisdiction": "FDA",
    "status": "LABEL_VERIFIED",
    "message": "openFDA no longer returns the verified label — check DailyMed"
@@ -1688,7 +1687,8 @@
     "sha256": "2fcae9f19f3c0c86eddc0fd03df5025236d7feda09c0c488b946d92d3e5d11ed",
     "indications": "1 INDICATIONS AND USAGE LYRFIGTU is indicated for the treatment of adults with previously treated, unresectable, locally advanced or metastatic cholangiocarcinoma harboring a fibroblast growth factor receptor 2 (FGFR2) fusion or other rearrangement [see Dosage and Administration (2.1) ]. LYRFIGTU is a kinase inhibitor indicated for the treatment of adults with previously treated, unresectable, locally advanced or metastatic cholangiocarcinoma harboring a FGFR2 fusion or other rearrangement. ( 1 , 2.1 )",
     "note": "label read from DailyMed; openFDA does not serve this SPL yet"
-   }
+   },
+   "alert": "openFDA no longer returns the verified label — check DailyMed"
   },
   {
    "id": "FDA:fayuvi",
