@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "checkedAt": "2026-12-11T02:01:38Z",
+ "checkedAt": "2026-12-11T06:48:59Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -12,36 +12,22 @@
  },
  "summary": {
   "total": 124,
-  "unresolved": 34,
+  "unresolved": 33,
   "byStatus": {
-   "AWAITING_USPI": 16,
+   "AWAITING_USPI": 15,
    "AWAITING_EC_DECISION": 11,
    "AWAITING_SMPC": 5,
    "LABEL_AVAILABLE": 2,
-   "LABEL_VERIFIED": 90
+   "LABEL_VERIFIED": 91
   },
-  "alerts": 12,
+  "alerts": 11,
   "transitions": [
    {
-    "id": "EMA:EMEA/H/C/006940",
-    "drug": "Fovlussea",
-    "from": "AWAITING_EC_DECISION",
-    "to": "AWAITING_SMPC",
-    "note": "authorised 2026-12-09 (EMA medicines table)"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006940",
-    "drug": "Fovlussea",
-    "from": "AWAITING_SMPC",
-    "to": "LABEL_AVAILABLE",
-    "note": "product information listed by EMA (updated 2026-12-10) — awaiting the weekly label refresh"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006516",
-    "drug": "Ubeslo",
-    "from": "AWAITING_SMPC",
-    "to": "LABEL_AVAILABLE",
-    "note": "product information listed by EMA (updated 2026-12-10) — awaiting the weekly label refresh"
+    "id": "FDA:lyrfigtu",
+    "drug": "Lyrfigtu",
+    "from": "AWAITING_USPI",
+    "to": "LABEL_VERIFIED",
+    "note": "USPI verified: set ID c68ab3d3-c6ef-4a73-8021-d80aa1be22a9, label version 1 of 2026-09-29"
    }
   ],
   "closed": [],
@@ -96,13 +82,6 @@
    "jurisdiction": "FDA",
    "status": "LABEL_VERIFIED",
    "message": "openFDA no longer returns the verified label — check DailyMed"
-  },
-  {
-   "id": "FDA:lyrfigtu",
-   "drug": "Lyrfigtu",
-   "jurisdiction": "FDA",
-   "status": "AWAITING_USPI",
-   "message": "no US prescribing information at openFDA or DailyMed 79 days after approval"
   },
   {
    "id": "FDA:tauklarify",
@@ -1669,18 +1648,47 @@
    ],
    "summary": "To adults with previously treated unresectable, locally advanced or metastatic cholangiocarcinoma harboring a fibroblast growth factor receptor 2 gene fusion or other rearrangement",
    "sponsor": "Elevar",
-   "status": "AWAITING_USPI",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-10-18",
+   "statusSince": "2026-12-11",
    "history": [
     {
      "date": "2026-10-18",
      "status": "AWAITING_USPI",
      "note": "entered the queue"
+    },
+    {
+     "date": "2026-12-11",
+     "status": "LABEL_VERIFIED",
+     "note": "USPI verified: set ID c68ab3d3-c6ef-4a73-8021-d80aa1be22a9, label version 1 of 2026-09-29"
     }
    ],
    "lastChecked": "2026-12-11",
-   "alert": "no US prescribing information at openFDA or DailyMed 79 days after approval"
+   "checks": {
+    "applicationMatch": true,
+    "nameMatch": true,
+    "nameBasis": "brand",
+    "indicationsPresent": true,
+    "prescription": false,
+    "harmonised": true
+   },
+   "label": {
+    "setId": "c68ab3d3-c6ef-4a73-8021-d80aa1be22a9",
+    "splId": "0fb280b2-87de-40ca-9f13-4ca6106c0140",
+    "effective": "2026-09-29",
+    "version": "1",
+    "detected": "2026-12-11",
+    "retrieved": "2026-12-11",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c68ab3d3-c6ef-4a73-8021-d80aa1be22a9",
+    "source": "DailyMed SPL (US Prescribing Information; not yet served by openFDA)",
+    "usBrand": "LYRFIGTU",
+    "usGeneric": "LIRAFUGRATINIB",
+    "applicationNumber": "NDA220425",
+    "harmonised": false,
+    "sha256": "2fcae9f19f3c0c86eddc0fd03df5025236d7feda09c0c488b946d92d3e5d11ed",
+    "indications": "1 INDICATIONS AND USAGE LYRFIGTU is indicated for the treatment of adults with previously treated, unresectable, locally advanced or metastatic cholangiocarcinoma harboring a fibroblast growth factor receptor 2 (FGFR2) fusion or other rearrangement [see Dosage and Administration (2.1) ]. LYRFIGTU is a kinase inhibitor indicated for the treatment of adults with previously treated, unresectable, locally advanced or metastatic cholangiocarcinoma harboring a FGFR2 fusion or other rearrangement. ( 1 , 2.1 )",
+    "note": "label read from DailyMed; openFDA does not serve this SPL yet"
+   }
   },
   {
    "id": "FDA:fayuvi",
