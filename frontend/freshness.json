@@ -1,15 +1,15 @@
 {
- "checkedAt": "2026-12-11T06:48:59Z",
+ "checkedAt": "2026-12-11T20:05:17Z",
  "status": "STALE",
  "probed": true,
  "currentThrough": {
   "euCatalogue": "2026-12-11",
   "euLabels": "2026-12-10",
-  "usApprovals": "2026-12-08",
+  "usApprovals": "2026-12-09",
   "usApprovalsAnnounced": "2026-12-10",
   "usApprovalsNewest": "2026-12-03",
   "usLabels": "2026-12-10",
-  "pipelineRun": "2026-12-11T06:48:59Z"
+  "pipelineRun": "2026-12-11T20:05:17Z"
  },
  "sources": {
   "ema_medicines_report": {
@@ -17,15 +17,15 @@
    "cadence": "about weekly",
    "status": "OK",
    "count": 1579,
-   "pending": 11,
-   "sha256": "9ab2d755da3f181e37e1fae26d575d748d4c5452513f987e401a10218b19e866",
+   "pending": 20,
+   "sha256": "92c24cd8f811a1bee369e706236297310582e112ee839caf0847a1aee3ec973d",
    "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
    "sourceUpdatedAt": "2026-12-11",
-   "sourceAgeDays": 0.28,
-   "fetchedAt": "2026-12-11T06:47:45+00:00",
+   "sourceAgeDays": 0.84,
+   "fetchedAt": "2026-12-11T20:03:58+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
-    "value": "2026-12-11T05:00:10Z",
+    "value": "2026-12-11T17:00:12Z",
     "kind": "Last-Modified"
    },
    "notes": []
@@ -37,7 +37,7 @@
    "count": 47,
    "sha256": "f4c9e5ade4213854e7cc10fd729b5b5e02b1fb791cdcbcb7598efba13194e52e",
    "sourceUpdatedAt": null,
-   "fetchedAt": "2026-12-11T06:47:46+00:00",
+   "fetchedAt": "2026-12-11T20:03:59+00:00",
    "fetchedAgeDays": 0.0,
    "notes": []
   },
@@ -63,10 +63,10 @@
     }
    },
    "sourceUpdatedAt": "2026-12-10T05:51:49Z",
-   "sourceAgeDays": 1.04,
+   "sourceAgeDays": 1.59,
    "fetchedAt": "2026-12-10",
    "probe": {
-    "value": "2026-12-11T04:45:08Z",
+    "value": "2026-12-11T16:45:08Z",
     "kind": "Last-Modified"
    },
    "notes": [
@@ -77,17 +77,17 @@
    "name": "openFDA Drugs@FDA (US approvals)",
    "cadence": "openFDA: weekly dataset refresh",
    "status": "OK",
-   "count": 3502,
+   "count": 3514,
    "approvals": 111,
    "newestOriginalApproval": "2026-12-03",
-   "sha256": "1680fa0da60202bc8ea32f3bcb62622fa62df4dff77a15ce36105a265057ddd8",
+   "sha256": "e9e1b0dd5f8af8cea2fc4edd19d9b833f03c55974b38685e1ec3a4e6c1a04487",
    "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251211+TO+20261218]",
-   "sourceUpdatedAt": "2026-12-08",
-   "sourceAgeDays": 3.28,
-   "fetchedAt": "2026-12-11T06:47:52+00:00",
+   "sourceUpdatedAt": "2026-12-09",
+   "sourceAgeDays": 2.84,
+   "fetchedAt": "2026-12-11T20:04:07+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
-    "value": "2026-12-08",
+    "value": "2026-12-09",
     "kind": "meta.last_updated"
    },
    "lag": {
@@ -107,9 +107,9 @@
    "url": "https://api.fda.gov/drug/label.json",
    "sourceUpdatedAt": "2026-12-10",
    "fetchedAt": "2026-12-10",
-   "sourceAgeDays": 1.28,
+   "sourceAgeDays": 1.84,
    "probe": {
-    "value": "2026-12-09",
+    "value": "2026-12-11",
     "kind": "meta.last_updated"
    },
    "notes": []
@@ -121,7 +121,7 @@
    "count": 103,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-11-24",
-   "sourceAgeDays": 17.28,
+   "sourceAgeDays": 17.84,
    "missing": [
     {
      "name": "Velexbru (tirabrutinib)",
@@ -130,7 +130,7 @@
     }
    ],
    "notes": [
-    "1 FDA approval(s) not in the roster, oldest 8 d ago: Velexbru (tirabrutinib) (2026-12-03, Drugs@FDA TYPE 1)",
+    "1 FDA approval(s) not in the roster, oldest 9 d ago: Velexbru (tirabrutinib) (2026-12-03, Drugs@FDA TYPE 1)",
     "export the current year from fda.gov → scripts/data/novel-<year>.xlsx, run build-novel-approvals.py"
    ]
   },
@@ -140,11 +140,11 @@
    "status": "OK",
    "count": 25,
    "fetchedAt": "2026-12-11",
-   "fetchedAgeDays": 0.28,
+   "fetchedAgeDays": 0.84,
    "fdaItems": 10,
    "thirdPartyItems": 15,
    "sourceUpdatedAt": "2026-12-10",
-   "sourceAgeDays": 1.28,
+   "sourceAgeDays": 1.84,
    "notes": []
   },
   "fda_cber_cgt": {
@@ -154,7 +154,7 @@
    "count": 55,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-10-30",
-   "sourceAgeDays": 42.28,
+   "sourceAgeDays": 42.84,
    "notes": []
   },
   "fda_cdx_list": {
@@ -164,7 +164,7 @@
    "count": 235,
    "fetchedAt": "2026-11-30",
    "sourceUpdatedAt": "2026-11-03",
-   "sourceAgeDays": 38.28,
+   "sourceAgeDays": 38.84,
    "probe": {
     "kind": "openFDA device/pma companion-diagnostic decisions after list date",
     "count": 1,
@@ -189,7 +189,7 @@
    "version": "2.1 (revision 1)",
    "url": "EMA/4040/2026",
    "sourceUpdatedAt": "2026-01-19",
-   "sourceAgeDays": 326.28,
+   "sourceAgeDays": 326.84,
    "notes": []
   },
   "biomarkers_table": {
@@ -198,7 +198,7 @@
    "status": "OK",
    "count": 26,
    "sourceUpdatedAt": "2026-07-13",
-   "sourceAgeDays": 151.28,
+   "sourceAgeDays": 151.84,
    "notes": []
   },
   "pdufa_watchlist": {
@@ -214,5 +214,5 @@
    "notes": []
   }
  },
- "previousCheckedAt": "2026-12-11T02:01:40Z"
+ "previousCheckedAt": "2026-12-11T06:48:59Z"
 }

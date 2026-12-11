@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "checkedAt": "2026-12-11T09:27:28Z",
+ "checkedAt": "2026-12-11T20:05:16Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -11,17 +11,81 @@
   "ecDecisionDays": 120
  },
  "summary": {
-  "total": 124,
-  "unresolved": 33,
+  "total": 133,
+  "unresolved": 42,
   "byStatus": {
    "AWAITING_USPI": 15,
-   "AWAITING_EC_DECISION": 11,
+   "AWAITING_EC_DECISION": 20,
    "AWAITING_SMPC": 5,
    "LABEL_AVAILABLE": 2,
    "LABEL_VERIFIED": 91
   },
-  "alerts": 12,
-  "transitions": [],
+  "alerts": 11,
+  "transitions": [
+   {
+    "id": "EMA:EMEA/H/C/006443",
+    "drug": "Ambelvist",
+    "from": null,
+    "to": "AWAITING_EC_DECISION",
+    "note": "new"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006815",
+    "drug": "Lipfendra",
+    "from": null,
+    "to": "AWAITING_EC_DECISION",
+    "note": "new"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006204",
+    "drug": "mFlusiva",
+    "from": null,
+    "to": "AWAITING_EC_DECISION",
+    "note": "new"
+   },
+   {
+    "id": "EMA:EMEA/H/C/005750",
+    "drug": "Pasatru",
+    "from": null,
+    "to": "AWAITING_EC_DECISION",
+    "note": "new"
+   },
+   {
+    "id": "EMA:EMEA/H/C/007131",
+    "drug": "Secorzio",
+    "from": null,
+    "to": "AWAITING_EC_DECISION",
+    "note": "new"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006896",
+    "drug": "Talemqi",
+    "from": null,
+    "to": "AWAITING_EC_DECISION",
+    "note": "new"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006515",
+    "drug": "Yorlivi",
+    "from": null,
+    "to": "AWAITING_EC_DECISION",
+    "note": "new"
+   },
+   {
+    "id": "EMA:EMEA/H/C/005995",
+    "drug": "Bevqolva",
+    "from": null,
+    "to": "AWAITING_EC_DECISION",
+    "note": "new"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006770",
+    "drug": "Beqalzi",
+    "from": null,
+    "to": "AWAITING_EC_DECISION",
+    "note": "new"
+   }
+  ],
   "closed": [],
   "retracted": []
  },
@@ -67,13 +131,6 @@
    "jurisdiction": "FDA",
    "status": "AWAITING_USPI",
    "message": "no US prescribing information at openFDA or DailyMed 56 days after approval"
-  },
-  {
-   "id": "FDA:hovilpri",
-   "drug": "Hovilpri",
-   "jurisdiction": "FDA",
-   "status": "LABEL_VERIFIED",
-   "message": "openFDA no longer returns the verified label — check DailyMed"
   },
   {
    "id": "FDA:lyrfigtu",
@@ -1286,7 +1343,7 @@
     "nameMatch": true,
     "nameBasis": "brand",
     "indicationsPresent": true,
-    "prescription": false,
+    "prescription": true,
     "harmonised": true
    },
    "label": {
@@ -1297,16 +1354,14 @@
     "detected": "2026-12-09",
     "retrieved": "2026-12-09",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7c1ab798-3544-48b3-a35f-b99f11ac9c9b",
-    "source": "DailyMed SPL (US Prescribing Information; not yet served by openFDA)",
+    "source": "openFDA drug label (US Prescribing Information)",
     "usBrand": "HOVILPRI",
-    "usGeneric": "pritelivir",
+    "usGeneric": "PRITELIVIR",
     "applicationNumber": "NDA221154",
-    "harmonised": false,
+    "harmonised": true,
     "sha256": "3288822c4ae2e5d32d0e03342ce86c593fdb2b09fab2e11a41587930804619bb",
-    "indications": "1 INDICATIONS AND USAGE HOVILPRI is indicated in immunocompromised adults for the treatment of mucocutaneous lesions caused by herpes simplex virus (HSV) infection that is refractory (with or without documented resistance) to treatment with acyclovir, valacyclovir, or famciclovir [see Clinical Studies ( 14.1 )] . HOVILPRI is a herpes simplex virus (HSV) helicase-primase inhibitor indicated in immunocompromised adults for the treatment of mucocutaneous lesions caused by herpes simplex virus (HSV) infection that is refractory (with or without documented resistance) to treatment with acyclovir, valacyclovir, or famciclovir. ( 1 )",
-    "note": "label read from DailyMed; openFDA does not serve this SPL yet"
-   },
-   "alert": "openFDA no longer returns the verified label — check DailyMed"
+    "indications": "1 INDICATIONS AND USAGE HOVILPRI is indicated in immunocompromised adults for the treatment of mucocutaneous lesions caused by herpes simplex virus (HSV) infection that is refractory (with or without documented resistance) to treatment with acyclovir, valacyclovir, or famciclovir [see Clinical Studies ( 14.1 )] . HOVILPRI is a herpes simplex virus (HSV) helicase-primase inhibitor indicated in immunocompromised adults for the treatment of mucocutaneous lesions caused by herpes simplex virus (HSV) infection that is refractory (with or without documented resistance) to treatment with acyclovir, valacyclovir, or famciclovir. ( 1 )"
+   }
   },
   {
    "id": "FDA:emcitate",
@@ -3380,6 +3435,213 @@
    "lastChecked": "2026-11-03",
    "biosimilar": true,
    "note": "biosimilar: no SPL at openFDA or DailyMed 218 days after approval — expected until commercial launch"
+  },
+  {
+   "id": "EMA:EMEA/H/C/006204",
+   "jurisdiction": "EMA",
+   "drug": "mFlusiva",
+   "inn": "influenza mRNA vaccine",
+   "emaNumber": "EMEA/H/C/006204",
+   "slug": "mflusiva",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/mflusiva",
+   "opinionDate": "2026-12-10",
+   "summary": "Immunisation for the prevention of influenza disease in adults",
+   "holder": "Moderna Biotech Spain, S.L.",
+   "status": "AWAITING_EC_DECISION",
+   "firstSeen": "2026-12-11",
+   "statusSince": "2026-12-11",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-11"
+  },
+  {
+   "id": "EMA:EMEA/H/C/006515",
+   "jurisdiction": "EMA",
+   "drug": "Yorlivi",
+   "inn": "norucholic acid",
+   "emaNumber": "EMEA/H/C/006515",
+   "slug": "yorlivi",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/yorlivi",
+   "opinionDate": "2026-12-10",
+   "summary": "Treatment of primary sclerosing cholangitis (PSC) in adults.",
+   "holder": "Dr. Falk Pharma GmbH",
+   "status": "AWAITING_EC_DECISION",
+   "firstSeen": "2026-12-11",
+   "statusSince": "2026-12-11",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-11"
+  },
+  {
+   "id": "EMA:EMEA/H/C/006896",
+   "jurisdiction": "EMA",
+   "drug": "Talemqi",
+   "inn": "taletrectinib",
+   "emaNumber": "EMEA/H/C/006896",
+   "slug": "talemqi",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/talemqi",
+   "opinionDate": "2026-12-10",
+   "summary": "Treatment of adults with ROS1 positive advanced non-small cell lung cancer",
+   "holder": "Eisai GmbH",
+   "status": "AWAITING_EC_DECISION",
+   "firstSeen": "2026-12-11",
+   "statusSince": "2026-12-11",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-11"
+  },
+  {
+   "id": "EMA:EMEA/H/C/007131",
+   "jurisdiction": "EMA",
+   "drug": "Secorzio",
+   "inn": "enlicitide",
+   "emaNumber": "EMEA/H/C/007131",
+   "slug": "secorzio",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/secorzio",
+   "opinionDate": "2026-12-10",
+   "summary": "Indicated in adults with primary hypercholesterolaemia or mixed dyslipidaemia",
+   "holder": "Merck Sharp & Dohme B.V.",
+   "status": "AWAITING_EC_DECISION",
+   "firstSeen": "2026-12-11",
+   "statusSince": "2026-12-11",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-11"
+  },
+  {
+   "id": "EMA:EMEA/H/C/005750",
+   "jurisdiction": "EMA",
+   "drug": "Pasatru",
+   "inn": "garetosmab",
+   "emaNumber": "EMEA/H/C/005750",
+   "slug": "pasatru",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/pasatru",
+   "opinionDate": "2026-12-10",
+   "summary": "Treatment of adult patients with fibrodysplasia ossificans progressiva (FOP)",
+   "holder": "Regeneron Ireland Designated Activity Company (DAC)",
+   "status": "AWAITING_EC_DECISION",
+   "firstSeen": "2026-12-11",
+   "statusSince": "2026-12-11",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-11"
+  },
+  {
+   "id": "EMA:EMEA/H/C/006815",
+   "jurisdiction": "EMA",
+   "drug": "Lipfendra",
+   "inn": "enlicitide",
+   "emaNumber": "EMEA/H/C/006815",
+   "slug": "lipfendra",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/lipfendra",
+   "opinionDate": "2026-12-10",
+   "summary": "Indicated in adults with primary hypercholesterolaemia or mixed dyslipidaemia",
+   "holder": "Merck Sharp & Dohme B.V.",
+   "status": "AWAITING_EC_DECISION",
+   "firstSeen": "2026-12-11",
+   "statusSince": "2026-12-11",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-11"
+  },
+  {
+   "id": "EMA:EMEA/H/C/005995",
+   "jurisdiction": "EMA",
+   "drug": "Bevqolva",
+   "inn": "bevacizumab",
+   "emaNumber": "EMEA/H/C/005995",
+   "slug": "bevqolva",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/bevqolva",
+   "opinionDate": "2026-12-10",
+   "summary": "Treatment of adult patients with advanced or metastatic cancers",
+   "holder": "CuraTeQ Biologics s.r.o",
+   "status": "AWAITING_EC_DECISION",
+   "firstSeen": "2026-12-11",
+   "statusSince": "2026-12-11",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-11"
+  },
+  {
+   "id": "EMA:EMEA/H/C/006770",
+   "jurisdiction": "EMA",
+   "drug": "Beqalzi",
+   "inn": "sonrotoclax",
+   "emaNumber": "EMEA/H/C/006770",
+   "slug": "beqalzi",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/beqalzi",
+   "opinionDate": "2026-12-10",
+   "summary": "Treatment of adult patients with relapsed or refractory mantle cell lymphoma (MCL)",
+   "holder": "BeOne Medicines Netherlands B.V.",
+   "status": "AWAITING_EC_DECISION",
+   "firstSeen": "2026-12-11",
+   "statusSince": "2026-12-11",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-11"
+  },
+  {
+   "id": "EMA:EMEA/H/C/006443",
+   "jurisdiction": "EMA",
+   "drug": "Ambelvist",
+   "inn": "gadoquatrane",
+   "emaNumber": "EMEA/H/C/006443",
+   "slug": "ambelvist",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/ambelvist",
+   "opinionDate": "2026-12-10",
+   "summary": "For contrast enhancement in magnetic resonance imaging (MRI) used for adults and paediatric patients of all ages.",
+   "holder": "Bayer AG",
+   "status": "AWAITING_EC_DECISION",
+   "firstSeen": "2026-12-11",
+   "statusSince": "2026-12-11",
+   "history": [
+    {
+     "date": "2026-12-11",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-11"
   },
   {
    "id": "EMA:EMEA/H/C/006940",
