@@ -1,6 +1,22 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-11",
   "items": [
+    {
+      "title": "FDA approves teclistamab for relapsed or refractory multiple myeloma",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZ2l2dDE3cThhUENQVHJOYVBGLWoweWVNakhYR3pmSmJQTURJSHZ4ZlVRUHN3cHVMMXR2U2xaN3NXSzBRa00tTkdKcVFqNVBKUTZwaklNUW81UUhOd3dlZ29KYUdMbE95ZlhfMm00XzA4YjVlMnNyM1NfOWpoNHVGM0p2X3E4THJPMVdNYkZNNDROM1psX21aUm9ZcE9TaXBfSTV6NV9id1M1M00?oc=5",
+      "date": "2026-12-10",
+      "source": "FDA",
+      "names": [
+        "teclistamab"
+      ]
+    },
+    {
+      "title": "FDA Approves First Generic Progesterone Vaginal Gel",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOb0ZuSVZKWUxlM3FZVkZBTFRkbmVuN0Jpc1pPTE1HdWQ3MTc3UHZYR1NGQlJKaGRBdzdMQ21kVDJxRWtQZ0tqd1d1UHUxbmx2X0dTcmlEYnpsbFNRSEtPX1hhQTF6TFpRTUZSdXd3UFpQUmVGT0VqZ3VmSTZhZmdmZWcxWlVnN1hDM01aYnppWWU5c19iRnlsdDNlZnU5SEFqNU5sUENuSQ?oc=5",
+      "date": "2026-12-10",
+      "source": "FDA",
+      "names": []
+    },
     {
       "title": "FDA Approves Arayhu (atomoxetine) Oral Solution for the Treatment of ADHD",
       "url": "https://www.drugs.com/newdrugs/fda-approves-arayhu-atomoxetine-oral-solution-adhd-6957.html",
@@ -31,6 +47,30 @@
         "aflibercept-cyyn",
         "eylea",
         "jyelei"
+      ]
+    },
+    {
+      "title": "FDA Approves Gomosdi (golimumab-akft), a Biosimilar to Simponi",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-gomosdi-golimumab-akft-biosimilar-simponi-6954.html",
+      "date": "2026-12-04",
+      "source": "Drugs.com",
+      "names": [
+        "golimumab",
+        "golimumab-akft",
+        "gomosdi",
+        "simponi"
+      ]
+    },
+    {
+      "title": "FDA Approves Gomosdi Vici (golimumab-akft), a Biosimilar to Simponi Aria",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-gomosdi-vici-golimumab-akft-biosimilar-simponi-aria-6958.html",
+      "date": "2026-12-04",
+      "source": "Drugs.com",
+      "names": [
+        "golimumab",
+        "golimumab-akft",
+        "simponi",
+        "vici"
       ]
     },
     {
@@ -197,42 +237,6 @@
       "names": [
         "cemdisiran",
         "livsayis"
-      ]
-    },
-    {
-      "title": "FDA Approves First Drug Shown to Help Patients with Infantile-Onset Niemann-Pick Disease Type C Live Longer",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNdERNNDR4QkROU1Vxc1Z6VlZ1d292cWs3emUtLUcxT2VLTGliYVA2MTI0c1pfc29ZRjdrZ0F0RWw2TGhzTTI4aS1hcm1tQVVxdGZOR283c1FNdUY0Ymw1NkZ3a21KeF9kTTdBR3YtNGdHNHgtOEU3RkdsbjVVZmY3VF9hck1OVW9CdUpqNFo4ZjEtcXZSeE50a2hyQW5fcWd3WXd5emQwcG5Xc2dLVTMyT3hiT1J5OHdSUzZoZ21nRzYtd3NmVDI0bk9NN0NVT3BLc1VvUDhjTm5tTXE0dDhscHpVSW13QQ?oc=5",
-      "date": "2026-11-17",
-      "source": "FDA",
-      "names": []
-    },
-    {
-      "title": "FDA grants accelerated approval to neladalkib",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPeHFUa2tXZGg5eUlUTVIySkxla3hiSGtyV0dBY3VMbkY0TWpIQ2lDNmlqYnRlTGJzMG5PcENjV0wzU0lxMm8wWkhpN3RsU1ZEYlRnOTQ0cGRZYUNYYk96bk5mM3Q0aVdsaUFLaU5KSk5iUlNWa0l4NE1xUzh6Y0pUb2lTY1ZIQk5nZi1QbXNncUk4SE9fUjBiSlpYS0g4N3o0ZC16NnNiTWl0ZUwwSnpMUzB1M1FwUUZDZmZQcTVreDlrRVN3YlBGM2dpazBjSjNxSkpOaDZ3?oc=5",
-      "date": "2026-11-17",
-      "source": "FDA",
-      "names": [
-        "neladalkib"
-      ]
-    },
-    {
-      "title": "FDA Approves Lembaz (adrabetadex) to Improve Survival in Infantile-Onset Niemann-Pick Disease, Type C",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-lembaz-adrabetadex-improve-survival-infantile-onset-niemann-pick-type-c-6941.html",
-      "date": "2026-11-17",
-      "source": "Drugs.com",
-      "names": [
-        "adrabetadex",
-        "lembaz"
-      ]
-    },
-    {
-      "title": "FDA Grants Accelerated Approval to Nelkarmi (neladalkib) for Previously-Treated Advanced ALK-Positive Non-Small Cell Lung Cancer",
-      "url": "https://www.drugs.com/newdrugs/fda-grants-accelerated-approval-nelkarmi-neladalkib-previously-treated-advanced-alk-positive-non-6940.html",
-      "date": "2026-11-17",
-      "source": "Drugs.com",
-      "names": [
-        "neladalkib",
-        "nelkarmi"
       ]
     }
   ]
