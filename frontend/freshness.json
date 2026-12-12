@@ -1,15 +1,15 @@
 {
- "checkedAt": "2026-12-12T01:56:07Z",
+ "checkedAt": "2026-12-12T06:47:10Z",
  "status": "STALE",
  "probed": true,
  "currentThrough": {
-  "euCatalogue": "2026-12-11",
+  "euCatalogue": "2026-12-12",
   "euLabels": "2026-12-10",
   "usApprovals": "2026-12-11",
   "usApprovalsAnnounced": "2026-12-11",
   "usApprovalsNewest": "2026-12-04",
   "usLabels": "2026-12-10",
-  "pipelineRun": "2026-12-12T01:56:07Z"
+  "pipelineRun": "2026-12-12T06:47:10Z"
  },
  "sources": {
   "ema_medicines_report": {
@@ -18,14 +18,14 @@
    "status": "OK",
    "count": 1579,
    "pending": 20,
-   "sha256": "92c24cd8f811a1bee369e706236297310582e112ee839caf0847a1aee3ec973d",
+   "sha256": "9998be545198fef589dd932ee3262b9917b4e030d69d7e2eda48653f97075fb1",
    "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
-   "sourceUpdatedAt": "2026-12-11",
-   "sourceAgeDays": 1.08,
-   "fetchedAt": "2026-12-12T01:54:38+00:00",
+   "sourceUpdatedAt": "2026-12-12",
+   "sourceAgeDays": 0.28,
+   "fetchedAt": "2026-12-12T06:45:22+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
-    "value": "2026-12-11T17:00:12Z",
+    "value": "2026-12-12T05:00:10Z",
     "kind": "Last-Modified"
    },
    "notes": []
@@ -37,7 +37,7 @@
    "count": 47,
    "sha256": "f4c9e5ade4213854e7cc10fd729b5b5e02b1fb791cdcbcb7598efba13194e52e",
    "sourceUpdatedAt": null,
-   "fetchedAt": "2026-12-12T01:54:39+00:00",
+   "fetchedAt": "2026-12-12T06:45:23+00:00",
    "fetchedAgeDays": 0.0,
    "notes": []
   },
@@ -63,10 +63,10 @@
     }
    },
    "sourceUpdatedAt": "2026-12-10T05:51:49Z",
-   "sourceAgeDays": 1.84,
+   "sourceAgeDays": 2.04,
    "fetchedAt": "2026-12-10",
    "probe": {
-    "value": "2026-12-11T16:45:08Z",
+    "value": "2026-12-12T04:45:10Z",
     "kind": "Last-Modified"
    },
    "notes": [
@@ -83,8 +83,8 @@
    "sha256": "abc10d5f03a423dc322a1a1f201dca03591c576db6e06844ea23544d126e1698",
    "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251212+TO+20261219]",
    "sourceUpdatedAt": "2026-12-11",
-   "sourceAgeDays": 1.08,
-   "fetchedAt": "2026-12-12T01:54:46+00:00",
+   "sourceAgeDays": 1.28,
+   "fetchedAt": "2026-12-12T06:45:30+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
     "value": "2026-12-11",
@@ -107,7 +107,7 @@
    "url": "https://api.fda.gov/drug/label.json",
    "sourceUpdatedAt": "2026-12-10",
    "fetchedAt": "2026-12-10",
-   "sourceAgeDays": 2.08,
+   "sourceAgeDays": 2.28,
    "probe": {
     "value": "2026-12-11",
     "kind": "meta.last_updated"
@@ -121,7 +121,7 @@
    "count": 103,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-11-24",
-   "sourceAgeDays": 18.08,
+   "sourceAgeDays": 18.28,
    "missing": [
     {
      "name": "Velexbru (tirabrutinib)",
@@ -140,11 +140,11 @@
    "status": "OK",
    "count": 25,
    "fetchedAt": "2026-12-12",
-   "fetchedAgeDays": 0.08,
-   "fdaItems": 25,
-   "thirdPartyItems": 0,
+   "fetchedAgeDays": 0.28,
+   "fdaItems": 11,
+   "thirdPartyItems": 14,
    "sourceUpdatedAt": "2026-12-11",
-   "sourceAgeDays": 1.08,
+   "sourceAgeDays": 1.28,
    "notes": []
   },
   "fda_cber_cgt": {
@@ -154,7 +154,7 @@
    "count": 55,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-10-30",
-   "sourceAgeDays": 43.08,
+   "sourceAgeDays": 43.28,
    "notes": []
   },
   "fda_cdx_list": {
@@ -164,7 +164,7 @@
    "count": 235,
    "fetchedAt": "2026-11-30",
    "sourceUpdatedAt": "2026-11-03",
-   "sourceAgeDays": 39.08,
+   "sourceAgeDays": 39.28,
    "probe": {
     "kind": "openFDA device/pma companion-diagnostic decisions after list date",
     "count": 1,
@@ -189,7 +189,7 @@
    "version": "2.1 (revision 1)",
    "url": "EMA/4040/2026",
    "sourceUpdatedAt": "2026-01-19",
-   "sourceAgeDays": 327.08,
+   "sourceAgeDays": 327.28,
    "notes": []
   },
   "biomarkers_table": {
@@ -198,7 +198,7 @@
    "status": "OK",
    "count": 26,
    "sourceUpdatedAt": "2026-07-13",
-   "sourceAgeDays": 152.08,
+   "sourceAgeDays": 152.28,
    "notes": []
   },
   "pdufa_watchlist": {
@@ -214,5 +214,5 @@
    "notes": []
   }
  },
- "previousCheckedAt": "2026-12-11T20:05:17Z"
+ "previousCheckedAt": "2026-12-12T01:56:07Z"
 }
