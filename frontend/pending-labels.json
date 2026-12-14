@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-14",
- "checkedAt": "2026-12-14T16:11:57Z",
+ "checkedAt": "2026-12-14T20:00:39Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -21,29 +21,7 @@
    "LABEL_VERIFIED": 94
   },
   "alerts": 12,
-  "transitions": [
-   {
-    "id": "EMA:EMEA/H/C/006940",
-    "drug": "Fovlussea",
-    "from": "LABEL_AVAILABLE",
-    "to": "LABEL_VERIFIED",
-    "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-14"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006344",
-    "drug": "Frehemgo",
-    "from": "AWAITING_SMPC",
-    "to": "LABEL_VERIFIED",
-    "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-14"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006516",
-    "drug": "Ubeslo",
-    "from": "LABEL_AVAILABLE",
-    "to": "LABEL_VERIFIED",
-    "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-14"
-   }
-  ],
+  "transitions": [],
   "closed": [],
   "retracted": []
  },
@@ -4415,7 +4393,7 @@
    ],
    "lastChecked": "2026-12-14",
    "decisionDate": "2026-11-12",
-   "decisionSource": "EU Union Register",
+   "decisionSource": "EMA medicines table",
    "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/frehemgo-epar-product-information_en.pdf",
