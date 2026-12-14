@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-14",
- "checkedAt": "2026-12-14T00:11:07Z",
+ "checkedAt": "2026-12-14T16:11:57Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -12,16 +12,38 @@
  },
  "summary": {
   "total": 137,
-  "unresolved": 46,
+  "unresolved": 43,
   "byStatus": {
    "AWAITING_USPI": 19,
    "AWAITING_EC_DECISION": 20,
-   "AWAITING_SMPC": 5,
-   "LABEL_AVAILABLE": 2,
-   "LABEL_VERIFIED": 91
+   "AWAITING_SMPC": 4,
+   "LABEL_AVAILABLE": 0,
+   "LABEL_VERIFIED": 94
   },
-  "alerts": 13,
-  "transitions": [],
+  "alerts": 12,
+  "transitions": [
+   {
+    "id": "EMA:EMEA/H/C/006940",
+    "drug": "Fovlussea",
+    "from": "LABEL_AVAILABLE",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-14"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006344",
+    "drug": "Frehemgo",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-14"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006516",
+    "drug": "Ubeslo",
+    "from": "LABEL_AVAILABLE",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-14"
+   }
+  ],
   "closed": [],
   "retracted": []
  },
@@ -88,13 +110,6 @@
    "jurisdiction": "FDA",
    "status": "AWAITING_USPI",
    "message": "no US prescribing information at openFDA or DailyMed 199 days after approval"
-  },
-  {
-   "id": "EMA:EMEA/H/C/006344",
-   "drug": "Frehemgo",
-   "jurisdiction": "EMA",
-   "status": "AWAITING_SMPC",
-   "message": "no SmPC extract 32 days after the EU authorisation"
   },
   {
    "id": "EMA:EMEA/H/C/006756",
@@ -3707,9 +3722,9 @@
    "opinionDate": "2026-10-15",
    "summary": "Treatment of neovascular (wet) age-related macular degeneration (AMD), and other visual impairments in adults",
    "holder": "Accord Healthcare S.L.U.",
-   "status": "LABEL_AVAILABLE",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-12-11",
+   "statusSince": "2026-12-14",
    "history": [
     {
      "date": "2026-10-18",
@@ -3725,6 +3740,11 @@
      "date": "2026-12-11",
      "status": "LABEL_AVAILABLE",
      "note": "product information listed by EMA (updated 2026-12-10) — awaiting the weekly label refresh"
+    },
+    {
+     "date": "2026-12-14",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-14"
     }
    ],
    "lastChecked": "2026-12-14",
@@ -3732,8 +3752,9 @@
    "decisionSource": "EMA medicines table",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/fovlussea-epar-product-information_en.pdf",
+    "retrieved": "2026-12-14",
     "detected": "2026-12-11",
-    "emaUpdated": "2026-12-10",
+    "sha256": "6305ed98d8f7b91f8f7bb29c038f5d84d90ab5ade712e61a578a729123e39c8b",
     "source": "EMA product information (Annex I, SmPC)",
     "emaNumber": "EMEA/H/C/006940"
    }
@@ -3766,7 +3787,8 @@
    ],
    "lastChecked": "2026-12-14",
    "decisionDate": "2026-12-03",
-   "decisionSource": "EU Union Register"
+   "decisionSource": "EU Union Register",
+   "note": "weekly label refresh could not download the product information last run"
   },
   {
    "id": "EMA:EMEA/H/C/007122",
@@ -4371,9 +4393,9 @@
    "opinionDate": "2026-09-17",
    "summary": "Prophylaxis of bleeding episodes in patients with haemophilia A",
    "holder": "Novo Nordisk A/S",
-   "status": "AWAITING_SMPC",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-11-17",
+   "statusSince": "2026-12-14",
    "history": [
     {
      "date": "2026-10-18",
@@ -4384,13 +4406,25 @@
      "date": "2026-11-17",
      "status": "AWAITING_SMPC",
      "note": "authorised 2026-11-12 (EU Union Register)"
+    },
+    {
+     "date": "2026-12-14",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-14"
     }
    ],
    "lastChecked": "2026-12-14",
    "decisionDate": "2026-11-12",
    "decisionSource": "EU Union Register",
    "note": "weekly label refresh could not download the product information last run",
-   "alert": "no SmPC extract 32 days after the EU authorisation"
+   "label": {
+    "url": "https://www.ema.europa.eu/en/documents/product-information/frehemgo-epar-product-information_en.pdf",
+    "retrieved": "2026-12-14",
+    "detected": "2026-12-14",
+    "sha256": "3591407af97560b26bf80e60f0047b6ab3542b0d63d52bfbdf3769d66b6f001d",
+    "source": "EMA product information (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/006344"
+   }
   },
   {
    "id": "EMA:EMEA/H/C/006824",
@@ -4793,9 +4827,9 @@
    "decisionDate": "2026-09-18",
    "holder": "A. Menarini International Licensing S.A.",
    "decisionSource": "EMA medicines table",
-   "status": "LABEL_AVAILABLE",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-12-11",
+   "statusSince": "2026-12-14",
    "history": [
     {
      "date": "2026-10-18",
@@ -4806,6 +4840,11 @@
      "date": "2026-12-11",
      "status": "LABEL_AVAILABLE",
      "note": "product information listed by EMA (updated 2026-12-10) — awaiting the weekly label refresh"
+    },
+    {
+     "date": "2026-12-14",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-14"
     }
    ],
    "lastChecked": "2026-12-14",
@@ -4813,8 +4852,9 @@
    "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/ubeslo-epar-product-information_en.pdf",
+    "retrieved": "2026-12-14",
     "detected": "2026-12-11",
-    "emaUpdated": "2026-12-10",
+    "sha256": "4326a4ae70d46b43237d630ed43e92e6256262fd99ea5bdffac26462e7469afb",
     "source": "EMA product information (Annex I, SmPC)",
     "emaNumber": "EMEA/H/C/006516"
    }
