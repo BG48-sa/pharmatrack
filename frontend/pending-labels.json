@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-15",
- "checkedAt": "2026-12-15T10:59:55Z",
+ "checkedAt": "2026-12-15T14:25:48Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -20,27 +20,19 @@
    "LABEL_AVAILABLE": 0,
    "LABEL_VERIFIED": 95
   },
-  "alerts": 7,
-  "transitions": [
-   {
-    "id": "FDA:ekitna",
-    "drug": "Ekitna",
-    "from": "AWAITING_USPI",
-    "to": "LABEL_VERIFIED",
-    "note": "USPI verified: set ID 5c4298b3-7bf5-41c9-b595-4c01c7e9252b, label version 2 of 2026-12-07"
-   },
-   {
-    "id": "FDA:degevma",
-    "drug": "Degevma",
-    "from": "AWAITING_USPI",
-    "to": "LABEL_VERIFIED",
-    "note": "USPI verified: set ID 3324a5c6-cdd9-4aae-a237-5e5384ea6c1c, label version 3 of 2026-09-30"
-   }
-  ],
+  "alerts": 9,
+  "transitions": [],
   "closed": [],
   "retracted": []
  },
  "alerts": [
+  {
+   "id": "FDA:ekitna",
+   "drug": "Ekitna",
+   "jurisdiction": "FDA",
+   "status": "LABEL_VERIFIED",
+   "message": "openFDA no longer returns the verified label — check DailyMed"
+  },
   {
    "id": "FDA:voceryq",
    "drug": "Voceryq",
@@ -54,6 +46,13 @@
    "jurisdiction": "FDA",
    "status": "AWAITING_USPI",
    "message": "no US prescribing information at openFDA or DailyMed 60 days after approval"
+  },
+  {
+   "id": "FDA:degevma",
+   "drug": "Degevma",
+   "jurisdiction": "FDA",
+   "status": "LABEL_VERIFIED",
+   "message": "openFDA no longer returns the verified label — check DailyMed"
   },
   {
    "id": "FDA:tauklarify",
@@ -329,7 +328,8 @@
     "sha256": "34d7650b7d98a4c4bfb5b4e96e5b011f1d77b57988d584cc24a99ddd26f4bd83",
     "indications": "1 INDICATIONS AND USAGE EKITNA™, in combination with sunitinib, is indicated for the treatment of adult patients with advanced gastrointestinal stromal tumors (GIST) who have received prior treatment with imatinib. EKITNA is a kinase inhibitor indicated in combination with sunitinib for the treatment of adult patients with advanced gastrointestinal stromal tumors (GIST) who have received prior treatment with imatinib. ( 1 )",
     "note": "label read from DailyMed; openFDA does not serve this SPL yet"
-   }
+   },
+   "alert": "openFDA no longer returns the verified label — check DailyMed"
   },
   {
    "id": "FDA:bacfenssi",
@@ -1656,7 +1656,8 @@
     "sha256": "606d919d05c4b75b99c2a39691a5fb064ea490bcfd6d104c8a8f064d0e1c539e",
     "indications": "1 INDICATIONS AND USAGE DEGEVMA is a RANK ligand (RANKL) inhibitor indicated for: Prevention of skeletal-related events in patients with multiple myeloma and in patients with bone metastases from solid tumors. ( 1.1 ) Treatment of adults and skeletally mature adolescents with giant cell tumor of bone that is unresectable or where surgical resection is likely to result in severe morbidity. ( 1.2 , 14.3 ) Treatment of hypercalcemia of malignancy refractory to bisphosphonate therapy. ( 1.3 ) 1.1 Multiple Myeloma and Bone Metastasis from Solid Tumors DEGEVMA™ is indicated for the prevention of skeletal-related events in patients with multiple myeloma and in patients with bone metastases from solid tumors. 1.2 Giant Cell Tumor of Bone DEGEVMA is indicated for the treatment of adults and skeletally mature adolescents with giant cell tumor of bone that is unresectable or where surgical resection is likely to result in severe morbidity [see Clinical Trials ( 14.3 )] . 1.3 Hypercalcemia of Malignancy DEGEVMA is indicated for the treatment of hypercalcemia of malignancy refractory to bisphosphonate therapy.",
     "note": "label read from DailyMed; openFDA does not serve this SPL yet"
-   }
+   },
+   "alert": "openFDA no longer returns the verified label — check DailyMed"
   },
   {
    "id": "FDA:atebrioz",
