@@ -1,6 +1,16 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "items": [
+    {
+      "title": "FDA Approves Kindosys (sodium dichloroacetate) for the Treatment of Primary Pyruvate Dehydrogenase Complex Deficiency",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-kindosys-sodium-dichloroacetate-primary-pyruvate-dehydrogenase-complex-deficiency-6962.html",
+      "date": "2026-12-14",
+      "source": "Drugs.com",
+      "names": [
+        "kindosys",
+        "sodium"
+      ]
+    },
     {
       "title": "FDA Approves New Oral GLP-1 Treatment for Type 2 Diabetes Mellitus",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOeTJQdlZKemdQd01hVno5YnpGTXdLUVpYaGtiYVRrNFdBN3dIcE80aTdRZmFvall3Vmk5U05oNzA4eVJNTkFpblRLSndaRGpoY21ocmxBakNrT050YmpiVXpseG82NnljU09JSk9ILW8tV2IzYmJ6ODZMcXM0YnpzRHdlSjRzZmZNY1VBMU5CVFJmNU9jeGlFWnFzWFMtbVJlQkQ4N2l4cjlyWDROeDllczlR?oc=5",
@@ -230,16 +240,6 @@
       "names": [
         "rinvoq",
         "upadacitinib"
-      ]
-    },
-    {
-      "title": "FDA Approves Genentech’s Wilserdly (giredestrant) for Early-Stage ER-Positive Breast Cancer, Making it the First New Endocrine Therapy in This Setting in Over 20 Years",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-genentech-s-wilserdly-giredestrant-early-stage-er-positive-breast-cancer-making-first-6945.html",
-      "date": "2026-11-23",
-      "source": "Drugs.com",
-      "names": [
-        "giredestrant",
-        "wilserdly"
       ]
     }
   ]
