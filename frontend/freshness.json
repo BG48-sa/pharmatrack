@@ -1,31 +1,31 @@
 {
- "checkedAt": "2026-12-15T10:59:56Z",
+ "checkedAt": "2026-12-15T23:48:01Z",
  "status": "STALE",
  "probed": true,
  "currentThrough": {
   "euCatalogue": "2026-12-15",
   "euLabels": "2026-12-14",
-  "usApprovals": "2026-12-14",
-  "usApprovalsAnnounced": "2026-12-14",
+  "usApprovals": "2026-12-15",
+  "usApprovalsAnnounced": "2026-12-15",
   "usApprovalsNewest": "2026-12-04",
   "usLabels": "2026-12-14",
-  "pipelineRun": "2026-12-15T10:59:56Z"
+  "pipelineRun": "2026-12-15T23:48:01Z"
  },
  "sources": {
   "ema_medicines_report": {
    "name": "EMA medicines report (EU catalogue)",
    "cadence": "about weekly",
    "status": "OK",
-   "count": 1579,
-   "pending": 20,
-   "sha256": "5bdf98b49c346125d92cf60a1eb67727da4d11744ab2462b9e5a04c5d25e364a",
+   "count": 1580,
+   "pending": 19,
+   "sha256": "f171e75ae48a52d6a9cd20225cd1bc5ec3ba1981e7e96559145f2cdc083cd820",
    "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
    "sourceUpdatedAt": "2026-12-15",
-   "sourceAgeDays": 0.46,
-   "fetchedAt": "2026-12-15T10:58:41+00:00",
+   "sourceAgeDays": 0.99,
+   "fetchedAt": "2026-12-15T23:46:38+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
-    "value": "2026-12-15T05:05:10Z",
+    "value": "2026-12-15T17:00:12Z",
     "kind": "Last-Modified"
    },
    "notes": []
@@ -34,10 +34,10 @@
    "name": "EU Union Register (Commission decisions)",
    "cadence": "daily download, no own watermark",
    "status": "OK",
-   "count": 47,
-   "sha256": "739cbe7d8283d020ec672774d31a9e6f2d9958d371f6512996a5e11f4e8a6910",
+   "count": 49,
+   "sha256": "6ae4988d9a0cae1521d3b84d3157e7f3c264dab0e3897e928541368276172941",
    "sourceUpdatedAt": null,
-   "fetchedAt": "2026-12-15T10:58:42+00:00",
+   "fetchedAt": "2026-12-15T23:46:39+00:00",
    "fetchedAgeDays": 0.0,
    "notes": []
   },
@@ -63,10 +63,10 @@
     }
    },
    "sourceUpdatedAt": "2026-12-14T05:51:20Z",
-   "sourceAgeDays": 1.21,
+   "sourceAgeDays": 1.75,
    "fetchedAt": "2026-12-14",
    "probe": {
-    "value": "2026-12-15T04:45:09Z",
+    "value": "2026-12-15T16:45:08Z",
     "kind": "Last-Modified"
    },
    "notes": [
@@ -80,23 +80,23 @@
    "count": 3516,
    "approvals": 110,
    "newestOriginalApproval": "2026-12-04",
-   "sha256": "d6375f60df5b18788105bc64cd3a1455200bf51978dd96540fa7fc15c699601a",
+   "sha256": "9b916e4ee16305ccc33f16f5a99a05ffd3d73e488f8c81e72c43098eae09ca16",
    "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251215+TO+20261222]",
-   "sourceUpdatedAt": "2026-12-14",
-   "sourceAgeDays": 1.46,
-   "fetchedAt": "2026-12-15T10:58:49+00:00",
+   "sourceUpdatedAt": "2026-12-15",
+   "sourceAgeDays": 0.99,
+   "fetchedAt": "2026-12-15T23:46:46+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
-    "value": "2026-12-14",
+    "value": "2026-12-15",
     "kind": "meta.last_updated"
    },
    "lag": {
-    "behindDays": 10,
-    "reference": "2026-12-14",
+    "behindDays": 11,
+    "reference": "2026-12-15",
     "referenceSource": "CDER novel roster / FDA press releases"
    },
    "notes": [
-    "openFDA lagging: FDA announced approvals through 2026-12-14, Drugs@FDA newest original approval 2026-12-04 (10 d) — served by the Recent-Approvals overlay"
+    "openFDA lagging: FDA announced approvals through 2026-12-15, Drugs@FDA newest original approval 2026-12-04 (11 d) — served by the Recent-Approvals overlay"
    ]
   },
   "openfda_drug_label": {
@@ -107,7 +107,7 @@
    "url": "https://api.fda.gov/drug/label.json",
    "sourceUpdatedAt": "2026-12-14",
    "fetchedAt": "2026-12-14",
-   "sourceAgeDays": 1.46,
+   "sourceAgeDays": 1.99,
    "probe": {
     "value": "2026-12-15",
     "kind": "meta.last_updated"
@@ -121,8 +121,13 @@
    "count": 103,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-11-24",
-   "sourceAgeDays": 21.46,
+   "sourceAgeDays": 21.99,
    "missing": [
+    {
+     "name": "Khondaya",
+     "date": "2026-12-15",
+     "via": "FDA press release"
+    },
     {
      "name": "Kindosys",
      "date": "2026-12-14",
@@ -135,7 +140,7 @@
     }
    ],
    "notes": [
-    "2 FDA approval(s) not in the roster, oldest 12 d ago: Kindosys (2026-12-14, FDA press release), Velexbru (tirabrutinib) (2026-12-03, Drugs@FDA TYPE 1)",
+    "3 FDA approval(s) not in the roster, oldest 13 d ago: Khondaya (2026-12-15, FDA press release), Kindosys (2026-12-14, FDA press release), Velexbru (tirabrutinib) (2026-12-03, Drugs@FDA TYPE 1)",
     "export the current year from fda.gov → scripts/data/novel-<year>.xlsx, run build-novel-approvals.py"
    ]
   },
@@ -145,11 +150,11 @@
    "status": "OK",
    "count": 25,
    "fetchedAt": "2026-12-15",
-   "fetchedAgeDays": 0.46,
+   "fetchedAgeDays": 0.99,
    "fdaItems": 10,
    "thirdPartyItems": 15,
-   "sourceUpdatedAt": "2026-12-14",
-   "sourceAgeDays": 1.46,
+   "sourceUpdatedAt": "2026-12-15",
+   "sourceAgeDays": 0.99,
    "notes": []
   },
   "fda_cber_cgt": {
@@ -159,7 +164,7 @@
    "count": 55,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-10-30",
-   "sourceAgeDays": 46.46,
+   "sourceAgeDays": 46.99,
    "notes": []
   },
   "fda_cdx_list": {
@@ -169,7 +174,7 @@
    "count": 235,
    "fetchedAt": "2026-11-30",
    "sourceUpdatedAt": "2026-11-03",
-   "sourceAgeDays": 42.46,
+   "sourceAgeDays": 42.99,
    "probe": {
     "kind": "openFDA device/pma companion-diagnostic decisions after list date",
     "count": 2,
@@ -199,7 +204,7 @@
    "version": "2.1 (revision 1)",
    "url": "EMA/4040/2026",
    "sourceUpdatedAt": "2026-01-19",
-   "sourceAgeDays": 330.46,
+   "sourceAgeDays": 330.99,
    "notes": []
   },
   "biomarkers_table": {
@@ -208,7 +213,7 @@
    "status": "OK",
    "count": 26,
    "sourceUpdatedAt": "2026-07-13",
-   "sourceAgeDays": 155.46,
+   "sourceAgeDays": 155.99,
    "notes": []
   },
   "pdufa_watchlist": {
@@ -224,5 +229,5 @@
    "notes": []
   }
  },
- "previousCheckedAt": "2026-12-15T05:41:32Z"
+ "previousCheckedAt": "2026-12-15T10:59:56Z"
 }

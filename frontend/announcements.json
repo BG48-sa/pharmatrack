@@ -2,6 +2,24 @@
   "generated": "2026-12-15",
   "items": [
     {
+      "title": "FDA Approves First Treatment for Severe Sjögren’s Disease, a Chronic Autoimmune Condition",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOekFfRlItOWhKTzFCRkNwbWVCTklsUkhTRnl2aFkwNW1aa3dWbkFISm1JZzZycFBHQkVBR3BlOGtjdUR0S0NKOGExYkRjdEFtNDBiUXU5N3NRTkg2ZG9mOFkxbEJMdkdnM05SeDhYZ0xTNUVEeFBYLUpZV2pGbjBHVHFLUG9hcGY5bWpyeTdGclh1bldOX21IQW82T0JYVFFmdjJHc3d4MDBkRk11bXlfaGlfYk1zdzZmTzQwY3hRc1FsWGlXdUx1UUVYRkNiQQ?oc=5",
+      "date": "2026-12-15",
+      "source": "FDA",
+      "names": []
+    },
+    {
+      "title": "FDA Approves Khondaya (ianalumab-bdux) for the Treatment of Sjögren's Disease",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-khondaya-ianalumab-bdux-sj-gren-s-6964.html",
+      "date": "2026-12-15",
+      "source": "Drugs.com",
+      "names": [
+        "ianalumab",
+        "ianalumab-bdux",
+        "khondaya"
+      ]
+    },
+    {
       "title": "FDA Approves Kindosys (sodium dichloroacetate) for the Treatment of Primary Pyruvate Dehydrogenase Complex Deficiency",
       "url": "https://www.drugs.com/newdrugs/fda-approves-kindosys-sodium-dichloroacetate-primary-pyruvate-dehydrogenase-complex-deficiency-6962.html",
       "date": "2026-12-14",
@@ -50,6 +68,18 @@
       "date": "2026-12-10",
       "source": "FDA",
       "names": []
+    },
+    {
+      "title": "Johnson & Johnson Receives FDA Approval for Expanded Multiple Myeloma Indications for Talvey and Tecvayli",
+      "url": "https://www.drugs.com/newdrugs/johnson-johnson-receives-fda-approval-expanded-multiple-myeloma-indications-talvey-tecvayli-6960.html",
+      "date": "2026-12-10",
+      "source": "Drugs.com",
+      "names": [
+        "talquetamab",
+        "talvey",
+        "teclistamab",
+        "tecvayli"
+      ]
     },
     {
       "title": "FDA Approves Arayhu (atomoxetine) Oral Solution for the Treatment of ADHD",
@@ -143,6 +173,15 @@
       ]
     },
     {
+      "title": "FDA grants accelerated approval to tirabrutinib for primary central nervous system lymphoma",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPaFZScXFCQ25CYl9sN25KM0pfc1g5bWFHMW9CcVJOZUo1OHdmNzc4VDdMa19POWpHTGFHVUFNcFdxSFEzeHpjYkR5QVcxSTg0VGRMSTkyVkRCNkEwYWlkYXVZUXI3X3dZXzFPVDh3b1hqMTZPaXFoS2dnaUdxNllGWFotYlZqMUZsQmgyVmdwSnFDOGFUN0xjYmZ1aUo0SWltNlRJUHRsX0ZmbHNlTnFrYV9PZTR5dWpoRnlWVVQ5NThlWFpjTEE?oc=5",
+      "date": "2026-12-03",
+      "source": "FDA",
+      "names": [
+        "tirabrutinib"
+      ]
+    },
+    {
       "title": "FDA Grants Accelerated Approval to Velexbru (tirabrutinib) for the Treatment of Primary Central Nervous System Lymphoma",
       "url": "https://www.drugs.com/newdrugs/fda-grants-accelerated-approval-velexbru-tirabrutinib-primary-central-nervous-lymphoma-6951.html",
       "date": "2026-12-03",
@@ -205,42 +244,6 @@
       "date": "2026-11-23",
       "source": "FDA",
       "names": []
-    },
-    {
-      "title": "FDA approves giredestrant",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOTnhCcHFkX1FSY0ZTanFtYzhKYjRXSnpXLUxOLVBmTUF3VzNuNmdWdXdnMXdmWGRrOW4wNWtyXzQwRFl5Y1REUmxxdW5NNnhHVXR6MkdUdV93WW1UNV9Tb01EQXZCMVd1UkFIUUFYcnBDWVJOdFVjcGZCYXF1Y09Zb0NuN3duMkNYc3VuRGFtY0lIcHBuSzRtZks4Sl9YS1d5ZS13TVd3bTBuTVlKX3A2TWxBMjc0aHEwdUdpdnIxeV9JSGtNTktYQ0IwbHMweUt1a241R05B?oc=5",
-      "date": "2026-11-23",
-      "source": "FDA",
-      "names": [
-        "giredestrant"
-      ]
-    },
-    {
-      "title": "FDA Approves First Treatment for Limb-Girdle Muscular Dystrophy Type 2I/R9",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQeDZ3RFZDX3V1X1NkVHZHU3dYZUk2VWU2VW90SGEtUExSb2lsMG1XcUhzV1BrNmFVMEt4S2R6MzFVTTBxV1JEU25QLWI2NzV1cnpMYmQwZEQ5SEdrQXlNWFpTVTFOVnJ4SDQ5aFMybk5HVVVPd2QzM21TRUtPanI4ejdJdkx3bU5nZDF3VVc3Q1dRUUJrdHpfenVMWW55OTdNMFVNRTJ2c05nNUNGTTM5dXpkZkQwTDZ5YjlMN3pR?oc=5",
-      "date": "2026-11-23",
-      "source": "FDA",
-      "names": []
-    },
-    {
-      "title": "FDA Approves Welgemda (ribitol) for Individuals Living with Limb-Girdle Muscular Dystrophy Type 2I/R9",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-welgemda-ribitol-individuals-living-limb-girdle-muscular-dystrophy-type-2i-r9-6947.html",
-      "date": "2026-11-23",
-      "source": "Drugs.com",
-      "names": [
-        "ribitol",
-        "welgemda"
-      ]
-    },
-    {
-      "title": "AbbVie's Rinvoq (upadacitinib) Approved as the First Systemic Therapy in the U.S. to Treat Adult and Pediatric Patients With Nonsegmental Vitiligo",
-      "url": "https://www.drugs.com/newdrugs/abbvie-s-rinvoq-upadacitinib-approved-first-systemic-therapy-u-s-adult-pediatric-patients-6946.html",
-      "date": "2026-11-23",
-      "source": "Drugs.com",
-      "names": [
-        "rinvoq",
-        "upadacitinib"
-      ]
     }
   ]
 }
