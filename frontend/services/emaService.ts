@@ -253,6 +253,9 @@ export const goneToDetail = (m: EmaGoneItem): DrugDetailData => ({
   therapeuticArea: m.area || undefined,
   emaFlags: flagsOf(m),
   opinionDate: m.op,
+  // Refused, negative opinion, application withdrawn: what the company asked for,
+  // never an approved use.
+  indicationLabel: m.d || !/refused|negative|application|rolling/i.test(m.st) ? undefined : 'Indication applied for — never authorised in the EU',
   statusNote: `${m.st}${m.e ? (m.ex ? ' (last EC decision) ' : ' ') + m.e : ''}`,
 });
 

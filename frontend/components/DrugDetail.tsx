@@ -185,7 +185,7 @@ export const DrugDetailContent: React.FC<{
       )}
 
       {/* Structured facets parsed from the approved indication text. */}
-      <IndicationFacets indication={data.indicationFull || data.indication} />
+      <IndicationFacets indication={data.indicationFull || data.indication} notApproved={!!data.indicationLabel} />
 
       <div className="space-y-3.5">
         {data.indication && (
