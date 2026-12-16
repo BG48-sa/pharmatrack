@@ -9,12 +9,37 @@
    "kind": "opinion",
    "date": "2026-12-10",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/sunlenca-0",
-   "proc": null,
-   "change": null,
-   "text": null,
+   "proc": "0000370106",
+   "change": "new indication for Sunlenca film-coated tablets",
+   "text": [
+    [
+     [
+      "n",
+      "Treatment of HIV-1 in adults with multidrug resistant HIV-1"
+     ]
+    ],
+    [
+     [
+      "",
+      "Sunlenca tablet, in combination with other antiretroviral(s), is indicated for the treatment of adults with multidrug resistant HIV‑1 infection for whom it is otherwise not possible to construct a suppressive anti‑viral regimen, for oral loading prior to administration of long-acting lenacapavir injection (see sections 4.2 and 5.1)."
+     ]
+    ],
+    [
+     [
+      "n",
+      "Oral loading for initiation of antiretroviral agents"
+     ]
+    ],
+    [
+     [
+      "n",
+      "Sunlenca tablet is indicated in adults for oral loading for antiretroviral agents that require oral lenacapavir as a component of their initiation regimen for the treatment of HIV-1 (see section 4.2)."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "pending",
-   "read": null
+   "read": "2026-12-16"
   },
   {
    "key": "sogroya-0",
@@ -24,12 +49,29 @@
    "kind": "opinion",
    "date": "2026-12-10",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/sogroya-0",
-   "proc": null,
-   "change": null,
-   "text": null,
+   "proc": "0000350795",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Sogroya is indicated for treatment of growth failure in children and adolescents in the following indication:"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "Turner Syndrome (TS)"
+     ]
+    ]
+   ],
    "decided": null,
    "state": "pending",
-   "read": null
+   "read": "2026-12-16"
   },
   {
    "key": "keytruda-3",
@@ -83,12 +125,73 @@
    "kind": "opinion",
    "date": "2026-12-10",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/fintepla-0",
-   "proc": null,
-   "change": null,
-   "text": null,
+   "proc": "0000350597",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Fintepla is indicated for the treatment of seizures associated with:"
+     ]
+    ],
+    [
+     [
+      "",
+      "- Dravet syndrome (DS) and Lennox-Gastaut syndrome (LGS) for patients 2 years of age and older"
+     ]
+    ],
+    [
+     [
+      "n",
+      "- cyclin-dependant kinase-like 5 (CDKL5) deficiency disorder (CDD) for patients 1 year of age and older"
+     ]
+    ],
+    [
+     [
+      "",
+      "as "
+     ],
+     [
+      "o",
+      "an add-on "
+     ],
+     [
+      "n",
+      "adjunctive"
+     ],
+     [
+      "",
+      " therapy "
+     ],
+     [
+      "n",
+      "in patients inadequately controlled with "
+     ],
+     [
+      "o",
+      "to other"
+     ],
+     [
+      "",
+      " anti-"
+     ],
+     [
+      "o",
+      "epileptic"
+     ],
+     [
+      "n",
+      "seizure"
+     ],
+     [
+      "",
+      " medicines."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "pending",
-   "read": null
+   "read": "2026-12-16"
   },
   {
    "key": "fintepla",
@@ -144,12 +247,31 @@
    "kind": "opinion",
    "date": "2026-12-10",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/fetcroja",
-   "proc": null,
-   "change": null,
-   "text": null,
+   "proc": "0000347573",
+   "change": "extension to the existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Fetcroja is indicated for the treatment of infections due to aerobic Gram-negative organisms in adult"
+     ],
+     [
+      "o",
+      "s "
+     ],
+     [
+      "n",
+      "and paediatric patients from birth,"
+     ],
+     [
+      "",
+      " with limited treatment options (see sections 4.2, 4.4 and 5.1)."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "pending",
-   "read": null
+   "read": "2026-12-16"
   },
   {
    "key": "eliquis",
@@ -223,12 +345,25 @@
    "kind": "opinion",
    "date": "2026-12-10",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/aqneursa",
-   "proc": null,
-   "change": null,
-   "text": null,
+   "proc": "0000354947",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Ataxia-telangiectasia (A-T)"
+     ]
+    ],
+    [
+     [
+      "",
+      "Aqneursa is indicated for the treatment of neurological manifestations of ataxia-telangiectasia (A-T) in adults and children aged 6 years and older and weighing at least 20 kg."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "pending",
-   "read": null
+   "read": "2026-12-16"
   },
   {
    "key": "verquvo",
@@ -260,12 +395,19 @@
    "kind": "opinion",
    "date": "2026-11-12",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/welireg",
-   "proc": null,
-   "change": null,
-   "text": null,
+   "proc": "0000326853",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Welireg, in combination with lenvatinib, is indicated for the treatment of adult patients with advanced clear cell renal cell carcinoma that progressed following prior therapy that included a PD‑(L)1 inhibitor."
+     ]
+    ]
+   ],
    "decided": null,
-   "state": "unknown",
-   "read": null
+   "state": "pending",
+   "read": "2026-12-16"
   },
   {
    "key": "tivicay",
@@ -275,12 +417,55 @@
    "kind": "opinion",
    "date": "2026-11-12",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/tivicay",
-   "proc": null,
-   "change": null,
-   "text": null,
-   "decided": null,
-   "state": "unknown",
-   "read": null
+   "proc": "0000351003",
+   "change": "extension to an existing indication for Tivicay dispersable tablets",
+   "text": [
+    [
+     [
+      "",
+      "Tivicay is indicated in combination with other anti-retroviral medicinal products for the treatment of Human Immunodeficiency Virus (HIV) infected adults, adolescents"
+     ],
+     [
+      "n",
+      ", "
+     ],
+     [
+      "o",
+      "and "
+     ],
+     [
+      "",
+      "children "
+     ],
+     [
+      "n",
+      "and term neonates from birth "
+     ],
+     [
+      "o",
+      "of at least 4 weeks of age or older "
+     ],
+     [
+      "",
+      "and weighing at least "
+     ],
+     [
+      "n",
+      "2 "
+     ],
+     [
+      "o",
+      "3"
+     ],
+     [
+      "",
+      " kg."
+     ]
+    ]
+   ],
+   "decided": "2026-12-09",
+   "state": "decided",
+   "read": "2026-12-16"
   },
   {
    "key": "talzenna",
@@ -290,12 +475,25 @@
    "kind": "opinion",
    "date": "2026-11-12",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/talzenna",
-   "proc": null,
-   "change": null,
-   "text": null,
-   "decided": null,
-   "state": "unknown",
-   "read": null
+   "proc": "0000350865",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "HRRm metastatic hormone-sensitive prostate cancer"
+     ]
+    ],
+    [
+     [
+      "",
+      "Talzenna is indicated in combination with enzalutamide and androgen deprivation therapy (ADT) for the treatment of adult patients with homologous recombination repair (HRR) gene-mutated metastatic hormone-sensitive prostate cancer (mHSPC) (for biomarker-based patient selection see section 4.2)."
+     ]
+    ]
+   ],
+   "decided": "2026-12-09",
+   "state": "decided",
+   "read": "2026-12-16"
   },
   {
    "key": "sunlenca",
@@ -353,12 +551,53 @@
    "kind": "opinion",
    "date": "2026-11-12",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/steglatro",
-   "proc": null,
-   "change": null,
-   "text": null,
+   "proc": "0000335920",
+   "change": "extension to an existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Steglatro is indicated for the treatment of adults "
+     ],
+     [
+      "n",
+      "and children aged 10 years and above"
+     ],
+     [
+      "",
+      " with insufficiently controlled type 2 diabetes mellitus as an adjunct to diet and exercise:"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "as monotherapy when metformin is considered inappropriate due to intolerance or contraindications"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "in addition to other medicinal products for the treatment of diabetes."
+     ]
+    ],
+    [
+     [
+      "",
+      "For study results with respect to combinations of therapies, effects on glycaemic control, cardiovascular events, and the populations studied, see sections 4.4, 4.5, and 5.1."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "pending",
-   "read": null
+   "read": "2026-12-16"
   },
   {
    "key": "isturisa",
@@ -368,12 +607,27 @@
    "kind": "opinion",
    "date": "2026-11-12",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/isturisa",
-   "proc": null,
-   "change": null,
-   "text": null,
+   "proc": "0000315678",
+   "change": "extension to the existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Isturisa is indicated for the treatment of endogenous Cushing’s syndrome in adults"
+     ],
+     [
+      "n",
+      ", adolescents and children aged ≥6 years with a body weight ≥30 kg"
+     ],
+     [
+      "",
+      "."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "pending",
-   "read": null
+   "read": "2026-12-16"
   },
   {
    "key": "gazyvaro-0",
