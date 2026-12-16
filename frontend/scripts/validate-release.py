@@ -76,9 +76,11 @@ from agephrases import age_thresholds  # noqa: E402
 
 SNAPSHOTS = ['ema-medicines.json', 'novel-approvals.json', 'pdufa.json', 'critical-medicines.json',
              'cgt-products.json', 'disease-entities.json', 'biomarkers.json', 'fda-cdx.json', 'announcements.json',
-             'us-recent.json', 'pending-labels.json']
+             'us-recent.json', 'pending-labels.json', 'eu-extensions.json']
 # Allowed relative size change per snapshot (candidate vs published).
 SIZE_BAND = {'ema-medicines.json': 0.15, 'announcements.json': 0.80,
+             # small; every CHMP meeting adds ~10 opinions with their wording
+             'eu-extensions.json': 1.50,
              # the label queue is small and legitimately jumps when a batch of labels is verified
              'pending-labels.json': 1.50,
              # the curated PDUFA watchlist is tiny and refilled in batches (5 → 38 entries on

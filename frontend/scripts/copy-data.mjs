@@ -30,6 +30,7 @@ const FILES = [
   'fda-cdx.json',
   'announcements.json',
   'us-recent.json',
+  'eu-extensions.json',    // new uses before the label changes (scripts/build-eu-extensions.py)
   'pending-labels.json',   // approval → label reconciliation queue (scripts/label-reconciliation.py)
 ];
 

@@ -14,6 +14,7 @@ import { Share } from '@capacitor/share';
 import type { DrugDetailData, EmaFlags } from '../types';
 import { targetsOf } from './targetAgents';
 import { fdaLinkFor } from './drugsAtFda';
+import { changedParagraphs, describeExtension, extensionListDate, extensionsFor, spelledOut } from './euExtensions';
 import { describeUsApproval, US_COVERAGE_NOTE } from './usApproval';
 
 const fmtDate = (val?: string): string => {
@@ -259,6 +260,17 @@ export const buildDrugPdf = async (d: DrugDetailData): Promise<{ bytes: ArrayBuf
   } else if (d.labelStatusNote) {
     heading('Indication');
     para(d.labelStatusNote, 8.5, '#b45309');
+  }
+
+  // ── New or changed EU uses the label does not carry yet ─────────────────
+  const extensions = noLongerAuthorised ? [] : extensionsFor(d.emaUrl);
+  if (extensions.length) heading('EU changes of use not in the current label');
+  for (const e of extensions) {
+    const { title, note } = describeExtension(e);
+    para(title, 10.5, '#1e293b', 'bold');
+    for (const p of e.text ? changedParagraphs(e.text).shown : []) para(spelledOut(p));
+    para(`${note} Source: EMA list of ${fmtDate(extensionListDate() || undefined)}, ${e.url}`, 8.5, '#64748b');
+    y += 2.5;
   }
 
   // ── Sources ──────────────────────────────────────────────────────────────

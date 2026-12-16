@@ -1,0 +1,746 @@
+{
+ "generated": "2026-12-16",
+ "items": [
+  {
+   "key": "sunlenca-0",
+   "num": "EMEA/H/C/005638",
+   "slug": "sunlenca",
+   "name": "Sunlenca",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/sunlenca-0",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "pending",
+   "read": null
+  },
+  {
+   "key": "sogroya-0",
+   "num": "EMEA/H/C/005030",
+   "slug": "sogroya",
+   "name": "Sogroya",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/sogroya-0",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "pending",
+   "read": null
+  },
+  {
+   "key": "keytruda-3",
+   "num": "EMEA/H/C/003820",
+   "slug": "keytruda",
+   "name": "Keytruda",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/keytruda-3",
+   "proc": null,
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Keytruda, in combination with chemotherapy with or without radiation, is indicated for the adjuvant treatment of dMMR endometrial cancer in adults who are at high risk of recurrence (for selection criteria, see section 5.1)."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "gazyvaro-1",
+   "num": "EMEA/H/C/002799",
+   "slug": "gazyvaro",
+   "name": "Gazyvaro",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/gazyvaro-1",
+   "proc": "0000350995",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Gazyvaro is indicated for the treatment of adult patients with primary membranous nephropathy (pMN) with moderate to high risk of progressive loss of kidney function (see section 5.1)."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "fintepla-0",
+   "num": "EMEA/H/C/003933",
+   "slug": "fintepla",
+   "name": "Fintepla",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/fintepla-0",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "pending",
+   "read": null
+  },
+  {
+   "key": "fintepla",
+   "num": "EMEA/H/C/003933",
+   "slug": "fintepla",
+   "name": "Fintepla",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/fintepla",
+   "proc": "0000350494",
+   "change": "extension to an existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Fintepla is indicated for the treatment of seizures associated with:"
+     ]
+    ],
+    [
+     [
+      "",
+      "- Dravet syndrome (DS) "
+     ],
+     [
+      "n",
+      "for patients 1 year of age and older"
+     ]
+    ],
+    [
+     [
+      "",
+      "- "
+     ],
+     [
+      "o",
+      "and"
+     ],
+     [
+      "",
+      " Lennox Gastaut syndrome for patients 2 years of age and older.as an add-on therapy to other anti-epileptic medicines"
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "fetcroja",
+   "num": "EMEA/H/C/004829",
+   "slug": "fetcroja",
+   "name": "Fetcroja",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/fetcroja",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "pending",
+   "read": null
+  },
+  {
+   "key": "eliquis",
+   "num": "EMEA/H/C/002148",
+   "slug": "eliquis",
+   "name": "Eliquis",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/eliquis",
+   "proc": "0000327005",
+   "change": "extension to an existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Adults"
+     ]
+    ],
+    [
+     [
+      "",
+      "Prevention of venous thromboembolic events (VTE) in adult patients who have undergone elective hip or knee replacement surgery."
+     ]
+    ],
+    [
+     [
+      "",
+      "Prevention of stroke and systemic embolism in adult patients with non‑valvular atrial fibrillation (NVAF), with one or more risk factors, such as prior stroke or transient ischaemic attack (TIA); age ≥75years; hypertension; diabetes mellitus; symptomatic heart failure (NYHA Class ≥II)."
+     ]
+    ],
+    [
+     [
+      "",
+      "Treatment of deep vein thrombosis (DVT) and pulmonary embolism (PE), and prevention of recurrent DVT and PE in adults (see section 4.4 for haemodynamically unstable PE patients)."
+     ]
+    ],
+    [
+     [
+      "",
+      "Paediatric population"
+     ]
+    ],
+    [
+     [
+      "",
+      "Treatment of venous thromboembolism (VTE) and prevention of recurrent VTE in paediatric patients from "
+     ],
+     [
+      "o",
+      "28 days "
+     ],
+     [
+      "n",
+      "birth"
+     ],
+     [
+      "",
+      " to less than 18 years of age."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "aqneursa",
+   "num": "EMEA/H/C/006327",
+   "slug": "aqneursa",
+   "name": "Aqneursa",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/aqneursa",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "pending",
+   "read": null
+  },
+  {
+   "key": "verquvo",
+   "num": "EMEA/H/C/005319",
+   "slug": "verquvo",
+   "name": "Verquvo",
+   "kind": "withdrawn",
+   "date": "2026-11-26",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/verquvo",
+   "proc": "0000368537",
+   "change": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied to remove the requirement for people to have recently received intravenous treatment for worsening symptoms of heart failure before receiving Verquvo."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "withdrawn",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "welireg",
+   "num": "EMEA/H/C/005636",
+   "slug": "welireg",
+   "name": "Welireg",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/welireg",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "tivicay",
+   "num": "EMEA/H/C/002753",
+   "slug": "tivicay",
+   "name": "Tivicay",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/tivicay",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "talzenna",
+   "num": "EMEA/H/C/004674",
+   "slug": "talzenna",
+   "name": "Talzenna",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/talzenna",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "sunlenca",
+   "num": "EMEA/H/C/005638",
+   "slug": "sunlenca",
+   "name": "Sunlenca",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/sunlenca",
+   "proc": "0000343413",
+   "change": "change to an existing indication for Sunlenca film-coated tablets",
+   "text": [
+    [
+     [
+      "",
+      "Sunlenca tablet, in combination with other antiretroviral(s), is indicated for the treatment of adults with multidrug resistant HIV 1 infection for whom it is otherwise not possible to construct a suppressive anti-viral regimen, for"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "oral loading prior to administration of long-acting lenacapavir injection"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "n",
+      "oral bridging"
+     ]
+    ],
+    [
+     [
+      "",
+      "(see sections 4.2 and 5.1)."
+     ]
+    ]
+   ],
+   "decided": "2026-12-11",
+   "state": "decided",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "steglatro",
+   "num": "EMEA/H/C/004315",
+   "slug": "steglatro",
+   "name": "Steglatro",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/steglatro",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "pending",
+   "read": null
+  },
+  {
+   "key": "isturisa",
+   "num": "EMEA/H/C/004821",
+   "slug": "isturisa",
+   "name": "Isturisa",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/isturisa",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "pending",
+   "read": null
+  },
+  {
+   "key": "gazyvaro-0",
+   "num": "EMEA/H/C/002799",
+   "slug": "gazyvaro",
+   "name": "Gazyvaro",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/gazyvaro-0",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "pending",
+   "read": null
+  },
+  {
+   "key": "enflonsia",
+   "num": "EMEA/H/C/006497",
+   "slug": "enflonsia",
+   "name": "Enflonsia",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/enflonsia",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "dovato",
+   "num": "EMEA/H/C/004909",
+   "slug": "dovato",
+   "name": "Dovato",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/dovato",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "cosentyx",
+   "num": "EMEA/H/C/003729",
+   "slug": "cosentyx",
+   "name": "Cosentyx",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/cosentyx",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "pending",
+   "read": null
+  },
+  {
+   "key": "bexsero",
+   "num": "EMEA/H/C/002333",
+   "slug": "bexsero",
+   "name": "Bexsero",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/bexsero",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "tukysa",
+   "num": "EMEA/H/C/005263",
+   "slug": "tukysa",
+   "name": "Tukysa",
+   "kind": "opinion",
+   "date": "2026-10-15",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/tukysa",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "talvey",
+   "num": "EMEA/H/C/005864",
+   "slug": "talvey",
+   "name": "Talvey",
+   "kind": "opinion",
+   "date": "2026-10-15",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/talvey",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "pending",
+   "read": null
+  },
+  {
+   "key": "pandemic-influenza-vaccine-h5n1-astrazeneca-previously-pandemic-influenza-vaccine-h5n1-medimmune",
+   "num": "EMEA/H/C/003963",
+   "slug": "pandemic-influenza-vaccine-h5n1-astrazeneca",
+   "name": "Pandemic influenza vaccine H5N1 AstraZeneca (previously Pandemic influenza vaccine H5N1 Medimmune)",
+   "kind": "opinion",
+   "date": "2026-10-15",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/pandemic-influenza-vaccine-h5n1-astrazeneca-previously-pandemic-influenza-vaccine-h5n1-medimmune",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "ibrance",
+   "num": "EMEA/H/C/003853",
+   "slug": "ibrance",
+   "name": "Ibrance",
+   "kind": "withdrawn",
+   "date": "2026-10-15",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/ibrance",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  },
+  {
+   "key": "sogroya",
+   "num": "EMEA/H/C/005030",
+   "slug": "sogroya",
+   "name": "Sogroya",
+   "kind": "opinion",
+   "date": "2026-09-17",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/sogroya",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "pradaxa",
+   "num": "EMEA/H/C/000829",
+   "slug": "pradaxa",
+   "name": "Pradaxa",
+   "kind": "opinion",
+   "date": "2026-09-17",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/pradaxa",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "keytruda-2",
+   "num": "EMEA/H/C/003820",
+   "slug": "keytruda",
+   "name": "Keytruda",
+   "kind": "opinion",
+   "date": "2026-09-17",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/keytruda-2",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "enhertu-0",
+   "num": "EMEA/H/C/005124",
+   "slug": "enhertu",
+   "name": "Enhertu",
+   "kind": "opinion",
+   "date": "2026-09-17",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/enhertu-0",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "truqap",
+   "num": "EMEA/H/C/006017",
+   "slug": "truqap",
+   "name": "Truqap",
+   "kind": "withdrawn",
+   "date": "2026-09-16",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/truqap",
+   "proc": "0000293735",
+   "change": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied for an extension of indication to add the treatment of newly diagnosed PTEN-deficient prostate cancer that responds to hormone treatment and is metastatic. It was to be used in combination with abiraterone, prednisolone or prednisone, as well as background hormonal therapy."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "withdrawn",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "alhemo",
+   "num": "EMEA/H/C/005938",
+   "slug": "alhemo",
+   "name": "Alhemo",
+   "kind": "withdrawn",
+   "date": "2026-09-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/alhemo",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  },
+  {
+   "key": "kalydeco",
+   "num": "EMEA/H/C/002494",
+   "slug": "kalydeco",
+   "name": "Kalydeco",
+   "kind": "withdrawn",
+   "date": "2026-09-01",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/kalydeco",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  },
+  {
+   "key": "kaftrio",
+   "num": "EMEA/H/C/005269",
+   "slug": "kaftrio",
+   "name": "Kaftrio",
+   "kind": "withdrawn",
+   "date": "2026-09-01",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/kaftrio",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  },
+  {
+   "key": "trodelvy",
+   "num": "EMEA/H/C/005182",
+   "slug": "trodelvy",
+   "name": "Trodelvy",
+   "kind": "opinion",
+   "date": "2026-07-23",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/trodelvy",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "riltrava-aerosphere",
+   "num": "EMEA/H/C/005311",
+   "slug": "riltrava-aerosphere",
+   "name": "Riltrava Aerosphere",
+   "kind": "opinion",
+   "date": "2026-07-23",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/riltrava-aerosphere",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "imfinzi",
+   "num": "EMEA/H/C/004771",
+   "slug": "imfinzi",
+   "name": "Imfinzi",
+   "kind": "withdrawn",
+   "date": "2026-06-24",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/imfinzi",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  },
+  {
+   "key": "dupixent",
+   "num": "EMEA/H/C/004390",
+   "slug": "dupixent",
+   "name": "Dupixent",
+   "kind": "withdrawn",
+   "date": "2026-06-24",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/dupixent",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  },
+  {
+   "key": "duoresp-spiromax",
+   "num": "EMEA/H/C/002348",
+   "slug": "duoresp-spiromax",
+   "name": "DuoResp Spiromax",
+   "kind": "withdrawn",
+   "date": "2026-04-27",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/duoresp-spiromax",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  },
+  {
+   "key": "biresp-spiromax",
+   "num": "EMEA/H/C/003890",
+   "slug": "biresp-spiromax",
+   "name": "BiResp Spiromax",
+   "kind": "withdrawn",
+   "date": "2026-04-27",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/biresp-spiromax",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  },
+  {
+   "key": "pluvicto",
+   "num": "EMEA/H/C/005483",
+   "slug": "pluvicto",
+   "name": "Pluvicto",
+   "kind": "withdrawn",
+   "date": "2026-04-23",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/pluvicto",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  }
+ ]
+}

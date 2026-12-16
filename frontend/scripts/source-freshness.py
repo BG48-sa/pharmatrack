@@ -141,6 +141,7 @@ OPENFDA_INGREDIENT = 'https://api.fda.gov/drug/drugsfda.json?search=products.act
 LIMITS = {
     'ema_medicines_report': {'ours_stale': 1.5, 'upstream_stale': 10, 'upstream_fail': 21, 'lag_stale': 2, 'collapse': 0.95},
     'eu_union_register': {'ours_stale': 1.5, 'collapse': 0.5},
+    'ema_extensions': {'upstream_stale': 5, 'upstream_fail': 21, 'collapse': 0.5},
     'ema_epar_documents': {'ours_stale': 9, 'ours_fail': 16, 'upstream_stale_h': 36, 'collapse': 0.95},
     # lag_stale 1.5 d: openFDA refreshes during the US day, our job runs 06:17 UTC —
     # a dataset one day newer than our copy is the normal daily rhythm, not a lag.
@@ -671,6 +672,18 @@ def main():
         s.mark(STALE, 'Commission register unavailable today — decisions of the last good download (new decisions are missed until it is back)')
     else:
         s.mark(STALE, 'not downloaded in the last run (pending list not cross-checked)')
+    check_against_previous(s, prev_src.get(s.key))
+    sources.append(s)
+
+    # --- New uses of authorised medicines (EMA post-authorisation list) -----
+    s = Source('ema_extensions', 'EMA post-authorisation list (new uses)', 'daily')
+    x = read_json(os.path.join(fe, 'eu-extensions.json')) or {}
+    its = x.get('items') or []
+    s.set(count=len(its))
+    check_upstream(s, x.get('generated'), now)
+    unread = [i.get('name') for i in its if not i.get('text') and i.get('state') != 'done']
+    if unread:
+        s.notes.append(f'wording not read yet for {len(unread)} of {len(its)} (EMA pages are fetched a few per run)')
     check_against_previous(s, prev_src.get(s.key))
     sources.append(s)
 

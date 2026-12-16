@@ -30,6 +30,7 @@ import { __setBiomarkerData } from './biomarkers';
 import { __setCdxData } from './companionDx';
 import { __setAnnouncementsData } from './announcements';
 import { __setLabelQueue } from './labelQueue';
+import { __setEuExtensions } from './euExtensions';
 import { setFdaApplications } from './drugsAtFda';
 import { storeGet, storeSet } from './storage';
 
@@ -84,6 +85,7 @@ const SNAPSHOTS: Array<[string, (d: any) => void]> = [
   ['announcements.json', __setAnnouncementsData],
   ['us-recent.json', __setUsRecentData],
   ['pending-labels.json', __setLabelQueue],
+  ['eu-extensions.json', __setEuExtensions],
 ];
 
 // Fetch all snapshots in parallel via `get` and apply each one that succeeds.

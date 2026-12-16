@@ -5,6 +5,7 @@ import { DrugDetailData } from '../types';
 import { drugKey } from '../services/notes';
 import EmaBadges from './EmaBadges';
 import IndicationFacets from './IndicationFacets';
+import EuExtensions from './EuExtensions';
 import AccessStatus from './AccessStatus';
 import DrugNotes from './DrugNotes';
 import {
@@ -183,6 +184,9 @@ export const DrugDetailContent: React.FC<{
           </p>
         </div>
       )}
+
+      {/* New or changed EU uses (CHMP opinion) that the label below does not carry yet. */}
+      {!(data.statusNote && !/^Conditional MA converted/.test(data.statusNote)) && <EuExtensions emaUrl={data.emaUrl} />}
 
       {/* Structured facets parsed from the approved indication text. */}
       <IndicationFacets indication={data.indicationFull || data.indication} notApproved={!!data.indicationLabel} />
