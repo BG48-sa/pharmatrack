@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-16T06:11:09Z",
+ "checkedAt": "2026-12-16T06:19:21Z",
  "status": "STALE",
  "probed": true,
  "currentThrough": {
@@ -9,7 +9,7 @@
   "usApprovalsAnnounced": "2026-12-16",
   "usApprovalsNewest": "2026-12-04",
   "usLabels": "2026-12-14",
-  "pipelineRun": "2026-12-16T06:11:09Z"
+  "pipelineRun": "2026-12-16T06:19:21Z"
  },
  "sources": {
   "ema_medicines_report": {
@@ -22,8 +22,8 @@
    "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
    "sourceUpdatedAt": "2026-12-16",
    "sourceAgeDays": 0.26,
-   "fetchedAt": "2026-12-16T05:52:03+00:00",
-   "fetchedAgeDays": 0.01,
+   "fetchedAt": "2026-12-16T06:14:39+00:00",
+   "fetchedAgeDays": 0.0,
    "missing": null,
    "unverified": null,
    "coverageChecked": 2376,
@@ -42,8 +42,8 @@
    "count": 49,
    "sha256": "6ae4988d9a0cae1521d3b84d3157e7f3c264dab0e3897e928541368276172941",
    "sourceUpdatedAt": null,
-   "fetchedAt": "2026-12-16T05:59:58+00:00",
-   "fetchedAgeDays": 0.01,
+   "fetchedAt": "2026-12-16T06:14:40+00:00",
+   "fetchedAgeDays": 0.0,
    "notes": []
   },
   "ema_epar_documents": {
@@ -68,7 +68,7 @@
     }
    },
    "sourceUpdatedAt": "2026-12-14T05:51:20Z",
-   "sourceAgeDays": 2.01,
+   "sourceAgeDays": 2.02,
    "fetchedAt": "2026-12-14",
    "probe": {
     "value": "2026-12-16T04:45:08Z",
@@ -82,15 +82,15 @@
    "name": "openFDA Drugs@FDA (US approvals)",
    "cadence": "openFDA: weekly dataset refresh",
    "status": "OK",
-   "count": 3516,
+   "count": 3512,
    "approvals": 110,
    "newestOriginalApproval": "2026-12-04",
-   "sha256": "9b916e4ee16305ccc33f16f5a99a05ffd3d73e488f8c81e72c43098eae09ca16",
-   "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251215+TO+20261222]",
+   "sha256": "634dc955cffd931747660a9a66e5874284c74194a46b39d1384d78d489dc6c55",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251216+TO+20261223]",
    "sourceUpdatedAt": "2026-12-15",
    "sourceAgeDays": 1.26,
-   "fetchedAt": "2026-12-15T23:46:46+00:00",
-   "fetchedAgeDays": 0.27,
+   "fetchedAt": "2026-12-16T06:17:51+00:00",
+   "fetchedAgeDays": 0.0,
    "probe": {
     "value": "2026-12-15",
     "kind": "meta.last_updated"
@@ -152,8 +152,8 @@
    "count": 25,
    "fetchedAt": "2026-12-16",
    "fetchedAgeDays": 0.26,
-   "fdaItems": 8,
-   "thirdPartyItems": 17,
+   "fdaItems": 9,
+   "thirdPartyItems": 16,
    "sourceUpdatedAt": "2026-12-16",
    "sourceAgeDays": 0.26,
    "notes": []
@@ -241,5 +241,5 @@
    "notes": []
   }
  },
- "previousCheckedAt": "2026-12-16T03:58:51Z"
+ "previousCheckedAt": "2026-12-16T06:11:09Z"
 }

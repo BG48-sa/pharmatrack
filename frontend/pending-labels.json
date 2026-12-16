@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-16",
- "checkedAt": "2026-12-16T03:58:49Z",
+ "checkedAt": "2026-12-16T06:19:20Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -11,17 +11,32 @@
   "ecDecisionDays": 120
  },
  "summary": {
-  "total": 136,
-  "unresolved": 41,
+  "total": 138,
+  "unresolved": 43,
   "byStatus": {
-   "AWAITING_USPI": 17,
-   "AWAITING_EC_DECISION": 19,
+   "AWAITING_USPI": 18,
+   "AWAITING_EC_DECISION": 20,
    "AWAITING_SMPC": 4,
    "LABEL_AVAILABLE": 1,
    "LABEL_VERIFIED": 95
   },
   "alerts": 6,
-  "transitions": [],
+  "transitions": [
+   {
+    "id": "FDA:kindosys",
+    "drug": "Kindosys",
+    "from": null,
+    "to": "AWAITING_USPI",
+    "note": "new"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006292",
+    "drug": "Tachymist",
+    "from": null,
+    "to": "AWAITING_EC_DECISION",
+    "note": "new"
+   }
+  ],
   "closed": [],
   "retracted": []
  },
@@ -70,6 +85,31 @@
   }
  ],
  "entries": [
+  {
+   "id": "FDA:kindosys",
+   "jurisdiction": "FDA",
+   "drug": "Kindosys",
+   "inn": "sodium dichloroacetate",
+   "applicationNumber": null,
+   "approvalDate": "2026-12-11",
+   "sources": [
+    "novel"
+   ],
+   "summary": "To treat primary pyruvate dehydrogenase complex deficiency (PDCD)",
+   "sponsor": null,
+   "biosimilar": null,
+   "status": "AWAITING_USPI",
+   "firstSeen": "2026-12-16",
+   "statusSince": "2026-12-16",
+   "history": [
+    {
+     "date": "2026-12-16",
+     "status": "AWAITING_USPI",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-16"
+  },
   {
    "id": "FDA:sybdensi",
    "jurisdiction": "FDA",
@@ -181,9 +221,10 @@
    "applicationNumber": "NDA219758",
    "approvalDate": "2026-12-03",
    "sources": [
-    "drugsfda"
+    "drugsfda",
+    "novel"
    ],
-   "summary": null,
+   "summary": "To treat adults with primary central nervous system lymphoma",
    "sponsor": "Deciphera Pharms",
    "biosimilar": null,
    "status": "LABEL_VERIFIED",
@@ -3467,7 +3508,7 @@
    "slug": "mflusiva",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/mflusiva",
    "opinionDate": "2026-12-10",
-   "summary": "Immunisation for the prevention of influenza disease in adults",
+   "summary": "mFLUSIVA is indicated for active immunisation for the prevention of influenza disease in individuals 50 years of age and older. The use of this vaccine should be in accordance with official recommendations.",
    "holder": "Moderna Biotech Spain, S.L.",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-12-11",
@@ -3490,7 +3531,7 @@
    "slug": "yorlivi",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/yorlivi",
    "opinionDate": "2026-12-10",
-   "summary": "Treatment of primary sclerosing cholangitis (PSC) in adults.",
+   "summary": "Yorlivi is indicated for the treatment of large-duct primary sclerosing cholangitis (PSC) in adults with an inadequate response to or who are intolerant to conventional medicinal treatment, or for whom conventional medicinal treatment is not considered appropriate (see sections 4.2 and 5.1).",
    "holder": "Dr. Falk Pharma GmbH",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-12-11",
@@ -3513,7 +3554,7 @@
    "slug": "talemqi",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/talemqi",
    "opinionDate": "2026-12-10",
-   "summary": "Treatment of adults with ROS1 positive advanced non-small cell lung cancer",
+   "summary": "Talemqi as monotherapy is indicated for the treatment of adult patients with ROS1 positive advanced non-small cell lung cancer (NSCLC) (for biomarker-based patient selection see section 4.2). Treatment with taletrectinib should be initiated by a physician experienced in the use of anti-cancer medicinal products.",
    "holder": "Eisai GmbH",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-12-11",
@@ -3521,6 +3562,29 @@
    "history": [
     {
      "date": "2026-12-11",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-16"
+  },
+  {
+   "id": "EMA:EMEA/H/C/006292",
+   "jurisdiction": "EMA",
+   "drug": "Tachymist",
+   "inn": "etripamil",
+   "emaNumber": "EMEA/H/C/006292",
+   "slug": "tachymist",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/tachymist",
+   "opinionDate": "2026-12-10",
+   "summary": "Tachymist is indicated for the conversion of paroxysmal supraventricular tachycardia (PSVT) episodes to sinus rhythm in adults. Treatment with Tachymist should be initiated by a physician experienced in the management of arrhythmias.",
+   "holder": "FGK Representative Service GmbH",
+   "status": "AWAITING_EC_DECISION",
+   "firstSeen": "2026-12-16",
+   "statusSince": "2026-12-16",
+   "history": [
+    {
+     "date": "2026-12-16",
      "status": "AWAITING_EC_DECISION",
      "note": "entered the queue"
     }
@@ -3536,7 +3600,7 @@
    "slug": "secorzio",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/secorzio",
    "opinionDate": "2026-12-10",
-   "summary": "Indicated in adults with primary hypercholesterolaemia or mixed dyslipidaemia",
+   "summary": "Secorzio is indicated in adults with primary hypercholesterolaemia (heterozygous familial and non-familial), or mixed dyslipidaemia, as an adjunct to diet: • in combination with a statin or statin with other lipid-lowering therapies in patients unable to reach LDL-C goals with the maximum tolerated dose of a statin, or, • alone or in combination with other lipid-lowering therapies in patients who are statin-intolerant, or for whom a statin is contraindicated.",
    "holder": "Merck Sharp & Dohme B.V.",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-12-11",
@@ -3559,7 +3623,7 @@
    "slug": "pasatru",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/pasatru",
    "opinionDate": "2026-12-10",
-   "summary": "Treatment of adult patients with fibrodysplasia ossificans progressiva (FOP)",
+   "summary": "Pasatru is indicated for the prevention of heterotopic ossification (HO) in adult patients with fibrodysplasia ossificans progressiva (FOP). Pasatru should be initiated by healthcare professionals experienced in the diagnosis and treatment of FOP.",
    "holder": "Regeneron Ireland Designated Activity Company (DAC)",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-12-11",
@@ -3582,7 +3646,7 @@
    "slug": "lipfendra",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/lipfendra",
    "opinionDate": "2026-12-10",
-   "summary": "Indicated in adults with primary hypercholesterolaemia or mixed dyslipidaemia",
+   "summary": "Lipfendra is indicated in adults with primary hypercholesterolaemia (heterozygous familial and non-familial), or mixed dyslipidaemia, as an adjunct to diet: • in combination with a statin or statin with other lipid-lowering therapies in patients unable to reach LDL-C goals with the maximum tolerated dose of a statin, or, • alone or in combination with other lipid-lowering therapies in patients who are statin-intolerant, or for whom a statin is contraindicated.",
    "holder": "Merck Sharp & Dohme B.V.",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-12-11",
@@ -3605,7 +3669,7 @@
    "slug": "bevqolva",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/bevqolva",
    "opinionDate": "2026-12-10",
-   "summary": "Treatment of adult patients with advanced or metastatic cancers",
+   "summary": "Bevacizumab in combination with fluoropyrimidine-based chemotherapy is indicated for treatment of adult patients with metastatic carcinoma of the colon or rectum. Bevacizumab in combination with paclitaxel is indicated for first-line treatment of adult patients with metastatic breast cancer. For further information as to human epidermal growth factor receptor 2 (HER2) status, please refer to section 5.1. Bevacizumab in combination with capecitabine is indicated for first-line treatment of adult patients with metastatic breast cancer in whom treatment with other chemotherapy options including taxanes or anthracyclines is not considered appropriate. Patients who have received taxane and anthracycline-containing regimens in the adjuvant setting within the last 12 months should be excluded from treatment with bevacizumab in combination with capecitabine. For further information as to HER2 status, please refer to section 5.1. Bevacizumab, in addition to platinum-based chemotherapy, is indicated for first-line treatment of adult patients with unresectable advanced, metastatic or recurrent non-small cell lung cancer other than predominantly squamous cell histology. Bevacizumab, in combination with erlotinib, is indicated for first-line treatment of adult patients with unresectable advanced, metastatic or recurrent non-squamous non-small cell lung cancer with Epidermal Growth Factor Receptor (EGFR) activating mutations (see section 5.1). Bevacizumab in combination with interferon alfa-2a is indicated for first line treatment of adult patients with advanced and/or metastatic renal cell cancer. Bevacizumab, in combination with carboplatin and paclitaxel is indicated for the front-line treatment of adult patients with advanced (International Federation of Gynecology and Obstetrics (FIGO) stages III B, III C and IV) epithelial ovarian, fallopian tube, or primary peritoneal cancer. (See section 5.1). Bevacizumab, in combination with carboplatin and gemcitabine or in combination with carboplatin and paclitaxel, is indicated for treatment of adult patients with first recurrence of platinum-sensitive epithelial ovarian, fallopian tube or primary peritoneal cancer who have not received prior therapy with bevacizumab or other VEGF inhibitors or VEGF receptor‑targeted agents. Bevacizumab, in combination with paclitaxel and cisplatin or, alternatively, paclitaxel and topotecan in patients who cannot receive platinum therapy, is indicated for the treatment of adult patients with persistent, recurrent, or metastatic carcinoma of the cervix (see section 5.1). Bevqolva should be prescribed by physicians experienced in the administration of anti-cancer agents.",
    "holder": "CuraTeQ Biologics s.r.o",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-12-11",
@@ -3628,7 +3692,7 @@
    "slug": "beqalzi",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/beqalzi",
    "opinionDate": "2026-12-10",
-   "summary": "Treatment of adult patients with relapsed or refractory mantle cell lymphoma (MCL)",
+   "summary": "Beqalzi as monotherapy is indicated for the treatment of adult patients with relapsed or refractory mantle cell lymphoma (MCL) who have previously been treated with anti-CD20 directed therapy and a Bruton’s tyrosine kinase (BTK) inhibitor. Treatment should be initiated and supervised by a physician experienced in the use of anticancer medicinal products.",
    "holder": "BeOne Medicines Netherlands B.V.",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-12-11",
@@ -3651,7 +3715,7 @@
    "slug": "ambelvist",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/ambelvist",
    "opinionDate": "2026-12-10",
-   "summary": "For contrast enhancement in magnetic resonance imaging (MRI) used for adults and paediatric patients of all ages.",
+   "summary": "This medicinal product is for diagnostic use only. Ambelvist is indicated for contrast enhancement in magnetic resonance imaging (MRI) to improve the visualisation of known or suspected lesions associated with disruption of the blood-brain-barrier (BBB) and/or abnormal vascularity in the central nervous system (CNS) and body, in adult and paediatric patients of all ages. This medicinal product should be used only when diagnostic information is essential and not available with unenhanced MRI. Ambelvist should only be administered by trained healthcare professionals with technical expertise in performing gadolinium enhanced MRI.",
    "holder": "Bayer AG",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-12-11",
@@ -3938,7 +4002,7 @@
    "slug": "zybrivo",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/zybrivo",
    "opinionDate": "2026-11-12",
-   "summary": "Treatment of non-squamous non-small cell lung cancer in adults.",
+   "summary": "Zybrivo in combination with pemetrexed and platinum-based chemotherapy is indicated for the first line treatment of adult non squamous non-small cell lung cancer (NSCLC) patients with no epidermal growth factor receptor (EGFR) or anaplastic lymphoma kinase (ALK) genomic tumour aberrations, and who have: • locally advanced NSCLC and are not candidates for curative intent surgical resection or chemoradiation, or • metastatic NSCLC. Zybrivo should be initiated and supervised by physicians experienced in the treatment of cancer.",
    "holder": "Fortvita Biologics (Ireland) Limited",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-11-17",
@@ -4154,7 +4218,7 @@
    "slug": "ruxolitinib-krka",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/ruxolitinib-krka",
    "opinionDate": "2026-11-12",
-   "summary": "Treatment of myelofibrosis (MF) and polycythaemia vera (PV) in adults, and treatment of Graft versus host disease (GvHD) in adults and children.",
+   "summary": "Myelofibrosis (MF) Ruxolitinib KrKa is indicated for the treatment of disease-related splenomegaly or symptoms in adult patients with primary myelofibrosis (also known as chronic idiopathic myelofibrosis), post-polycythaemia vera myelofibrosis or post-essential thrombocythaemia myelofibrosis. Polycythaemia vera (PV) Ruxolitinib KrKa is indicated for the treatment of adult patients with polycythaemia vera who are resistant to or intolerant of hydroxyurea. Graft versus host disease (GvHD) Acute GvHD Ruxolitinib KrKa is indicated for the treatment of adults and paediatric patients aged 28 days and older with acute graft-versus-host disease who have inadequate response to corticosteroids or other systemic therapies (see section 5.1). Chronic GvHD Ruxolitinib KrKa is indicated for the treatment of adults and paediatric patients aged 6 months and older with chronic graft-versus-host disease who have inadequate response to corticosteroids or other systemic therapies (see section 5.1). Ruxolitinib Krka treatment should only be initiated by a physician experienced in the administration of anticancer medicinal products.",
    "holder": "KRKA tovarna zdravil d.d. Novo mesto",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-11-17",
@@ -4322,7 +4386,7 @@
    "slug": "garzulys",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/garzulys",
    "opinionDate": "2026-11-12",
-   "summary": "Treatment of diabetes mellitus from 1 year of age.",
+   "summary": "Garzulys is indicated for treatment of diabetes mellitus in adults, adolescents and children aged 1 year and above.",
    "holder": "Sciencepharma Sp. z o.o",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-11-17",
@@ -4389,7 +4453,7 @@
    "slug": "fondaparinux-sodium-evumed",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/fondaparinux-sodium-evumed",
    "opinionDate": "2026-11-12",
-   "summary": "Prevention of venous thromboembolic events (VTE), treatment of deep vein thrombosis (DVT), treatment of pulmonary embolism, treatment of unstable angina and myocardial infarction in adults",
+   "summary": "The full indication for Fondaparinux sodium Evumed 2.5 mg/ 0.5 ml solution for injection is: Prevention of Venous Thromboembolic Events (VTE) in adults undergoing major orthopaedic surgery of the lower limbs such as hip fracture, major knee surgery or hip replacement surgery. Prevention of Venous Thromboembolic Events (VTE) in adults undergoing abdominal surgery who are judged to be at high risk of thromboembolic complications, such as patients undergoing abdominal cancer surgery (see section 5.1). Prevention of Venous Thromboembolic Events (VTE) in adult medical patients who are judged to be at high risk for VTE and who are immobilised due to acute illness such as cardiac insufficiency and/or acute respiratory disorders, and/or acute infectious or inflammatory disease. Treatment of unstable angina or non-ST segment elevation myocardial infarction (UA/NSTEMI) in adults for whom urgent (< 120 mins) invasive management (percutaneous coronary interventions - PCI) is not indicated (see sections 4.4 and 5.1). Treatment of ST segment elevation myocardial infarction (STEMI) in adults who are managed with thrombolytics or who initially are to receive no other form of reperfusion therapy. Treatment of adults with acute symptomatic spontaneous superficial-vein thrombosis of the lower limbs without concomitant deep-vein thrombosis (see sections 4.4 and 5.1). The full indication for Fondaparinux sodium Evumed 5 mg/ 0.4 ml, 7.5 mg/ 0.6 ml, and 10 mg/ 0.8 ml solution for injection is: Treatment of adults with acute Deep Vein Thrombosis (DVT) and treatment of acute Pulmonary Embolism (PE), except in haemodynamically unstable patients or patients who require thrombolysis or pulmonary embolectomy.",
    "holder": "Evumed Limited",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-11-17",
@@ -4412,7 +4476,7 @@
    "slug": "donrafylix",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/donrafylix",
    "opinionDate": "2026-11-12",
-   "summary": "Treatment of diabetes mellitus from 1 year of age.",
+   "summary": "Donrafilyx is indicated for treatment of diabetes mellitus in adults, adolescents and children aged 1 year and above.",
    "holder": "Kuraci",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-11-17",
@@ -4435,7 +4499,7 @@
    "slug": "baxfendy",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/baxfendy",
    "opinionDate": "2026-11-12",
-   "summary": "Treatment of hypertension in adults.",
+   "summary": "Baxfendy is indicated for the treatment of adult patients with arterial hypertension insufficiently controlled with at least two antihypertensive medicinal products (see section 5.1).",
    "holder": "AstraZeneca AB",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-11-17",
@@ -4458,7 +4522,7 @@
    "slug": "aumseqa",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/aumseqa",
    "opinionDate": "2026-11-12",
-   "summary": "Treatment of non-small cell lung cancer in adults.",
+   "summary": "Aumseqa as monotherapy is indicated for: • the first‑line treatment of adult patients with advanced non‑small cell lung cancer (NSCLC) whose tumours have EGFR exon 19 deletions or exon 21 (L858R) substitution mutations (for biomarker‑based patient selection, see section 4.2). • the treatment of adult patients with advanced EGFR T790M mutation‑positive NSCLC (for biomarker‑based patient selection, see section 4.2). Treatment with Aumseqa should be initiated by a physician experienced in the use of anticancer medicinal products.",
    "holder": "SFL Pharmaceuticals Deutschland GmbH",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-11-17",
@@ -4572,7 +4636,7 @@
    "slug": "yuviwel",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/yuviwel",
    "opinionDate": "2026-10-15",
-   "summary": "Treatment of achondroplasia in children",
+   "summary": "Yuviwel is indicated for the treatment of achondroplasia in children 2 years of age and older whose epiphyses are not closed. The diagnosis of achondroplasia should be confirmed by appropriate genetic testing. Yuviwel should be prescribed and treatment should be monitored by physicians experienced in the diagnosis and management of children with achondroplasia.",
    "holder": "Ascendis Pharma Growth Disorders A/S",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-10-18",
@@ -4595,7 +4659,7 @@
    "slug": "neuzafy",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/neuzafy",
    "opinionDate": "2026-10-15",
-   "summary": "Treatment of neutropenia in adults and children",
+   "summary": "Neuzafy is indicated for the reduction in the duration of neutropenia and the incidence of febrile neutropenia in patients treated with established cytotoxic chemotherapy for malignancy (with the exception of chronic myeloid leukaemia and myelodysplastic syndromes) and for the reduction in the duration of neutropenia in patients undergoing myeloablative therapy followed by bone marrow transplantation considered to be at increased risk of prolonged severe neutropenia. The safety and efficacy of Neuzafy are similar in adults and children receiving cytotoxic chemotherapy. Neuzafy is indicated for the mobilisation of peripheral blood progenitor cells (PBPCs). In patients, children or adults, with severe congenital, cyclic, or idiopathic neutropenia with an absolute neutrophil count (ANC) of ≤ 0.5 x 109/L, and a history of severe or recurrent infections, long term administration of Neuzafy is indicated to increase neutrophil counts and to reduce the incidence and duration of infection‑related events. Neuzafy is indicated for the treatment of persistent neutropenia (ANC less than or equal to 1 x 109/L) in patients with advanced HIV infection, in order to reduce the risk of bacterial infections when other options to manage neutropenia are inappropriate. Neuzafy should be prescribed and given by physicians experienced in oncology and haematology.",
    "holder": "CuraTeQ Biologics (Malta) Limited",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-10-18",
@@ -4618,7 +4682,7 @@
    "slug": "kizfizo",
    "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/kizfizo",
    "opinionDate": "2026-10-15",
-   "summary": "Treatment of adults with glioblastoma multiforme and children with malignant glioma",
+   "summary": "Kizfizo is indicated for the treatment of: • adult patients with newly‑diagnosed glioblastoma multiforme concomitantly with radiotherapy (RT) and subsequently as monotherapy treatment. • children from the age of one year, adolescents and adult patients with malignant glioma, such as glioblastoma multiforme or anaplastic astrocytoma, showing recurrence or progression after standard therapy. Kizfizo should be prescribed by physicians experienced in the treatment of brain tumours.",
    "holder": "ORPHELIA Pharma",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-10-18",

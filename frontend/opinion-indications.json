@@ -35,6 +35,15 @@
   "retrieved": "2026-12-16",
   "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/tachymist"
  },
+ "EMEA/H/C/006388": {
+  "name": "Onswik",
+  "date": "2026-06-25",
+  "tableDate": "2026-06-25",
+  "outcome": "positive",
+  "ind": "treatment of type 2 diabetes mellitus in adults.",
+  "retrieved": "2026-12-16",
+  "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/onswik"
+ },
  "EMEA/H/C/006443": {
   "name": "Ambelvist",
   "date": "2026-12-10",
@@ -62,6 +71,15 @@
   "retrieved": "2026-12-16",
   "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/baxfendy"
  },
+ "EMEA/H/C/006627": {
+  "name": "Yuviwel",
+  "date": "2026-10-15",
+  "tableDate": "2026-10-15",
+  "outcome": "positive",
+  "ind": "Yuviwel is indicated for the treatment of achondroplasia in children 2 years of age and older whose epiphyses are not closed. The diagnosis of achondroplasia should be confirmed by appropriate genetic testing. Yuviwel should be prescribed and treatment should be monitored by physicians experienced in the diagnosis and management of children with achondroplasia.",
+  "retrieved": "2026-12-16",
+  "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/yuviwel"
+ },
  "EMEA/H/C/006632": {
   "name": "Foundayo",
   "date": "2026-10-15",
@@ -70,6 +88,33 @@
   "ind": "Weight management Foundayo is indicated as an adjunct to healthy diet and physical activity for weight management, including weight loss and weight maintenance, in adults with an initial Body Mass Index (BMI) of • ≥ 30 kg/m2 (obesity), or • ≥ 27 kg/m2 to < 30 kg/m2 (overweight) in the presence of at least one weight- related comorbidity e.g. prediabetes or type 2 diabetes mellitus, hypertension, dyslipidaemia, obstructive sleep apnoea, or cardiovascular disease. Type 2 diabetes mellitus Foundayo is indicated for the treatment of adults with insufficiently controlled type 2 diabetes mellitus as an adjunct to healthy diet and physical activity • as monotherapy when metformin is considered inappropriate • in combination with other medicinal products for the treatment of diabetes. For trial results with respect to combinations, cardiovascular effects, effects on glycaemic control, and the populations studied, see sections 4.4, 4.5 and 5.1.",
   "retrieved": "2026-12-16",
   "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/foundayo"
+ },
+ "EMEA/H/C/006677": {
+  "name": "Garzulys",
+  "date": "2026-11-12",
+  "tableDate": "2026-11-12",
+  "outcome": "positive",
+  "ind": "Garzulys is indicated for treatment of diabetes mellitus in adults, adolescents and children aged 1 year and above.",
+  "retrieved": "2026-12-16",
+  "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/garzulys"
+ },
+ "EMEA/H/C/006731": {
+  "name": "Lifyorli",
+  "date": "2026-09-17",
+  "tableDate": "2026-09-17",
+  "outcome": "positive",
+  "ind": "Lifyorli in combination with nab-paclitaxel is indicated for the treatment of adult patients with platinum-resistant high-grade epithelial ovarian, fallopian tube, or primary peritoneal cancer who have received one to three prior systemic treatment regimens. Treatment with Lifyorli in combination with nab-paclitaxel should be initiated and supervised by a physician experienced in the use of anticancer medicinal products.",
+  "retrieved": "2026-12-16",
+  "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/lifyorli"
+ },
+ "EMEA/H/C/006743": {
+  "name": "Zybrivo",
+  "date": "2026-11-12",
+  "tableDate": "2026-11-12",
+  "outcome": "positive",
+  "ind": "Zybrivo in combination with pemetrexed and platinum-based chemotherapy is indicated for the first line treatment of adult non squamous non-small cell lung cancer (NSCLC) patients with no epidermal growth factor receptor (EGFR) or anaplastic lymphoma kinase (ALK) genomic tumour aberrations, and who have: • locally advanced NSCLC and are not candidates for curative intent surgical resection or chemoradiation, or • metastatic NSCLC. Zybrivo should be initiated and supervised by physicians experienced in the treatment of cancer.",
+  "retrieved": "2026-12-16",
+  "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/zybrivo"
  },
  "EMEA/H/C/006770": {
   "name": "Beqalzi",
@@ -107,6 +152,15 @@
   "retrieved": "2026-12-16",
   "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/fondaparinux-sodium-evumed"
  },
+ "EMEA/H/C/006838": {
+  "name": "Riociguat Accord",
+  "date": "2026-07-23",
+  "tableDate": "2026-07-23",
+  "outcome": "positive",
+  "ind": "Chronic thromboembolic pulmonary hypertension (CTEPH) Riociguat Accord is indicated for the treatment of adult patients with WHO Functional Class (FC) II to III with • inoperable CTEPH, • persistent or recurrent CTEPH after surgical treatment, to improve exercise capacity (see section 5.1). Pulmonary arterial hypertension (PAH) Adults Riociguat Accord, as monotherapy or in combination with endothelin receptor antagonists, is indicated for the treatment of adult patients with pulmonary arterial hypertension (PAH) with WHO Functional Class (FC) II to III to improve exercise capacity (see section 5.1). Paediatrics Riociguat Accord is indicated for the treatment of PAH in paediatric patients aged 6 to less than 18 years with WHO Functional Class (FC) II to III in combination with endothelin receptor antagonists (see section 5.1) Treatment with Riociguat Accord should only be initiated and monitored by a physician experienced in the treatment of CTEPH or PAH.",
+  "retrieved": "2026-12-16",
+  "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/riociguat-accord"
+ },
  "EMEA/H/C/006864": {
   "name": "Donrafylix",
   "date": "2026-11-12",
@@ -116,6 +170,15 @@
   "retrieved": "2026-12-16",
   "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/donrafylix"
  },
+ "EMEA/H/C/006892": {
+  "name": "Kizfizo",
+  "date": "2026-10-15",
+  "tableDate": "2026-10-15",
+  "outcome": "positive",
+  "ind": "Kizfizo is indicated for the treatment of: • adult patients with newly‑diagnosed glioblastoma multiforme concomitantly with radiotherapy (RT) and subsequently as monotherapy treatment. • children from the age of one year, adolescents and adult patients with malignant glioma, such as glioblastoma multiforme or anaplastic astrocytoma, showing recurrence or progression after standard therapy. Kizfizo should be prescribed by physicians experienced in the treatment of brain tumours.",
+  "retrieved": "2026-12-16",
+  "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/kizfizo"
+ },
  "EMEA/H/C/006896": {
   "name": "Talemqi",
   "date": "2026-12-10",
@@ -124,6 +187,15 @@
   "ind": "Talemqi as monotherapy is indicated for the treatment of adult patients with ROS1 positive advanced non-small cell lung cancer (NSCLC) (for biomarker-based patient selection see section 4.2). Treatment with taletrectinib should be initiated by a physician experienced in the use of anti-cancer medicinal products.",
   "retrieved": "2026-12-16",
   "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/talemqi"
+ },
+ "EMEA/H/C/007009": {
+  "name": "Neuzafy",
+  "date": "2026-10-15",
+  "tableDate": "2026-10-15",
+  "outcome": "positive",
+  "ind": "Neuzafy is indicated for the reduction in the duration of neutropenia and the incidence of febrile neutropenia in patients treated with established cytotoxic chemotherapy for malignancy (with the exception of chronic myeloid leukaemia and myelodysplastic syndromes) and for the reduction in the duration of neutropenia in patients undergoing myeloablative therapy followed by bone marrow transplantation considered to be at increased risk of prolonged severe neutropenia. The safety and efficacy of Neuzafy are similar in adults and children receiving cytotoxic chemotherapy. Neuzafy is indicated for the mobilisation of peripheral blood progenitor cells (PBPCs). In patients, children or adults, with severe congenital, cyclic, or idiopathic neutropenia with an absolute neutrophil count (ANC) of ≤ 0.5 x 109/L, and a history of severe or recurrent infections, long term administration of Neuzafy is indicated to increase neutrophil counts and to reduce the incidence and duration of infection‑related events. Neuzafy is indicated for the treatment of persistent neutropenia (ANC less than or equal to 1 x 109/L) in patients with advanced HIV infection, in order to reduce the risk of bacterial infections when other options to manage neutropenia are inappropriate. Neuzafy should be prescribed and given by physicians experienced in oncology and haematology.",
+  "retrieved": "2026-12-16",
+  "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/neuzafy"
  },
  "EMEA/H/C/007131": {
   "name": "Secorzio",
