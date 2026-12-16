@@ -116,6 +116,15 @@
   "retrieved": "2026-12-16",
   "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/zybrivo"
  },
+ "EMEA/H/C/006756": {
+  "name": "Adcomfo",
+  "date": "2026-09-17",
+  "tableDate": "2026-09-17",
+  "outcome": "positive",
+  "ind": "Allergic asthma Adcomfo is indicated in adults, adolescents and children (6 to <12 years of age). Adcomfo treatment should only be considered for patients with convincing IgE (immunoglobulin E) mediated asthma (see section 4.2). Adults and adolescents (12 years of age and older) Adcomfo is indicated as add-on therapy to improve asthma control in patients with severe persistent allergic asthma who have a positive skin test or in vitro reactivity to a perennial aeroallergen and who have reduced lung function (FEV1 <80%) as well as frequent daytime symptoms or night-time awakenings and who have had multiple documented severe asthma exacerbations despite daily high-dose inhaled corticosteroids, plus a long-acting inhaled beta2-agonist. Children (6 to <12 years of age) Adcomfo is indicated as add-on therapy to improve asthma control in patients with severe persistent allergic asthma who have a positive skin test or in vitro reactivity to a perennial aeroallergen and frequent daytime symptoms or night-time awakenings and who have had multiple documented severe asthma exacerbations despite daily high-dose inhaled corticosteroids, plus a long-acting inhaled beta2-agonist. Chronic rhinosinusitis with nasal polyps (CRSwNP) Adcomfo is indicated as an add-on therapy with intranasal corticosteroids (INC) for the treatment of adults (18 years and above) with severe CRSwNP for whom therapy with INC does not provide adequate disease control. Chronic spontaneous urticaria (CSU) Adcomfo is indicated as add-on therapy for the treatment of chronic spontaneous urticaria in adult and adolescent (12 years and above) patients with inadequate response to H1 antihistamine treatment. Adcomfo should be prescribed by physicians experienced in the treatment of severe persistent asthma, CRSwNP or CSU.",
+  "retrieved": "2026-12-16",
+  "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/adcomfo"
+ },
  "EMEA/H/C/006770": {
   "name": "Beqalzi",
   "date": "2026-12-10",

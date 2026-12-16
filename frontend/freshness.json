@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-16T14:51:10Z",
+ "checkedAt": "2026-12-16T19:10:52Z",
  "status": "STALE",
  "probed": true,
  "currentThrough": {
@@ -9,7 +9,7 @@
   "usApprovalsAnnounced": "2026-12-16",
   "usApprovalsNewest": "2026-12-04",
   "usLabels": "2026-12-14",
-  "pipelineRun": "2026-12-16T14:51:10Z"
+  "pipelineRun": "2026-12-16T19:10:52Z"
  },
  "sources": {
   "ema_medicines_report": {
@@ -18,17 +18,17 @@
    "status": "OK",
    "count": 1580,
    "pending": 20,
-   "sha256": "1656f9c21ee8242e37c7902adbccf1fd9eabdee8771faa100170a0512ed75fbf",
+   "sha256": "cbd3b39f3b5e0bfa9c171187f6f02a174cb54694016a0fda1e7870bdcebad4db",
    "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
    "sourceUpdatedAt": "2026-12-16",
-   "sourceAgeDays": 0.62,
-   "fetchedAt": "2026-12-16T14:49:52+00:00",
+   "sourceAgeDays": 0.8,
+   "fetchedAt": "2026-12-16T19:07:52+00:00",
    "fetchedAgeDays": 0.0,
    "missing": null,
    "unverified": null,
    "coverageChecked": 2376,
    "probe": {
-    "value": "2026-12-16T05:00:07Z",
+    "value": "2026-12-16T17:00:08Z",
     "kind": "Last-Modified"
    },
    "notes": [
@@ -39,10 +39,10 @@
    "name": "EU Union Register (Commission decisions)",
    "cadence": "daily download, no own watermark",
    "status": "OK",
-   "count": 45,
-   "sha256": "10883119f4952768738a3249ea4e5d4bdfe0d8e4b4c61758d17a3f331ad520fb",
+   "count": 46,
+   "sha256": "bd27519ce7a5f2c508416ac7d89c07ca4288629d11dbdcc68c682b4ccef284d5",
    "sourceUpdatedAt": null,
-   "fetchedAt": "2026-12-16T14:49:52+00:00",
+   "fetchedAt": "2026-12-16T19:07:53+00:00",
    "fetchedAgeDays": 0.0,
    "notes": []
   },
@@ -50,11 +50,11 @@
    "name": "EMA post-authorisation list (new uses)",
    "cadence": "daily",
    "status": "OK",
-   "count": 40,
+   "count": 39,
    "sourceUpdatedAt": "2026-12-16",
-   "sourceAgeDays": 0.62,
+   "sourceAgeDays": 0.8,
    "notes": [
-    "wording not read yet for 23 of 40 (EMA pages are fetched a few per run)"
+    "wording not read yet for 20 of 39 (EMA pages are fetched a few per run)"
    ]
   },
   "ema_epar_documents": {
@@ -79,10 +79,10 @@
     }
    },
    "sourceUpdatedAt": "2026-12-14T05:51:20Z",
-   "sourceAgeDays": 2.37,
+   "sourceAgeDays": 2.56,
    "fetchedAt": "2026-12-14",
    "probe": {
-    "value": "2026-12-16T04:45:08Z",
+    "value": "2026-12-16T16:45:20Z",
     "kind": "Last-Modified"
    },
    "notes": [
@@ -99,8 +99,8 @@
    "sha256": "ec2aae6bf5f278c0617dc7b054ccfb2c1d468a93d6590777f2f53eaf76c98580",
    "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251216+TO+20261223]",
    "sourceUpdatedAt": "2026-12-15",
-   "sourceAgeDays": 1.62,
-   "fetchedAt": "2026-12-16T14:50:01+00:00",
+   "sourceAgeDays": 1.8,
+   "fetchedAt": "2026-12-16T19:09:43+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
     "value": "2026-12-15",
@@ -123,7 +123,7 @@
    "url": "https://api.fda.gov/drug/label.json",
    "sourceUpdatedAt": "2026-12-14",
    "fetchedAt": "2026-12-14",
-   "sourceAgeDays": 2.62,
+   "sourceAgeDays": 2.8,
    "probe": {
     "value": "2026-12-16",
     "kind": "meta.last_updated"
@@ -137,7 +137,7 @@
    "count": 105,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-12-11",
-   "sourceAgeDays": 5.62,
+   "sourceAgeDays": 5.8,
    "missing": [
     {
      "name": "Khondaya (ianalumab-bdux)",
@@ -162,11 +162,11 @@
    "status": "OK",
    "count": 25,
    "fetchedAt": "2026-12-16",
-   "fetchedAgeDays": 0.62,
+   "fetchedAgeDays": 0.8,
    "fdaItems": 9,
    "thirdPartyItems": 16,
    "sourceUpdatedAt": "2026-12-16",
-   "sourceAgeDays": 0.62,
+   "sourceAgeDays": 0.8,
    "notes": []
   },
   "fda_cber_cgt": {
@@ -181,7 +181,7 @@
     "count": 55
    },
    "sourceUpdatedAt": "2026-10-30",
-   "sourceAgeDays": 47.62,
+   "sourceAgeDays": 47.8,
    "notes": []
   },
   "fda_cdx_list": {
@@ -191,7 +191,7 @@
    "count": 235,
    "fetchedAt": "2026-11-30",
    "sourceUpdatedAt": "2026-11-03",
-   "sourceAgeDays": 43.62,
+   "sourceAgeDays": 43.8,
    "manualCheck": {
     "checked": "2026-12-16",
     "pageDate": "2026-11-03",
@@ -227,7 +227,7 @@
    "version": "2.1 (revision 1)",
    "url": "EMA/4040/2026",
    "sourceUpdatedAt": "2026-01-19",
-   "sourceAgeDays": 331.62,
+   "sourceAgeDays": 331.8,
    "notes": []
   },
   "biomarkers_table": {
@@ -236,7 +236,7 @@
    "status": "OK",
    "count": 26,
    "sourceUpdatedAt": "2026-07-13",
-   "sourceAgeDays": 156.62,
+   "sourceAgeDays": 156.8,
    "notes": []
   },
   "pdufa_watchlist": {
@@ -252,5 +252,5 @@
    "notes": []
   }
  },
- "previousCheckedAt": "2026-12-16T06:48:24Z"
+ "previousCheckedAt": "2026-12-16T14:51:10Z"
 }

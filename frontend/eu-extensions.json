@@ -468,34 +468,6 @@
    "read": "2026-12-16"
   },
   {
-   "key": "talzenna",
-   "num": "EMEA/H/C/004674",
-   "slug": "talzenna",
-   "name": "Talzenna",
-   "kind": "opinion",
-   "date": "2026-11-12",
-   "url": "https://www.ema.europa.eu/en/medicines/human/variation/talzenna",
-   "proc": "0000350865",
-   "change": "new indication",
-   "text": [
-    [
-     [
-      "",
-      "HRRm metastatic hormone-sensitive prostate cancer"
-     ]
-    ],
-    [
-     [
-      "",
-      "Talzenna is indicated in combination with enzalutamide and androgen deprivation therapy (ADT) for the treatment of adult patients with homologous recombination repair (HRR) gene-mutated metastatic hormone-sensitive prostate cancer (mHSPC) (for biomarker-based patient selection see section 4.2)."
-     ]
-    ]
-   ],
-   "decided": "2026-12-09",
-   "state": "decided",
-   "read": "2026-12-16"
-  },
-  {
    "key": "sunlenca",
    "num": "EMEA/H/C/005638",
    "slug": "sunlenca",
@@ -637,12 +609,19 @@
    "kind": "opinion",
    "date": "2026-11-12",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/gazyvaro-0",
-   "proc": null,
-   "change": null,
-   "text": null,
+   "proc": "0000327013",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Gazyvaro is indicated as an add-on therapy for the treatment of adult patients with moderate to severe, active, autoantibody-positive systemic lupus erythematosus (SLE) despite standard therapy."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "pending",
-   "read": null
+   "read": "2026-12-16"
   },
   {
    "key": "enflonsia",
@@ -652,12 +631,49 @@
    "kind": "opinion",
    "date": "2026-11-12",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/enflonsia",
-   "proc": null,
-   "change": null,
-   "text": null,
-   "decided": null,
-   "state": "unknown",
-   "read": null
+   "proc": "0000358149",
+   "change": "extension to the existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Enflonsia is indicated for the prevention of respiratory syncytial virus (RSV) lower respiratory tract disease in:"
+     ]
+    ],
+    [
+     [
+      "",
+      "- "
+     ],
+     [
+      "o",
+      "n"
+     ],
+     [
+      "n",
+      "N"
+     ],
+     [
+      "",
+      "eonates and infants during their first RSV season."
+     ]
+    ],
+    [
+     [
+      "n",
+      "- Children up to 24 months of age who remain vulnerable to severe RSV disease through their second RSV season (see section 5.1)."
+     ]
+    ],
+    [
+     [
+      "",
+      "Enflonsia should be used in accordance with official recommendations."
+     ]
+    ]
+   ],
+   "decided": "2026-12-09",
+   "state": "decided",
+   "read": "2026-12-16"
   },
   {
    "key": "dovato",
@@ -667,12 +683,63 @@
    "kind": "opinion",
    "date": "2026-11-12",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/dovato",
-   "proc": null,
-   "change": null,
-   "text": null,
+   "proc": "0000335457",
+   "change": "new indication associated with new Dovato 5 mg / 30 mg dispersible tablets",
+   "text": [
+    [
+     [
+      "",
+      "Dovato is indicated for the treatment of Human Immunodeficiency Virus type 1 (HIV-1) infection in children at least 3 months of age, weighing at least 6 kg to less than 25 kg, with no known or suspected resistance to the integrase inhibitor class, or lamivudine (see section 5.1)."
+     ]
+    ],
+    [
+     [
+      "",
+      "The CHMP also adopted an extension to the existing indication for Dovato 50 mg / 300 mg film-coated tablets, as follows:"
+     ]
+    ],
+    [
+     [
+      "",
+      "Dovato is indicated for the treatment of Human Immunodeficiency Virus type 1 (HIV-1) infection in adults, "
+     ],
+     [
+      "o",
+      "and"
+     ],
+     [
+      "",
+      " adolescents "
+     ],
+     [
+      "n",
+      "and children "
+     ],
+     [
+      "o",
+      "above 12 years of age"
+     ],
+     [
+      "",
+      " weighing at least "
+     ],
+     [
+      "n",
+      "20"
+     ],
+     [
+      "o",
+      "40"
+     ],
+     [
+      "",
+      " kg, with no known or suspected resistance to the integrase inhibitor class, or lamivudine (see section 5.1)."
+     ]
+    ]
+   ],
    "decided": null,
-   "state": "unknown",
-   "read": null
+   "state": "pending",
+   "read": "2026-12-16"
   },
   {
    "key": "cosentyx",
