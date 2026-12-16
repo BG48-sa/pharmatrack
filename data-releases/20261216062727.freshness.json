@@ -1,0 +1,245 @@
+{
+ "checkedAt": "2026-12-16T06:19:21Z",
+ "status": "STALE",
+ "probed": true,
+ "currentThrough": {
+  "euCatalogue": "2026-12-16",
+  "euLabels": "2026-12-14",
+  "usApprovals": "2026-12-15",
+  "usApprovalsAnnounced": "2026-12-16",
+  "usApprovalsNewest": "2026-12-04",
+  "usLabels": "2026-12-14",
+  "pipelineRun": "2026-12-16T06:19:21Z"
+ },
+ "sources": {
+  "ema_medicines_report": {
+   "name": "EMA medicines report (EU catalogue)",
+   "cadence": "about weekly",
+   "status": "OK",
+   "count": 1580,
+   "pending": 20,
+   "sha256": "1656f9c21ee8242e37c7902adbccf1fd9eabdee8771faa100170a0512ed75fbf",
+   "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
+   "sourceUpdatedAt": "2026-12-16",
+   "sourceAgeDays": 0.26,
+   "fetchedAt": "2026-12-16T06:14:39+00:00",
+   "fetchedAgeDays": 0.0,
+   "missing": null,
+   "unverified": null,
+   "coverageChecked": 2376,
+   "probe": {
+    "value": "2026-12-16T05:00:07Z",
+    "kind": "Last-Modified"
+   },
+   "notes": [
+    "coverage: all 2376 products of EMA's table are in the app"
+   ]
+  },
+  "eu_union_register": {
+   "name": "EU Union Register (Commission decisions)",
+   "cadence": "daily download, no own watermark",
+   "status": "OK",
+   "count": 49,
+   "sha256": "6ae4988d9a0cae1521d3b84d3157e7f3c264dab0e3897e928541368276172941",
+   "sourceUpdatedAt": null,
+   "fetchedAt": "2026-12-16T06:14:40+00:00",
+   "fetchedAgeDays": 0.0,
+   "notes": []
+  },
+  "ema_epar_documents": {
+   "name": "EMA EPAR document list (EU labels)",
+   "cadence": "EMA 06:00/18:00 Amsterdam; read weekly (Mondays)",
+   "status": "STALE",
+   "count": 1575,
+   "url": "https://www.ema.europa.eu/en/documents/report/documents-output-epar_documents_json-report_en.json",
+   "incomplete": {
+    "reason": "EMA kept blocking direct checks, cross-check suspended",
+    "unchecked": 73,
+    "changed": 0,
+    "sample": 23,
+    "sampleSize": 23,
+    "carry": 49,
+    "unlisted": 1,
+    "nolist": 0,
+    "repeat": 50,
+    "codes": {
+     "429": 29,
+     "suspended": 44
+    }
+   },
+   "sourceUpdatedAt": "2026-12-14T05:51:20Z",
+   "sourceAgeDays": 2.02,
+   "fetchedAt": "2026-12-14",
+   "probe": {
+    "value": "2026-12-16T04:45:08Z",
+    "kind": "Last-Modified"
+   },
+   "notes": [
+    "last label run incomplete: EMA kept blocking direct checks, cross-check suspended, 73 unchecked — run cut short (EMA kept blocking direct checks, cross-check suspended); 50 label(s) unchecked two runs in a row; EMA refused 23 of 23 cross-check HEADs"
+   ]
+  },
+  "openfda_drugsfda": {
+   "name": "openFDA Drugs@FDA (US approvals)",
+   "cadence": "openFDA: weekly dataset refresh",
+   "status": "OK",
+   "count": 3512,
+   "approvals": 110,
+   "newestOriginalApproval": "2026-12-04",
+   "sha256": "634dc955cffd931747660a9a66e5874284c74194a46b39d1384d78d489dc6c55",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251216+TO+20261223]",
+   "sourceUpdatedAt": "2026-12-15",
+   "sourceAgeDays": 1.26,
+   "fetchedAt": "2026-12-16T06:17:51+00:00",
+   "fetchedAgeDays": 0.0,
+   "probe": {
+    "value": "2026-12-15",
+    "kind": "meta.last_updated"
+   },
+   "lag": {
+    "behindDays": 12,
+    "reference": "2026-12-16",
+    "referenceSource": "CDER novel roster / FDA press releases"
+   },
+   "notes": [
+    "openFDA lagging: FDA announced approvals through 2026-12-16, Drugs@FDA newest original approval 2026-12-04 (12 d) — served by the Recent-Approvals overlay"
+   ]
+  },
+  "openfda_drug_label": {
+   "name": "openFDA drug label (US labels)",
+   "cadence": "openFDA: weekly; read weekly (Mondays)",
+   "status": "OK",
+   "count": 1266,
+   "url": "https://api.fda.gov/drug/label.json",
+   "sourceUpdatedAt": "2026-12-14",
+   "fetchedAt": "2026-12-14",
+   "sourceAgeDays": 2.26,
+   "probe": {
+    "value": "2026-12-15",
+    "kind": "meta.last_updated"
+   },
+   "notes": []
+  },
+  "fda_novel_roster": {
+   "name": "FDA CDER novel drug approvals (roster)",
+   "cadence": "FDA: within days of each approval; manual xlsx export",
+   "status": "OK",
+   "count": 105,
+   "fetchedAt": null,
+   "sourceUpdatedAt": "2026-12-11",
+   "sourceAgeDays": 5.26,
+   "missing": [
+    {
+     "name": "Khondaya (ianalumab-bdux)",
+     "date": "2026-12-15",
+     "via": "FDA press release"
+    }
+   ],
+   "unverified": null,
+   "manualCheck": {
+    "checked": "2026-12-16",
+    "pageDate": "2026-12-11",
+    "year": "2026",
+    "count": 59
+   },
+   "notes": [
+    "1 recent FDA approval(s) not yet in the roster (within 7 d grace): Khondaya (ianalumab-bdux) (2026-12-15, FDA press release)"
+   ]
+  },
+  "fda_announcements": {
+   "name": "FDA press releases (announcements feed)",
+   "cadence": "daily",
+   "status": "OK",
+   "count": 25,
+   "fetchedAt": "2026-12-16",
+   "fetchedAgeDays": 0.26,
+   "fdaItems": 9,
+   "thirdPartyItems": 16,
+   "sourceUpdatedAt": "2026-12-16",
+   "sourceAgeDays": 0.26,
+   "notes": []
+  },
+  "fda_cber_cgt": {
+   "name": "FDA CBER cell & gene therapy list",
+   "cadence": "FDA: every few weeks; manual snapshot",
+   "status": "OK",
+   "count": 55,
+   "fetchedAt": null,
+   "manualCheck": {
+    "checked": "2026-12-16",
+    "pageDate": "2026-10-30",
+    "count": 55
+   },
+   "sourceUpdatedAt": "2026-10-30",
+   "sourceAgeDays": 47.26,
+   "notes": []
+  },
+  "fda_cdx_list": {
+   "name": "FDA companion diagnostics list",
+   "cadence": "FDA: every few months",
+   "status": "OK",
+   "count": 235,
+   "fetchedAt": "2026-11-30",
+   "sourceUpdatedAt": "2026-11-03",
+   "sourceAgeDays": 43.26,
+   "manualCheck": {
+    "checked": "2026-12-16",
+    "pageDate": "2026-11-03",
+    "count": 235
+   },
+   "probe": {
+    "kind": "openFDA device/pma companion-diagnostic decisions after list date",
+    "count": 2,
+    "lastUpdated": "2026-12-07"
+   },
+   "missing": [
+    {
+     "num": "P260014",
+     "date": "2026-12-02",
+     "device": "Oncomine Dx Express Test"
+    },
+    {
+     "num": "P190032/S031",
+     "date": "2026-11-16",
+     "device": "FoundationOne Liquid CDx (F1 Liquid CDx)"
+    }
+   ],
+   "notes": [
+    "FDA's page compared on 2026-12-16: still the list of 2026-11-03, these are not on it either",
+    "2 companion-diagnostic approval(s) newer than the list date (within 30 d grace): Oncomine Dx Express Test P260014 (2026-12-02), FoundationOne Liquid CDx (F1 Liquid CDx) P190032/S031 (2026-11-16)"
+   ]
+  },
+  "eu_critical_medicines": {
+   "name": "EU Union list of critical medicines (curated snapshot)",
+   "cadence": "EMA/EC: about yearly (December)",
+   "status": "OK",
+   "count": 301,
+   "version": "2.1 (revision 1)",
+   "url": "EMA/4040/2026",
+   "sourceUpdatedAt": "2026-01-19",
+   "sourceAgeDays": 331.26,
+   "notes": []
+  },
+  "biomarkers_table": {
+   "name": "Biomarker / companion-test table (curated snapshot)",
+   "cadence": "manual; review quarterly",
+   "status": "OK",
+   "count": 26,
+   "sourceUpdatedAt": "2026-07-13",
+   "sourceAgeDays": 156.26,
+   "notes": []
+  },
+  "pdufa_watchlist": {
+   "name": "PDUFA watchlist (curated, unofficial)",
+   "cadence": "manual; sponsor/analyst-disclosed target dates",
+   "status": "OK",
+   "count": 38,
+   "upcoming": 22,
+   "nextDate": "2026-12-17",
+   "lastDate": "2027-06-14",
+   "fetchedAt": null,
+   "sourceUpdatedAt": null,
+   "notes": []
+  }
+ },
+ "previousCheckedAt": "2026-12-16T06:11:09Z"
+}
