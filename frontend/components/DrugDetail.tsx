@@ -382,7 +382,8 @@ const DrugDetail: React.FC<DrugDetailProps> = ({ data, onClose, onViewTrials, on
         onClick={(e) => e.stopPropagation()}
         onScroll={(e) => setPinTitle((e.currentTarget as HTMLDivElement).scrollTop > 110)}
       >
-        <div className="sticky -top-6 z-20 -mx-6 -mt-6 h-0">
+        {/* no negative top margin: with height 0 it would pull the whole sheet up */}
+        <div className="sticky -top-6 z-20 -mx-6 h-0">
           {pinTitle && (
             <div className="bg-white/95 backdrop-blur-xl border-b border-slate-100 rounded-t-3xl pl-6 pr-3 py-2 flex items-center gap-2 min-w-0">
               <span className="font-bold text-slate-900 truncate">{data.brandName}</span>

@@ -303,12 +303,12 @@ const LabelComparePanel: React.FC<Props> = ({ columns, onClose, available, corpu
               </p>
               {corpusDates && (corpusDates.eu || corpusDates.us) && (
                 <p className="text-[11px] text-slate-400 mt-0.5">
-                  Label text extracted{' '}
+                  Label collection last updated{' '}
                   {[
                     cols.some((c) => c.source === 'eu') && corpusDates.eu ? `EU ${fmtCorpusDate(corpusDates.eu)}` : null,
                     cols.some((c) => c.source === 'us') && corpusDates.us ? `US ${fmtCorpusDate(corpusDates.us)}` : null,
                   ].filter(Boolean).join(' · ')}{' '}
-                  — verify against the linked official label.
+                  — the date of each text is below. Verify against the linked official label.
                 </p>
               )}
             </div>
