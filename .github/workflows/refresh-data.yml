@@ -48,6 +48,8 @@ concurrency:
 
 jobs:
   refresh:
+    outputs:
+      gaps: ${{ steps.fresh.outputs.gaps }}   # lists that need a person (job `alert`)
     runs-on: ubuntu-24.04      # pinned: a runner image change should be a deliberate commit
     steps:
       - uses: actions/checkout@v7
@@ -89,6 +91,11 @@ jobs:
             rm -f /tmp/newproc.htm
             echo "::warning::EU Union Register unavailable — using the last good decisions"
           fi
+          # Full wording + date of each CHMP opinion from EMA's medicine page (EMA's
+          # table abbreviates it). Only new opinions are fetched; stops at the first
+          # refusal and never fails the job — see the script's header.
+          python frontend/scripts/build-opinion-indications.py /tmp/ema.xlsx frontend/opinion-indications.json \
+            || echo "WARN: opinion wording not refreshed — keeping existing file"
           python frontend/scripts/build-ema-data.py /tmp/ema.xlsx frontend/ema-medicines.json /tmp/newproc.htm
           python frontend/scripts/build-cgt-data.py frontend/cgt-products.json
           # FDA press-release announcements (bridges the openFDA data lag).
@@ -157,7 +164,7 @@ jobs:
         id: fresh
         run: |
           set -euo pipefail
-          python frontend/scripts/source-freshness.py --probe --json frontend/freshness.json --md /tmp/freshness.md
+          python frontend/scripts/source-freshness.py --probe --ema-xlsx /tmp/ema.xlsx --json frontend/freshness.json --md /tmp/freshness.md
           cat /tmp/freshness.md >> "$GITHUB_STEP_SUMMARY"
       - name: Warn when a source is stale
         if: steps.fresh.outputs.status == 'STALE'
@@ -210,7 +217,8 @@ jobs:
               # a moved watermark, a changed status or a changed count counts.
               if f.endswith("freshness.json") and isinstance(d, dict):
                   d = {"status": d.get("status"), "currentThrough": {k: v for k, v in (d.get("currentThrough") or {}).items() if k != "pipelineRun"},
-                       "sources": {k: (s.get("status"), s.get("sourceUpdatedAt"), s.get("count")) for k, s in (d.get("sources") or {}).items()}}
+                       "sources": {k: (s.get("status"), s.get("sourceUpdatedAt"), s.get("count"), bool(s.get("unverified")),
+                                       [(m.get("name") or m.get("num"), m.get("date")) for m in s.get("missing") or []]) for k, s in (d.get("sources") or {}).items()}}
               # pending-labels.json restamps its check times every run — only a
               # changed status, label, alert or membership counts as a change.
               if f.endswith("pending-labels.json") and isinstance(d, dict):
@@ -236,7 +244,7 @@ jobs:
       - name: Detect change
         id: chk
         run: |
-          files="frontend/ema-medicines.json frontend/cgt-products.json frontend/announcements.json frontend/us-recent.json frontend/freshness.json frontend/pending-labels.json frontend/eu-register-decisions.json"
+          files="frontend/ema-medicines.json frontend/cgt-products.json frontend/announcements.json frontend/us-recent.json frontend/freshness.json frontend/pending-labels.json frontend/eu-register-decisions.json frontend/opinion-indications.json"
           if git diff --quiet -- $files && [ -z "$(git ls-files --others --exclude-standard -- frontend/freshness.json frontend/eu-register-decisions.json)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"; echo "No data changes — nothing to publish."
           else
@@ -249,7 +257,7 @@ jobs:
         run: |
           git config user.name  "$BOT_NAME"
           git config user.email "$BOT_EMAIL"
-          git add frontend/ema-medicines.json frontend/cgt-products.json frontend/announcements.json frontend/us-recent.json frontend/freshness.json frontend/pending-labels.json frontend/eu-register-decisions.json
+          git add frontend/ema-medicines.json frontend/cgt-products.json frontend/announcements.json frontend/us-recent.json frontend/freshness.json frontend/pending-labels.json frontend/eu-register-decisions.json frontend/opinion-indications.json
           git commit -m "Refresh bundled data $(date -u +%F) [skip ci]"
           # main can move between checkout and here (an overlapping run's data or
           # archive commit — 24.10.2026, two push-triggered runs 30 s apart). Rebase
@@ -358,3 +366,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RESULT: ${{ needs.refresh.result }}
         run: bash frontend/scripts/pipeline-alert.sh "$RESULT" 2
+      # A green run can still carry a list with known gaps. One issue while there
+      # is one; closes itself when the list is complete again.
+      - name: Open / close the data-gap issue
+        if: always() && needs.refresh.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GAPS: ${{ needs.refresh.outputs.gaps }}
+        run: bash frontend/scripts/gap-alert.sh

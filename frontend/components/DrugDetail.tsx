@@ -12,6 +12,7 @@ import {
   Sparkles, Hourglass, Stethoscope, GitCompare, Check, Share, FileText, FileDown, Loader2, Crosshair,
 } from 'lucide-react';
 import { describeUsApproval } from '../services/usApproval';
+import { fdaLinkFor } from '../services/drugsAtFda';
 import { targetsOf } from '../services/targetAgents';
 import { preloadPdfLibrary, saveDrugPdf } from '../services/drugPdf';
 import { noteUse } from '../services/appReview';
@@ -33,7 +34,7 @@ const formatPretty = (val?: string): string => {
   if (!/^\d{4}-\d{2}/.test(val)) return val; // 'N/A', 'Not in EMA', etc.
   const d = new Date(val.length === 7 ? `${val}-01` : val);
   if (isNaN(d.getTime())) return val;
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  return d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
 };
 
 // Colour of the approval → label hand-over line (services/labelQueue.ts).
@@ -42,9 +43,6 @@ const LABEL_STATUS_CLS: Record<NonNullable<DrugDetailData['labelStatus']>, strin
   available: 'text-blue-700',
   verified: 'text-emerald-700',
 };
-
-const drugsAtFdaUrl = (brand: string): string =>
-  `https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=BasicSearch.process&searchTerm=${encodeURIComponent(brand)}`;
 
 // Map the free-text badge on the detail header to a glossary entry, so tapping
 // the badge explains it — mirrors the tappable EMA flag pills.
@@ -72,7 +70,8 @@ const shareText = (d: DrugDetailData): string => {
   if (d.approvalDate && /^\d/.test(d.approvalDate)) lines.push(`FDA approval: ${d.approvalDate}`);
   else if (/^Same substance in US/.test(d.approvalDate || '')) lines.push(`US: ${d.approvalDate}`);
   if (d.company) lines.push(`Company: ${d.company}`);
-  if (d.indication) lines.push(`Indication: ${d.indication}`);
+  if (d.indication) lines.push(`${d.indicationLabel || 'Indication'}: ${d.indication}`);
+  if (d.indicationAbbreviated) lines.push(d.indicationAbbreviated);
   if (d.emaUrl) lines.push(d.emaUrl);
   lines.push(
     '— via DrugRadar. Public EMA/FDA data; informational only, not medical advice. Dates may be estimates — verify against the SmPC / EPAR or FDA label.'
@@ -106,6 +105,7 @@ export const DrugDetailContent: React.FC<{
   const trialQuery = data.genericName && data.genericName !== '—' ? data.genericName : data.brandName;
   const hasEma = !!data.emaApprovalDate && /^\d/.test(data.emaApprovalDate);
   const usInfo = describeUsApproval(data.approvalDate, formatPretty);
+  const fdaLink = fdaLinkFor(data.brandName, data.applicationNumber);
   const badgeId = badgeGlossaryId(data.badge);
   const [pdfState, setPdfState] = useState<'idle' | 'working' | 'failed'>('idle');
 
@@ -189,10 +189,16 @@ export const DrugDetailContent: React.FC<{
 
       <div className="space-y-3.5">
         {data.indication && (
-          <Row icon={<Activity size={18} />} label={data.indicationSource === 'summary' ? 'Indication (summary)' : 'Indication'}>
+          <Row icon={<Activity size={18} />} label={data.indicationLabel || (data.indicationSource === 'summary' ? 'Indication (summary)' : 'Indication')}>
             <span className="whitespace-pre-line">{data.indicationFull || data.indication}</span>
             {data.indicationNote && (
               <span className="block text-[11px] text-slate-500 mt-1">{data.indicationNote}</span>
+            )}
+            {data.indicationAbbreviated && (
+              <span className="block text-[11px] text-amber-700 mt-1">
+                {data.indicationAbbreviated}{' '}
+                {data.emaUrl && <a href={data.emaUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">Read the CHMP opinion</a>}
+              </span>
             )}
             {data.indicationConflict && (
               <span className="block text-[11px] text-amber-700 mt-1">{data.indicationConflict}</span>
@@ -315,12 +321,12 @@ export const DrugDetailContent: React.FC<{
 
       <div className="flex flex-col gap-2 mt-3">
         <a
-          href={drugsAtFdaUrl(data.brandName)}
+          href={fdaLink.url}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center text-sm font-semibold text-blue-600 active:text-blue-800 py-2"
         >
-          View on Drugs@FDA <ExternalLink size={13} className="ml-1.5" />
+          {fdaLink.label} <ExternalLink size={13} className="ml-1.5" />
         </a>
         {data.emaUrl && (
           <a

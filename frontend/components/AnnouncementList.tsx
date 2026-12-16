@@ -69,6 +69,9 @@ const Row: React.FC<{ item: Announcement }> = ({ item }) => (
     </span>
     <span className="text-[13px] leading-snug text-slate-700 group-active:text-amber-800 min-w-0">
       {item.title}
+      {item.nameLabel && (
+        <span className="font-semibold" title={`FDA's headline does not name the medicine; name taken from the matching ${item.namesFrom || 'news'} headline`}> — {item.nameLabel}</span>
+      )}
       <SourceChip source={item.source} />
       <ExternalLink size={11} className="inline-block ml-1 mb-0.5 text-amber-500 shrink-0" />
     </span>

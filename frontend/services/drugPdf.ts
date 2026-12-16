@@ -13,10 +13,8 @@ import { Directory, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import type { DrugDetailData, EmaFlags } from '../types';
 import { targetsOf } from './targetAgents';
+import { fdaLinkFor } from './drugsAtFda';
 import { describeUsApproval, US_COVERAGE_NOTE } from './usApproval';
-
-const drugsAtFdaUrl = (brand: string): string =>
-  `https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=BasicSearch.process&searchTerm=${encodeURIComponent(brand)}`;
 
 const fmtDate = (val?: string): string => {
   if (!val) return '';
@@ -246,12 +244,13 @@ export const buildDrugPdf = async (d: DrugDetailData): Promise<{ bytes: ArrayBuf
 
   // ── Indication ───────────────────────────────────────────────────────────
   if (d.indication) {
-    heading(d.indicationSource === 'summary' ? 'Indication (summary)' : 'Indication');
+    heading(d.indicationLabel || (d.indicationSource === 'summary' ? 'Indication (summary)' : 'Indication'));
     for (const block of (d.indicationFull || d.indication).split(/\n+/).map((b) => b.trim()).filter(Boolean)) {
       para(block);
       y += 1.5;
     }
     if (d.indicationNote) para(d.indicationNote, 8.5, '#64748b');
+    if (d.indicationAbbreviated) para(d.indicationAbbreviated, 8.5, '#b45309');
     if (d.indicationConflict) para(d.indicationConflict, 8.5, '#b45309');
     if (d.indicationSource === 'summary') {
       para('Summarised by DrugRadar from the FDA approval; eligibility criteria (genotype, age, prior therapy, diagnostics) may be shortened - the full label is authoritative.', 8.5, '#b45309');
@@ -278,7 +277,8 @@ export const buildDrugPdf = async (d: DrugDetailData): Promise<{ bytes: ArrayBuf
     y += 11;
   };
   if (d.emaUrl) link('EMA medicine page (EPAR, product information)', d.emaUrl);
-  link('Drugs@FDA search', drugsAtFdaUrl(d.brandName));
+  const fda = fdaLinkFor(d.brandName, d.applicationNumber);
+  link(fda.label.replace(/^View (on )?/, '').replace('\u2019', "'"), fda.url);
 
   // ── Footer on every page ─────────────────────────────────────────────────
   const pages = doc.getNumberOfPages();

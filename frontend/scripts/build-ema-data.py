@@ -64,7 +64,7 @@ def smpc_indication(slug):
         return None
     return text, doc.get("retrieved")
 
-PARSER_VERSION = "ema-2026.09.09"   # bump when the mapping below changes
+PARSER_VERSION = "ema-2026.12.16"   # bump when the mapping below changes
 EMA_XLSX_URL = "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx"
 # reg_last.htm is the page itself (HTTPS); the older newproc.htm address only
 # redirects there over plain http://, so it is no longer used.
@@ -357,6 +357,17 @@ else:
     except (OSError, ValueError):
         register = {}
 
+# Full wording + adoption date of each CHMP opinion, from EMA's page of the
+# medicine (scripts/build-opinion-indications.py). The table's indication cell
+# is an abbreviation that can be broader than the opinion, and its opinion date
+# can be missing (Tachymist, 10.12.2026: the date sat in the Commission column).
+try:
+    with open(os.path.join(os.path.dirname(os.path.abspath(OUT)), "opinion-indications.json"), encoding="utf-8") as _f:
+        OPINIONS = json.load(_f)
+except (OSError, ValueError):
+    OPINIONS = {}
+dates_recovered, not_placed = [], []
+
 for i, row in enumerate(rows):
     if i <= 8:
         continue
@@ -402,6 +413,13 @@ for i, row in enumerate(rows):
     slug_now = re.sub(r"-previously-.*$", "", clean(row[C_URL]).split("/EPAR/")[1] if "/EPAR/" in clean(row[C_URL]) else "").lower()
     if slug_now in OPINION_DATE_FIX and op_date == OPINION_DATE_FIX[slug_now][0]:
         op_date = OPINION_DATE_FIX[slug_now][1]
+    opinion = OPINIONS.get(base["num"]) or {}
+    # No opinion date in the table: take it from the opinion itself, never from
+    # the Commission-decision column (that would turn an opinion into a decision).
+    if status.startswith("Opinion") and not op_date and opinion.get("date") \
+            and opinion.get("outcome") == clean(row[C_OPINION_STATUS]).lower():
+        op_date = opinion["date"]
+        dates_recovered.append(f"{base['n']} ({op_date})")
     if base["atmp"]:
         base["cls"] = atmp_class(slug_now, row[C_INN] or row[C_SUBSTANCE])
     if slug_now in COND_CONVERTED:
@@ -425,6 +443,11 @@ for i, row in enumerate(rows):
         # not contain; a table that is merely less detailed is not flagged.
         if t_ages and s_ages and not t_ages <= s_ages:
             base["indT"] = age_phrases(table_text)
+    elif opinion.get("ind") and status in ("Opinion", "Opinion under re-examination", "Authorised"):
+        # No SmPC yet: the CHMP opinion's own wording, not the abbreviated cell.
+        base["ind"] = trunc(opinion["ind"], 12000)
+        base["indSrc"] = "opinion"
+        base["indRet"] = opinion.get("retrieved")
 
     if status == "Authorised" and ma_date:
         authorised.append({**base, "d": ma_date, "op": op_date})
@@ -500,6 +523,11 @@ for i, row in enumerate(rows):
         if op_date:
             item["op"] = op_date
         gone.append(item)
+
+    # A row that reached no list is named in the build output and the ledger;
+    # source-freshness.py finds the same gap independently from the EMA table.
+    else:
+        not_placed.append(f"{base['n']} ({base['num']}, {status or 'no status'})")
 
 authorised.sort(key=lambda r: r["d"], reverse=True)
 pipeline.sort(key=lambda r: r["op"], reverse=True)
@@ -583,3 +611,7 @@ print(
        (" (register not available — pending list unverified)" if not register else
         " (register unavailable today — decisions of the last good download)" if register_from_cache else ""))
 )
+if dates_recovered:
+    print("opinion date missing in EMA's table, taken from the opinion page: " + "; ".join(dates_recovered))
+if not_placed:
+    print("WARN: in EMA's table but in no list of the app: " + "; ".join(not_placed))

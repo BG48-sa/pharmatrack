@@ -2,7 +2,7 @@
 // Run: node --test --experimental-strip-types frontend/scripts/tests/ (npm test does).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { diffSections, splitUnits, tokens, similarity, isHeading, BOILERPLATE } from '../../services/labelDiff.ts';
+import { diffSections, splitUnits, tokens, similarity, isHeading, BOILERPLATE, singleNone } from '../../services/labelDiff.ts';
 
 test('units: sentences per line, cross-reference markers stay with their claim, table blocks are one unit', () => {
   const us = '1 INDICATIONS AND USAGE X is indicated: Melanoma for the treatment of patients with metastatic melanoma. ( 1.1 ) for the adjuvant treatment of adults. ( 1.1 ) Lung Cancer in combination with chemotherapy. ( 1.2 )';
@@ -141,4 +141,11 @@ test('the standard EU hypersensitivity sentence of 4.3 is boilerplate: shown, no
   assert.equal(d.a[0].k, 'boilerplate');
   assert.equal(d.a[1].k, 'unique');
   assert.equal(d.stats.uniqueA, 1);
+});
+
+test('a US label without contraindications says "None" once, and nothing else is ever shortened', () => {
+  for (const t of ['4 CONTRAINDICATIONS None. None. ( 4 )', '4 CONTRAINDICATIONS None . None ( 4 )', '4. CONTRAINDICATIONS None None. ( 4 )', '4 CONTRAINDICATIONS None. • None. (4)', '4 CONTRAINDICATIONS None. None ( 4 ).', '4 CONTRAINDICATIONS None. None (4.1)'])
+    assert.match(singleNone(t), /^4\.? CONTRAINDICATIONS None\.$/, t);
+  for (const t of ['4 CONTRAINDICATIONS None. None known for tablets. Hypersensitivity to X. ( 4 )', '4 CONTRAINDICATIONS Hypersensitivity to X. None. ( 4 )', '4 CONTRAINDICATIONS None.', ''])
+    assert.equal(singleNone(t), t);
 });

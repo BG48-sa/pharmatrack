@@ -62,11 +62,19 @@ const EuSourceStatus: React.FC<{ check?: EuLabelCheck | null }> = ({ check }) =>
   const labels = fmtShort(f?.currentThrough.euLabels || check?.generated);
   const notRechecked = (check?.unchecked.length || 0);
   const failed = check?.downloadFailed.length || 0;
+  const listOnly = check?.listOnly.length || 0;
+  const ema = f?.sources?.ema_medicines_report;
   const labelsStale = f?.sources?.ema_epar_documents?.status === 'STALE' || notRechecked > 0 || failed > 0;
   if (!cat && !labels) return null;
   return (
     <div className="text-[11px] text-slate-500 leading-snug mb-3 space-y-0.5">
       {cat && <p>EU catalogue: EMA report of {cat}</p>}
+      {!!ema?.missingItems?.length && (
+        <p className="text-amber-700">
+          In EMA’s report but not listed here yet: {ema.missingItems.map((m) => `${m.name}${m.reason ? ` (${m.reason.split(':')[0]})` : ''}`).join(', ')}
+        </p>
+      )}
+      {ema?.unverified && <p className="text-amber-700">Completeness against EMA’s report was not verified in this release.</p>}
       {labels && (
         <p>
           Label texts: checked against EMA {labels}
@@ -75,6 +83,7 @@ const EuSourceStatus: React.FC<{ check?: EuLabelCheck | null }> = ({ check }) =>
               {' '}({[notRechecked ? `${notRechecked} not re-checked — EMA rate limit` : '', failed ? `${failed} update${failed === 1 ? '' : 's'} pending` : ''].filter(Boolean).join(', ')}; last verified text shown)
             </span>
           ) : null}
+          {listOnly > 0 && <span> · {listOnly} confirmed by EMA’s document list only (extra direct check refused)</span>}
         </p>
       )}
     </div>

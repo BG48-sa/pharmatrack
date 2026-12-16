@@ -10,6 +10,7 @@ interface DrugListProps {
 const toDetail = (drug: Drug): DrugDetailData => ({
   brandName: drug.brandName,
   genericName: drug.genericName,
+  applicationNumber: drug.applicationNumber,
   approvalDate: drug.fdaApprovalDate,
   indication: drug.indication,
   indicationSource: drug.indicationSource,

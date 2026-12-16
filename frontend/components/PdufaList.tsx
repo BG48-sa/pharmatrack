@@ -10,7 +10,7 @@ interface PdufaListProps {
 const formatPretty = (iso: string): string => {
   const d = new Date(iso.length === 7 ? `${iso}-01` : iso);
   if (isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  return d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
 };
 
 const PdufaList: React.FC<PdufaListProps> = ({ entries }) => {

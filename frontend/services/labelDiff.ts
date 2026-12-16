@@ -119,6 +119,14 @@ const fold = (s: string): string => {
  *  but never counted as a difference. */
 export const BOILERPLATE = /^hypersensitivity to the active substances?(?: \([^)]*\))? or to any of the excipients\b/i;
 
+/** openFDA runs the US Highlights line and the full section together, so a label without
+ *  contraindications reads "4 CONTRAINDICATIONS None. None. ( 4 )" (a quarter of the US
+ *  labels). Shown once — and only when the section consists of nothing else. */
+export const singleNone = (text: string): string => {
+  const m = /^\s*((?:\d+\.?\s+)?CONTRAINDICATIONS)\s+None\s*\.?\s+(?:•\s*)?None\s*\.?\s*(?:\(\s*[\d.]+\s*\)\s*\.?)?\s*$/.exec(text);
+  return m ? `${m[1]} None.` : text;
+};
+
 // A line with ≥2 runs of multiple spaces is an aligned table row (pdftotext, EU side).
 const isTabularLine = (l: string): boolean => (l.match(/ {2,}/g) || []).length >= 2;
 

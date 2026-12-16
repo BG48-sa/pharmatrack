@@ -3,7 +3,7 @@ import { useScrollLock } from '../services/scrollLock';
 import { X, FileText, ExternalLink, ChevronDown, Loader2, Highlighter } from 'lucide-react';
 import { loadLabelFile } from '../services/labelFiles';
 import { getEuLabelCheck } from '../services/liveData';
-import { diffSections, DiffUnit, SectionDiff } from '../services/labelDiff';
+import { diffSections, DiffUnit, SectionDiff, singleNone } from '../services/labelDiff';
 import { noteLabelCompare } from '../services/appReview';
 
 /**
@@ -68,8 +68,12 @@ const ROWS: { label: string; note?: string; keys: Record<Src, string | null> }[]
 const COLLAPSED_PX = 260;
 
 // Loads a label file bound to the applied data release (see loadLabelFile).
-const loadDoc = (col: LabelColumn, integrity?: LabelIntegrity): Promise<LabelDoc | null> =>
-  loadLabelFile<LabelDoc>(dir(col.source), col.slug, integrity?.expectedSha(col.slug, col.source), integrity?.releaseId);
+const loadDoc = async (col: LabelColumn, integrity?: LabelIntegrity): Promise<LabelDoc | null> => {
+  const doc = await loadLabelFile<LabelDoc>(dir(col.source), col.slug, integrity?.expectedSha(col.slug, col.source), integrity?.releaseId);
+  const none = doc?.sections?.contraindications;
+  // A copy: the loaded file stays exactly as verified against its checksum.
+  return doc && none?.text ? { ...doc, sections: { ...doc.sections, contraindications: { ...none, text: singleNone(none.text) } } } : doc;
+};
 
 // A table line is one with ≥2 multi-space runs (aligned columns from pdftotext,
 // EU side); such runs render monospace so alignment survives.

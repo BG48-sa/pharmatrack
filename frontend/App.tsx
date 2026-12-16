@@ -1005,8 +1005,10 @@ export default function App() {
         )}
           </div>
 
-          {/* Wide screens (iPad landscape / desktop): persistent detail pane. */}
-          {isWide && (
+          {/* Wide screens (iPad landscape / desktop): persistent detail pane. Entries of the
+              Devices, Biomarkers and Trials tabs never open in it — there it only appears
+              when a medicine is already selected, not as an empty "Select a medicine". */}
+          {isWide && (detail || !['devices', 'biomarker', 'pipeline'].includes(view)) && (
             <aside className="hidden pad:block w-[360px] xl:w-[380px] shrink-0 sticky top-[11.5rem] max-h-[calc(100vh-12.5rem)] overflow-y-auto pb-6">
               {detail ? (
                 <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 relative">

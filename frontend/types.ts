@@ -103,7 +103,7 @@ export interface EmaMedicine extends EmaFlags {
   cls?: string;     // ATMP class (gene therapy / CAR-T / somatic-cell / tissue-engineered), reviewed or INN-stem based
   condFull?: string; // date a conditional MA was converted to a full MA (sourced override)
   ec?: 'register';  // MA date taken from the EU Union Register (Commission decision) because EMA's table still said 'Opinion'
-  indSrc?: 'smpc';  // 'ind' is the SmPC section 4.1 wording (else EMA's medicine table)
+  indSrc?: 'smpc' | 'opinion';  // 'ind' is the SmPC section 4.1 wording / the full wording of the CHMP opinion (else EMA's abbreviated medicine table)
   indRet?: string;  // date the SmPC text was retrieved from EMA (YYYY-MM-DD)
   indT?: string[];  // age phrases of EMA's table where it disagrees with the SmPC
 }
@@ -123,6 +123,8 @@ export interface EmaPipelineItem extends EmaFlags {
   op: string;        // CHMP opinion adopted date (YYYY-MM-DD)
   reexam: boolean;   // opinion under re-examination
   outcome?: 'positive' | 'unknown'; // negative opinions are never listed here
+  indSrc?: 'smpc' | 'opinion';      // 'opinion' = full wording of the CHMP opinion; absent = EMA's abbreviated table
+  indRet?: string;                  // date that wording was retrieved (YYYY-MM-DD)
   cls?: string;
   num?: string;      // EMA product number (EMEA/H/C/006388) — joins the label queue and EMA's document list
 }
@@ -176,6 +178,9 @@ export interface DrugDetailData {
   statusNote?: string;       // e.g. 'Withdrawn 2025-02-20' for a no-longer-authorised EU medicine
   sourceNote?: string;       // provenance of the EU date when it is not EMA's own record (Union Register)
   indicationSource?: 'label' | 'summary';
+  indicationLabel?: string;  // row title when it is not an approved indication ("Proposed indication")
+  indicationAbbreviated?: string; // warning: the wording is an abbreviated catalogue summary
+  applicationNumber?: string; // NDA/BLA number, when the record carries it
   indicationNote?: string;   // which document the indication wording comes from, with its date
   indicationConflict?: string; // set when another official source words the age limits differently
   /** Approval → label hand-over state (pending-labels.json) for recently approved medicines. */

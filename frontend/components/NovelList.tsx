@@ -12,7 +12,7 @@ interface NovelListProps {
 const formatPretty = (iso: string): string => {
   const d = new Date(iso.length === 7 ? `${iso}-01` : iso);
   if (isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  return d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
 };
 
 const NovelList: React.FC<NovelListProps> = ({ query, onSelect }) => {
@@ -26,7 +26,12 @@ const NovelList: React.FC<NovelListProps> = ({ query, onSelect }) => {
   // watchdog says FDA has approved novel drugs this snapshot does not list yet,
   // say so on the current year instead of presenting "latest <date>" as current.
   const roster = getDataFreshness()?.sources?.fda_novel_roster;
-  const behind = year === years[0] && roster?.status === 'STALE' ? roster : null;
+  const current = year === years[0] ? roster : undefined;
+  const pending = (current?.missingItems || []).filter(
+    (m) => !query.trim() || m.name.toLowerCase().includes(query.trim().toLowerCase())
+  );
+  // Older releases carry only the count, and only a STALE status says it matters.
+  const behind = current && (current.missingItems?.length || current.status === 'STALE') ? current : null;
 
   const yearTabClass = (active: boolean) =>
     `flex-1 py-1.5 text-sm font-semibold rounded-lg transition-colors ${
@@ -70,12 +75,28 @@ const NovelList: React.FC<NovelListProps> = ({ query, onSelect }) => {
         <div className="flex items-start text-[11px] text-amber-800 leading-relaxed mb-3 bg-amber-50 border border-amber-200 rounded-lg p-2">
           <AlertTriangle size={13} className="mr-1.5 mt-0.5 text-amber-600 shrink-0" />
           <span>
-            This list may be behind FDA's page
-            {behind.missing
-              ? `: ${behind.missing} newer FDA approval${behind.missing === 1 ? ' is' : 's are'} not in it yet${behind.newestMissing ? ` (newest ${formatPretty(behind.newestMissing)})` : ''}`
+            {behind.unverified
+              ? `Completeness not verified: ${behind.unverified}. `
               : ''}
-            . The US tab already shows recent approvals; FDA's own list is linked below.
+            {behind.missing
+              ? `${behind.missing} recent FDA approval${behind.missing === 1 ? ' is' : 's are'} not in this list yet${behind.newestMissing ? ` (newest ${formatPretty(behind.newestMissing)})` : ''}. `
+              : 'This list may be behind FDA\'s page. '}
+            FDA decides which approvals count as novel; its own list is linked below.
           </span>
+        </div>
+      )}
+
+      {pending.length > 0 && (
+        <div className="space-y-2 mb-3">
+          {pending.map((m) => (
+            <div key={`${m.name}|${m.date}`} className="bg-white rounded-2xl border border-dashed border-amber-300 p-3 flex justify-between items-start gap-3">
+              <div className="min-w-0">
+                <p className="font-bold text-slate-900 text-sm leading-tight">{m.name}</p>
+                <p className="text-[11px] text-amber-700 mt-0.5">Announced, not yet in this list{m.via ? ` · ${m.via}` : ''}</p>
+              </div>
+              {m.date && <span className="text-sm font-bold text-slate-600 shrink-0">{formatPretty(m.date)}</span>}
+            </div>
+          ))}
         </div>
       )}
 

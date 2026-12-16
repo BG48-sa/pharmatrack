@@ -2,6 +2,7 @@ import { Drug, DrugDataResponse, Source } from '../types';
 import { allNovelApprovals } from './novelApprovals';
 import { usLabelEntry, usLabelNote } from './labelQueue';
 import { curatedUsLabel } from './usLabels';
+import { setFdaApplications } from './drugsAtFda';
 
 /**
  * openFDA + EMA data service.
@@ -77,7 +78,10 @@ export interface CgtRec { d: string; c: string; n?: string; g?: string; m?: stri
 let cgtData: Record<string, CgtRec> = {};
 
 // Swap in a fresher snapshot fetched at runtime (see services/liveData.ts).
-export const __setCgtData = (d: Record<string, CgtRec>): void => { cgtData = d; };
+export const __setCgtData = (d: Record<string, CgtRec>): void => {
+  cgtData = d;
+  setFdaApplications('cgt', Object.entries(d || {}).map(([bla, c]): [string | undefined, string] => [c.n, bla]));
+};
 /** The CBER snapshot as a list — read by the Europe tab's EU → US lookup (services/usApproval.ts). */
 export const cgtRecords = (): CgtRec[] => Object.values(cgtData);
 
@@ -264,6 +268,7 @@ const mapResult = (r: FdaResult, id: number): { drug: Drug; appNo?: string } | n
       id,
       brandName,
       genericName,
+      applicationNumber: r.application_number,
       indication: '', // filled in by enrichWithIndications()
       drugClass: drugClass || undefined,
       company,
@@ -449,6 +454,7 @@ const mapLabelResult = (r: LabelResult, id: number): Drug | null => {
     id,
     brandName: brandName || 'Unknown',
     genericName: genericName || '—',
+    applicationNumber: of.application_number?.[0],
     indication: cleanIndication(r.indications_and_usage?.[0]),
     drugClass,
     company: titleCase(of.manufacturer_name?.[0]) || '—',
@@ -554,7 +560,10 @@ const requestDrugs = async (search: string, sort?: string, limit = 30): Promise<
 // after approval. Starts empty; services/liveData.ts loads the snapshot.
 type UsRecentItem = FdaResult & { orig: string; cls?: string };
 let usRecent: UsRecentItem[] = [];
-export const __setUsRecentData = (d: { items?: UsRecentItem[] }): void => { usRecent = d?.items || []; };
+export const __setUsRecentData = (d: { items?: UsRecentItem[] }): void => {
+  usRecent = d?.items || [];
+  setFdaApplications('recent', usRecent.flatMap((r) => (r.products || []).map((p): [string | undefined, string | undefined] => [p.brand_name, r.application_number])));
+};
 
 const RECENT_LIMIT = 30;
 

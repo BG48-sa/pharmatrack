@@ -30,6 +30,7 @@ import { __setBiomarkerData } from './biomarkers';
 import { __setCdxData } from './companionDx';
 import { __setAnnouncementsData } from './announcements';
 import { __setLabelQueue } from './labelQueue';
+import { setFdaApplications } from './drugsAtFda';
 import { storeGet, storeSet } from './storage';
 
 // Absolute URL so the native app (a different origin) reaches the live data.
@@ -159,6 +160,10 @@ export interface DataFreshness {
     /** Manual rosters: approvals found on mirrors (Drugs@FDA, press releases) that the snapshot lacks. */
     missing?: number;
     newestMissing?: string | null;
+    /** The same gaps by name (releases since 16 Dec 2026). */
+    missingItems?: Array<{ name: string; date?: string | null; id?: string; via?: string; reason?: string }>;
+    /** Why completeness could not be checked in this release — "not verified" is not "no gaps". */
+    unverified?: string;
   }>;
 }
 export const getDataFreshness = (): DataFreshness | null => {
@@ -221,6 +226,8 @@ export interface EuLabelCheck {
   generated?: string;
   /** Slugs not re-checked against EMA in that run. */
   unchecked: string[];
+  /** Slugs EMA's document list names as unchanged, whose additional direct check EMA refused. */
+  listOnly: string[];
   /** Slugs EMA changed whose new version failed to download (previous extract still shown). */
   downloadFailed: string[];
 }
@@ -228,7 +235,7 @@ let euLabelCheck: EuLabelCheck | null = null;
 export const getEuLabelCheck = (): EuLabelCheck | null => euLabelCheck;
 
 export interface LabelIndex {
-  drugs: Record<string, { brand?: string; inn?: string; sha?: string; match?: 'brand' | 'substance'; usGeneric?: string | null }>;
+  drugs: Record<string, { brand?: string; inn?: string; sha?: string; match?: 'brand' | 'substance'; usGeneric?: string | null; app?: string }>;
   generated?: string;
   /** Id of the data release that published this index. */
   release?: string;
@@ -266,8 +273,12 @@ export const loadLabelIndex = async (corpus: 'smpc' | 'uspi'): Promise<LabelInde
       euLabelCheck = {
         generated: idx.generated,
         unchecked: Array.isArray(idx.unchecked) ? idx.unchecked : [],
+        listOnly: Array.isArray(idx.listOnly) ? idx.listOnly : [],
         downloadFailed: Array.isArray(idx.downloadFailed) ? idx.downloadFailed : [],
       };
+    }
+    if (corpus === 'uspi') {
+      setFdaApplications('labels', Object.values(idx.drugs as LabelIndex['drugs']).map((d) => [d.brand, d.app]));
     }
     return { drugs: idx.drugs, generated: idx.generated, release: idx.release, verified };
   } catch { return null; }

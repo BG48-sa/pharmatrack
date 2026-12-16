@@ -193,6 +193,10 @@ export const countSince = (sinceISO: string): number =>
 export const splitAreas = (area: string): string[] =>
   area.split(';').map((a) => a.trim()).filter(Boolean);
 
+/** EMA's table cell can leave out age limits, prior therapies or combinations the opinion requires. */
+const ABBREVIATED =
+  'Abbreviated EMA catalogue summary — age limits, prior therapies or other conditions may be missing.';
+
 const flagsOf = (m: EmaFlags): EmaFlags => ({
   atmp: m.atmp, orphan: m.orphan, prime: m.prime, cond: m.cond,
   exc: m.exc, acc: m.acc, bio: m.bio, gen: m.gen, dev: m.dev,
@@ -224,7 +228,10 @@ export const approvalToDetail = (m: EmaMedicine): DrugDetailData => ({
     : undefined,
   indicationNote: m.indSrc === 'smpc'
     ? `Wording of SmPC section 4.1${m.indRet ? `, text retrieved ${fmtDate(m.indRet)}` : ''}`
-    : `Wording of EMA\'s medicine table${data.generated ? ` of ${fmtDate(data.generated)}` : ''}`,
+    : m.indSrc === 'opinion'
+      ? `Wording of the CHMP opinion${m.op ? ` of ${fmtDate(m.op)}` : ''}${m.indRet ? `, retrieved ${fmtDate(m.indRet)}` : ''} — the SmPC is not in the app yet`
+      : `Wording of EMA\'s medicine table${data.generated ? ` of ${fmtDate(data.generated)}` : ''}`,
+  indicationAbbreviated: !m.indSrc && m.ind ? ABBREVIATED : undefined,
   indicationConflict: m.indT?.length
     ? `EMA\'s medicine table${data.generated ? ` of ${fmtDate(data.generated)}` : ''} states different age limits (“${m.indT.join('”, “')}”). The SmPC wording above is the authoritative text; check the current SmPC via the EMA link.`
     : undefined,
@@ -249,7 +256,7 @@ export const goneToDetail = (m: EmaGoneItem): DrugDetailData => ({
   statusNote: `${m.st}${m.e ? (m.ex ? ' (last EC decision) ' : ' ') + m.e : ''}`,
 });
 
-/** Map a pending-opinion medicine into the shared DrugDetail sheet shape. */
+/** Map a positive-opinion medicine into the shared DrugDetail sheet shape. */
 export const pipelineToDetail = (m: EmaPipelineItem): DrugDetailData => ({
   brandName: m.n,
   genericName: m.inn || m.sub || '—',
@@ -262,6 +269,12 @@ export const pipelineToDetail = (m: EmaPipelineItem): DrugDetailData => ({
   therapeuticArea: m.area || undefined,
   emaFlags: flagsOf(m),
   opinionDate: m.op,
+  // Nothing is approved yet: never present this wording as label text.
+  indicationLabel: 'Proposed indication',
+  indicationNote: m.indSrc === 'opinion'
+    ? `Full wording of the CHMP opinion of ${fmtDate(m.op)} (EMA${m.indRet ? `, retrieved ${fmtDate(m.indRet)}` : ''}). Not approved label text.`
+    : undefined,
+  indicationAbbreviated: m.indSrc !== 'opinion' && m.ind ? ABBREVIATED : undefined,
   // Only a POSITIVE opinion supports an expected authorisation; the date is an
   // estimate (opinion + 67 days), not an official timetable.
   expectedDecision: m.outcome === 'unknown' ? undefined : estimatedDecisionDate(m.op),

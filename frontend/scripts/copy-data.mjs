@@ -56,7 +56,7 @@ const publishLabels = (srcDir, outSub, indexName, releaseId) => {
     writeFileSync(join(out, f), buf);
     try {
       const d = JSON.parse(buf.toString('utf8'));
-      drugs[d.slug] = { brand: d.brand, inn: d.inn, sha: createHash('sha256').update(buf).digest('hex'), ...(d.match ? { match: d.match, usGeneric: d.usGeneric || null } : {}) };
+      drugs[d.slug] = { brand: d.brand, inn: d.inn, sha: createHash('sha256').update(buf).digest('hex'), ...(d.usApplication && d.match === 'brand' ? { app: d.usApplication } : {}), ...(d.match ? { match: d.match, usGeneric: d.usGeneric || null } : {}) };
     } catch { /* skip */ }
   }
   const idxFile = join(root, indexName);
@@ -66,9 +66,14 @@ const publishLabels = (srcDir, outSub, indexName, releaseId) => {
   // and which changed labels failed to download (previous extract kept) — the
   // app names those labels as "not re-checked" instead of implying all are current.
   const known = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string' && drugs[x]) : []);
-  const unchecked = known(srcIdx.unchecked), downloadFailed = known(srcIdx.downloadFailed);
+  const downloadFailed = known(srcIdx.downloadFailed);
+  // A refused rotating cross-check is not an unverified label: EMA's document list
+  // of that run names it as unchanged (uncheckedWhy.origin 'sample'). Only the
+  // others were really not compared with anything.
+  const viaList = (x) => srcIdx.uncheckedWhy?.[x]?.origin === 'sample' && srcIdx.uncheckedWhy[x].code !== 'nolist' && !!srcIdx.emaList;
+  const unchecked = known(srcIdx.unchecked).filter((x) => !viaList(x)), listOnly = known(srcIdx.unchecked).filter(viaList);
   const indexText = JSON.stringify({ generated: stamp, release: releaseId, count: files.length,
-    ...(unchecked.length ? { unchecked } : {}), ...(downloadFailed.length ? { downloadFailed } : {}), drugs });
+    ...(unchecked.length ? { unchecked } : {}), ...(listOnly.length ? { listOnly } : {}), ...(downloadFailed.length ? { downloadFailed } : {}), drugs });
   writeFileSync(join(outDir, indexName), indexText);
   console.log(`[copy-data] published ${files.length} ${outSub.toUpperCase()} files + manifest`);
   const matches = {};
@@ -138,9 +143,12 @@ if (existsSync(join(root, 'label-fingerprints.json'))) copyFileSync(join(root, '
     const missingOf = (s) => {
       if (!Array.isArray(s.missing) || !s.missing.length) return {};
       const newest = s.missing.map((m) => m?.date).filter(Boolean).sort().pop() || null;
-      return { missing: s.missing.length, newestMissing: newest };
+      // Named, so the reader can find the approval although the list lacks it.
+      const missingItems = s.missing.slice(0, 12).map((m) => ({ name: m.name || m.device || m.num, date: m.date || null,
+        ...(m.id || m.num ? { id: m.id || m.num } : {}), ...(m.via ? { via: m.via } : {}), ...(m.reason ? { reason: m.reason } : {}) }));
+      return { missing: s.missing.length, newestMissing: newest, missingItems };
     };
-    for (const [k, s] of Object.entries(freshness.sources || {})) fsources[k] = { status: s.status, sourceUpdatedAt: s.sourceUpdatedAt ?? null, ...(s.lag ? { lag: s.lag } : {}), ...missingOf(s) };
+    for (const [k, s] of Object.entries(freshness.sources || {})) fsources[k] = { status: s.status, sourceUpdatedAt: s.sourceUpdatedAt ?? null, ...(s.lag ? { lag: s.lag } : {}), ...missingOf(s), ...(s.unverified ? { unverified: s.unverified } : {}) };
     freshness = { checkedAt: freshness.checkedAt, status: freshness.status, currentThrough: freshness.currentThrough, sources: fsources };
   }
   let commit = process.env.GITHUB_SHA;

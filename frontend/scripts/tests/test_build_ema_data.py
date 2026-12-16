@@ -168,6 +168,36 @@ class BuildEmaDataTests(unittest.TestCase):
         self.assertIn("layout changed", res.stderr)
         self.assertFalse(os.path.exists(self.out))
 
+    # ---- CHMP opinion wording + date (opinion-indications.json) ----------------------
+    def opinions(self, **by_num):
+        with open(os.path.join(os.path.dirname(self.out), "opinion-indications.json"), "w", encoding="utf-8") as f:
+            json.dump({k.replace("_", "/"): v for k, v in by_num.items()}, f)
+
+    def test_missing_opinion_date_comes_from_the_opinion_never_from_the_commission_column(self):
+        # Tachymist, 10.12.2026: opinion date empty, the date sits in the Commission-decision column
+        write_report(self.xlsx, [medicine("Tachyx", "EMEA/H/C/006292", "Opinion", opinion="Positive", ec_date=dt.datetime(2026, 12, 10))])
+        res = self.build(None)
+        data, _ = self.read()
+        self.assertEqual((data["pipeline"], data["authorised"]), ([], []))
+        self.assertIn("in no list of the app: Tachyx (EMEA/H/C/006292, Opinion)", res.stdout)
+        self.opinions(**{"EMEA_H_C_006292": {"date": "2026-12-10", "outcome": "positive", "ind": None}})
+        self.build(None)
+        data, _ = self.read()
+        self.assertEqual([(m["n"], m["op"], m["outcome"]) for m in data["pipeline"]], [("Tachyx", "2026-12-10", "positive")])
+        self.assertEqual(data["authorised"], [])
+        # the opinion page must agree with the table on the outcome
+        self.opinions(**{"EMEA_H_C_006292": {"date": "2026-12-10", "outcome": "negative", "ind": None}})
+        self.build(None)
+        self.assertEqual(self.read()[0]["pipeline"], [])
+
+    def test_full_opinion_wording_replaces_the_abbreviated_table_cell(self):
+        full = "Gammaflu is indicated for prevention of influenza in individuals 50 years of age and older."
+        self.opinions(**{"EMEA_H_C_006003": {"date": "2026-09-18", "outcome": "positive", "ind": full, "retrieved": "2026-12-16"}})
+        self.build(None)
+        pend = {m["n"]: m for m in self.read()[0]["pipeline"]}
+        self.assertEqual((pend["Gammaflu"]["ind"], pend["Gammaflu"]["indSrc"], pend["Gammaflu"]["indRet"]), (full, "opinion", "2026-12-16"))
+        self.assertNotIn("indSrc", pend["Deltavir"])                    # none fetched: table wording, shown as abbreviated
+
     # ---- EU Union Register ---------------------------------------------------------
     def test_register_decision_publishes_pending_medicine_as_authorised(self):
         reg = os.path.join(self.dir, "reg_last.htm")

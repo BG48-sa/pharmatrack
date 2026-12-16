@@ -25,7 +25,8 @@ end like an INN ("peptide", "nucleotide") are never names.
 Output (frontend/announcements.json):
   { "generated": "YYYY-MM-DD",
     "items": [ { "title": str, "url": str, "date": "YYYY-MM-DD",
-                 "source": "FDA" | "Drugs.com", "names": [str, ...] } ] }
+                 "source": "FDA" | "Drugs.com", "names": [str, ...],
+                 "namesFrom": "Drugs.com"  # only when FDA's headline named no drug } ] }
 
 Items older than MAX_AGE_DAYS are dropped; newest first; capped at MAX_ITEMS.
 Only python3 stdlib. Usage: build-announcements.py [outfile]
@@ -33,6 +34,7 @@ Only python3 stdlib. Usage: build-announcements.py [outfile]
 import json
 import re
 import sys
+import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -62,6 +64,10 @@ NAME_STOPWORDS = {
     'syndrome', 'disease', 'disorder', 'cancer', 'tumor', 'tumors', 'lymphoma',
 }
 
+# Salt words: "sodium dichloroacetate" is named by its second word.
+SALT_WORDS = {'sodium', 'potassium', 'calcium', 'magnesium', 'lithium'}
+NAME_STOPWORDS |= SALT_WORDS
+
 # Publisher suffixes Google News appends to FDA's own pages.
 FDA_SUFFIX = re.compile(r'\s*-\s*(fda\.gov|U\.S\. Food and Drug Administration(\s*\(\.gov\))?)\s*$', re.I)
 
@@ -83,7 +89,7 @@ def known_names(root: Path = FRONTEND) -> dict[str, set[str]]:
     def add(brand: str | None, inn: str | None) -> None:
         b = (brand or '').strip().lower()
         i = (inn or '').strip().lower()
-        i_word = i.split()[0] if i else ''
+        i_word = next((w for w in i.split() if w not in SALT_WORDS), '')
         i_ok = bool(re.fullmatch(r'[a-z][a-z\-]{5,}', i_word)) and i_word not in NAME_STOPWORDS
         if re.fullmatch(r'[a-z][a-z\-]{3,}', b) and b not in NAME_STOPWORDS:
             out.setdefault(b, {b}).update({i_word} if i_ok else set())
@@ -133,7 +139,7 @@ def extract_names(title: str, known: dict[str, set[str]] | None = None) -> list[
             names.extend(hit)
     for inner in re.findall(r'\(([A-Za-z][A-Za-z \-]{2,60})\)', title):
         for word in re.split(r'[ /]+and[ /]+|[,/]| with ', inner):
-            word = word.strip().strip('-')
+            word = re.sub(rf"^({'|'.join(sorted(SALT_WORDS))}) ", '', word.strip().strip('-'), flags=re.I)
             if not re.fullmatch(r'[A-Za-z][A-Za-z\-]{3,}', word):
                 continue
             if word.lower() in NAME_STOPWORDS or word.isupper():
@@ -156,6 +162,66 @@ def extract_names(title: str, known: dict[str, set[str]] | None = None) -> list[
             if '-' in w:
                 names.append(w.split('-')[0])  # match searches without the 4-letter tail
     return sorted(set(names))
+
+
+# Words that say nothing about WHICH approval a headline is about.
+GENERIC_WORDS = {
+    'approves', 'approved', 'approval', 'grants', 'granted', 'accelerated', 'first', 'treatment', 'treatments',
+    'therapy', 'adults', 'adult', 'patients', 'children', 'adolescents', 'pediatric', 'years', 'older', 'with',
+    'from', 'following', 'after', 'reduce', 'severe', 'chronic', 'disease', 'diseases', 'disorder', 'condition',
+    'syndrome', 'deficiency', 'cancer', 'cancers', 'lymphoma', 'leukemia', 'tumor', 'tumors', 'advanced',
+    'metastatic', 'relapsed', 'refractory', 'certain', 'type', 'oral', 'injection', 'tablets', 'capsules',
+    'solution', 'once', 'daily', 'weekly', 'option', 'generic', 'biosimilar', 'interchangeable', 'drug', 'medicine',
+    'indication', 'indications', 'expanded', 'expands', 'announces', 'receives', 'common', 'most', 'form', 'rare',
+    'locally', 'applied', 'associated', 'related', 'primary', 'cell', 'active', 'moderate',
+}
+
+
+def topic_words(title: str) -> set[str]:
+    t = unicodedata.normalize('NFD', title.lower())
+    t = ''.join(c for c in t if not unicodedata.combining(c))
+    t = re.sub(r"[’']s\b", '', t)
+    return {w for w in re.findall(r'[a-z][a-z0-9]{3,}', t) if w not in GENERIC_WORDS}
+
+
+def readable_name(title: str, names: list[str]) -> str:
+    """'Khondaya (ianalumab-bdux)' out of a headline, or '' when it has no
+    'Brand (substance)' whose brand is one of the extracted names."""
+    for m in re.finditer(r'([A-Z][\w-]+)\s*\(([a-z][^()]{3,60})\)', title):
+        if m.group(1).lower() in names:
+            return f'{m.group(1)} ({m.group(2).strip()})'
+    return ''
+
+
+def name_unnamed(items: list[dict], max_days: int = 4) -> None:
+    """FDA's own headlines often leave the drug out ("FDA Approves First
+    Treatment for Primary Pyruvate Dehydrogenase Complex Deficiency"), so a
+    search for Kindosys missed FDA's item and the gap check could not see the
+    approval. Borrow the names of the Drugs.com headline about the same event:
+    at most 4 days apart, and sharing either three topic words or one that no
+    other headline of the feed uses. Ambiguous = left unnamed."""
+    uses: dict[str, int] = {}
+    for it in items:
+        for w in topic_words(it['title']):
+            uses[w] = uses.get(w, 0) + 1
+    for it in items:
+        if it['source'] != 'FDA' or it['names']:
+            continue
+        mine, scored = topic_words(it['title']), []
+        for other in items:
+            if other['source'] == 'FDA' or not other['names']:
+                continue
+            days = abs((datetime.fromisoformat(it['date']) - datetime.fromisoformat(other['date'])).days)
+            shared = mine & topic_words(other['title'])
+            if days <= max_days and (len(shared) >= 3 or any(uses[w] == 2 and len(w) >= 7 for w in shared)):
+                scored.append((len(shared), other))
+        scored.sort(key=lambda x: -x[0])
+        if scored and (len(scored) == 1 or scored[0][0] > scored[1][0]):
+            it['names'] = list(scored[0][1]['names'])
+            it['namesFrom'] = 'Drugs.com'
+            label = readable_name(scored[0][1]['title'], it['names'])
+            if label:
+                it['nameLabel'] = label
 
 
 def is_fda_item(item: ET.Element, title: str) -> bool:
@@ -224,6 +290,7 @@ def collect(known: dict[str, set[str]] | None = None) -> list[dict]:
             continue
         seen.add(key)
         out.append(it)
+    name_unnamed(out)
     return out[:MAX_ITEMS]
 
 

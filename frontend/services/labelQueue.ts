@@ -1,4 +1,5 @@
 import { LabelQueue, LabelQueueEntry, LabelStatus } from '../types';
+import { setFdaApplications } from './drugsAtFda';
 
 /**
  * Approval → label reconciliation queue (pending-labels.json).
@@ -44,6 +45,7 @@ export const __setLabelQueue = (d: LabelQueue): void => {
       byEma.set(e.emaNumber.toUpperCase(), e);
     }
   }
+  setFdaApplications('queue', data.entries.filter((e) => e.jurisdiction === 'FDA').map((e) => [e.drug, e.applicationNumber]));
 };
 
 /** Date the queue was last rebuilt (YYYY-MM-DD), '' when no snapshot is loaded. */
@@ -97,7 +99,7 @@ export const euLabelNote = (e: LabelQueueEntry, status: LabelStatus): string => 
   if (e.status === 'AWAITING_EC_DECISION') {
     return 'Positive CHMP opinion — the Commission decision and the final product information are still pending; DrugRadar tracks this medicine until its SmPC is ingested.';
   }
-  return `EU authorisation granted, but EMA has not yet published the product information (SmPC) — the indication wording comes from EMA's medicine table. DrugRadar checks daily (last ${fmt(e.lastChecked)}).`;
+  return `EU authorisation granted, but EMA has not yet published the product information (SmPC) — the indication shown is not label text. DrugRadar checks daily (last ${fmt(e.lastChecked)}).`;
 };
 
 /** labelStatus + labelStatusNote for an EU detail sheet, or nothing when the medicine is not tracked. */

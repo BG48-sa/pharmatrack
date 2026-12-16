@@ -18,6 +18,10 @@ export interface Announcement {
   source: 'FDA' | 'Drugs.com';
   /** Lowercased drug names extracted from the headline (may be empty). */
   names: string[];
+  /** FDA's headline left the medicine out: its name ("Khondaya (ianalumab-bdux)")
+   *  taken from the matching Drugs.com headline (namesFrom). */
+  nameLabel?: string;
+  namesFrom?: string;
 }
 
 let allItems: Announcement[] = [];

@@ -74,6 +74,19 @@ SOURCES (what we read, where the watermark comes from, expected cadence)
                          curated, about yearly) — age of our copy only.
   biomarkers_table       Biomarker table (biomarkers.json, curated) — age only.
 
+COVERAGE (14.12.2026 review: two omissions passed every gate)
+  File dates and gates say a file is fresh, not that it is COMPLETE. Two checks
+  name what is absent, by name, id, date and reason:
+    • EU: --ema-xlsx reads EMA's own table independently of build-ema-data.py
+      (by header name, no shared code) and looks every EMA product number up in
+      the shipped lists; a positive opinion must be in Expected (or authorised
+      by the Commission register), a negative one must not be.
+    • US: the novel roster against Drugs@FDA and the press feed (below).
+  When a check could not run the source carries `unverified` — the app then says
+  "coverage not verified", never "no gaps".
+  scripts/data/manual-checks.json records when the FDA pages no script can read
+  were last compared by hand.
+
   With --probe the script also asks the live sources for their CURRENT
   watermark (openFDA meta.last_updated with limit=1; HTTP Last-Modified of
   EMA's xlsx and document list), so "our copy is behind the source" can be told
@@ -358,6 +371,53 @@ def check_probe(src, result, now, our_watermark=None, slack_days=0.0, stale_hour
         src.mark(STALE, f'source has newer data ({day(result["value"])}) than our copy ({day(our_watermark)})')
 
 
+EU_LISTS = {'Authorised': 'authorised', 'Withdrawn': 'gone', 'Expired': 'gone', 'Lapsed': 'gone', 'Revoked': 'gone',
+            'Suspended': 'gone', 'Refused': 'gone', 'Application withdrawn': 'gone', 'Withdrawn from rolling review': 'gone'}
+
+
+def ema_coverage(xlsx, ema):
+    """Rows of EMA's table the app does not ship where they belong →
+    ([{name, id, date, reason}], rows checked). Raises when the table is unreadable."""
+    import openpyxl  # only this check needs it
+    rows = list(openpyxl.load_workbook(xlsx, read_only=True)['Medicine'].iter_rows(values_only=True))
+    head = next(i for i, r in enumerate(rows[:20]) if r and 'Medicine status' in r)
+    col = {str(h).strip(): i for i, h in enumerate(rows[head]) if h}
+
+    def get(r, name):
+        v = r[col[name]] if name in col or name != 'First published date' else None
+        if isinstance(v, (dt.datetime, dt.date)):
+            return v.strftime('%Y-%m-%d')
+        m = re.fullmatch(r'(\d{2})/(\d{2})/(\d{4}).*', str(v or '').strip())
+        return f'{m.group(3)}-{m.group(2)}-{m.group(1)}' if m else str(v or '').strip()
+
+    where = {}
+    for lst in ('authorised', 'pipeline', 'gone'):
+        for m in ema.get(lst) or []:
+            where.setdefault((m.get('num') or '').upper(), set()).add(lst)
+    missing, checked = [], 0
+    for r in rows[head + 1:]:
+        if get(r, 'Category') != 'Human':
+            continue
+        checked += 1
+        status, outcome = get(r, 'Medicine status'), get(r, 'Opinion status').lower()
+        num = '/'.join(get(r, 'EMA product number').split('/')[:4]).upper()
+        have = where.get(num, set())
+        if status.startswith('Opinion'):
+            want = {'gone'} if outcome == 'negative' else {'pipeline', 'authorised'}
+            kind = f'{outcome or "unrecorded"} CHMP opinion'
+        else:
+            want, kind = ({EU_LISTS[status]} if status in EU_LISTS else set()), f'status "{status}"'
+        if have & want:
+            continue
+        opinion = get(r, 'Opinion adopted date')
+        reason = (f'{kind}: shown as {"/".join(sorted(have))} instead' if have else
+                  f'{kind}: no opinion date in EMA\'s table and none recovered from the opinion' if status.startswith('Opinion') and not opinion else
+                  f'{kind}: unknown to the parser' if not want else f'{kind}: not in the app')
+        missing.append({'name': get(r, 'Name of medicine'), 'id': num, 'reason': reason,
+                        'date': opinion or get(r, 'Marketing authorisation date') or get(r, 'First published date') or None})
+    return missing, checked
+
+
 def novel_roster_missing(novel, newest, us_recent, ann, ema, now, do_probe):
     """FDA approvals that look like new molecular entities and are not in the
     CDER novel roster. Two reachable mirrors of the roster:
@@ -418,12 +478,19 @@ def novel_roster_missing(novel, newest, us_recent, ann, ema, now, do_probe):
         seen |= key
         found.append({'name': label, 'date': d, 'via': 'Drugs@FDA ' + (cls or 'BLA')})
 
-    for it in (ann.get('items') or []):
+    # Oldest first, so an approval reported twice keeps the earlier (FDA's) date.
+    for it in sorted(ann.get('items') or [], key=lambda x: x.get('date') or ''):
         title = it.get('title') or ''
         d = day(it.get('date'))
-        if not title.lower().startswith('fda approves ') or not d or not it.get('names'):
+        if not PRESS_APPROVAL.match(title) or not d:
             continue
         if newest_dt and parse_ts(d) <= newest_dt:
+            continue
+        if not it.get('names'):
+            # FDA calls it a FIRST treatment but names no drug: possibly a novel
+            # drug. Listed as unnamed, so the count never reads lower than it is.
+            if it.get('source') == 'FDA' and re.search(r'\bapproves (the )?first\b', title, re.I) and not re.search(r'generic|biosimilar|interchangeable', title, re.I):
+                found.append({'name': f'unnamed — “{title[:90]}”', 'date': d, 'via': 'FDA press release', 'unnamed': True})
             continue
         w = words(*it['names'])
         if not w or w & roster_words or w & known_eu or w & not_novel or w & seen:
@@ -439,14 +506,34 @@ def novel_roster_missing(novel, newest, us_recent, ann, ema, now, do_probe):
                         old = True
             if old:
                 continue
-        m = re.match(r'(?i)fda approves\s+(.+?)(?:\s+\(|\s+for\b|\s+to\b|,|$)', title)
-        label = (m.group(1).strip() if m else inn)[:60]
+        # Brand (inn) from whichever headline of the same event spells it out.
+        label = inn
+        for other in (ann.get('items') or []):
+            m = PRESS_NAME.match(other.get('title') or '')
+            if m and words(*(other.get('names') or [])) & w:
+                label = f'{m.group(1)} ({m.group(2)})'[:60]
+                break
         seen |= w
         found.append({'name': label, 'date': d, 'via': 'FDA press release'})
     return sorted(found, key=lambda m: m['date'], reverse=True)
 
 
-def check_cdx_probe(src, body, cdx, now):
+PRESS_APPROVAL = re.compile(r'(u\.s\.\s+)?fda (approves|grants accelerated approval to)\s', re.I)
+PRESS_NAME = re.compile(r'(?:u\.s\.\s+)?fda (?:approves|grants accelerated approval to)\s+([^(]{2,40}?)\s*\(([^)]{3,40})\)', re.I)
+
+
+def check_manual(src, manual, count):
+    """Last comparison with an FDA page no script can read (manual-checks.json)."""
+    m = (manual or {}).get(src.key)
+    if not m:
+        return None
+    src.set(manualCheck=m)
+    if count is not None and m.get('count') is not None and count < m['count']:
+        src.mark(STALE, f"FDA's page listed {m['count']} on {m['checked']}, the app has {count}")
+    return m
+
+
+def check_cdx_probe(src, body, cdx, now, manual=None):
     """openFDA device/pma companion-diagnostic decisions after our list date."""
     if body is None:
         return
@@ -474,6 +561,13 @@ def check_cdx_probe(src, body, cdx, now):
         return
     grace = LIMITS[src.key]['missing_grace']
     overdue = [x for x in newer if (age_days(x['date'], now) or 0) > grace]
+    # FDA's own page read after those decisions, within the grace period, and
+    # still the version we hold: the delay is FDA's, there is nothing to extract.
+    if manual and manual.get('pageDate') == day(cdx.get('listDate')) and (age_days(manual.get('checked'), now) or 0) <= grace:
+        late = [x for x in overdue if x['date'] <= manual['checked']]
+        if late:
+            src.notes.append(f"FDA's page compared on {manual['checked']}: still the list of {manual['pageDate']}, these are not on it either")
+        overdue = [x for x in overdue if x not in late]
     desc = ', '.join(f"{x['device']} {x['num']} ({x['date']})" for x in newer)
     if overdue:
         src.mark(STALE, f'{len(newer)} companion-diagnostic approval(s) decided after the list date are not in the snapshot: {desc} — re-extract the FDA list (scripts/cdx/README.md)')
@@ -485,6 +579,7 @@ def check_cdx_probe(src, body, cdx, now):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--frontend', default=FRONTEND)
+    ap.add_argument('--ema-xlsx', help="EMA's medicines table of this run — checks that every product in it is in the app")
     ap.add_argument('--probe', action='store_true', help='ask the live sources for their current watermark')
     ap.add_argument('--previous', help='previous freshness.json (default: HEAD:frontend/freshness.json)')
     ap.add_argument('--json', help='write the report here')
@@ -513,6 +608,7 @@ def main():
     pdufa = read_json(os.path.join(fe, 'pdufa.json')) or {}
     critical = read_json(os.path.join(fe, 'critical-medicines.json')) or {}
     biomarkers = read_json(os.path.join(fe, 'biomarkers.json')) or {}
+    manual = read_json(os.path.join(fe, 'scripts', 'data', 'manual-checks.json')) or {}
 
     probes = {}
     if a.probe:
@@ -544,6 +640,20 @@ def main():
     else:  # local run without the CI ledger: the report date above is still the truth
         s.set(fetchedAt=None, fetchedAgeDays=None)
         s.notes.append('download ledger (scripts/.sources.json) is from another run — download time not graded')
+    s.set(missing=None, unverified=None)
+    try:
+        if not a.ema_xlsx:
+            raise FileNotFoundError('no table given')
+        gaps, checked = ema_coverage(a.ema_xlsx, ema)
+        s.set(missing=gaps or None, coverageChecked=checked)
+        if gaps:
+            s.mark(STALE, f'{len(gaps)} of {checked} products in EMA\'s table are not where they belong in the app: '
+                   + '; '.join(f"{g['name']} ({g['id']}, {g['date'] or 'no date'}) — {g['reason']}" for g in gaps[:15]))
+        else:
+            s.notes.append(f'coverage: all {checked} products of EMA\'s table are in the app')
+    except Exception as e:  # noqa: BLE001 — an unreadable table is "not verified", never "no gaps"
+        s.set(unverified=f'{type(e).__name__}: {e}'[:120])
+        s.notes.append(f'coverage NOT verified against EMA\'s table ({type(e).__name__})')
     check_probe(s, probes.get('ema_xlsx'), now, our_watermark=ema.get('generated'), slack_days=LIMITS[s.key]['lag_stale'])
     check_against_previous(s, prev_src.get(s.key))
     sources.append(s)
@@ -650,7 +760,14 @@ def main():
     else:
         s.mark(FAILED, 'novel-approvals.json empty or unreadable')
     missing = novel_roster_missing(novel, novel_dates[0] if novel_dates else None, us_recent, ann, ema, now, a.probe)
-    s.set(missing=missing or None)
+    s.set(missing=missing or None, unverified=None)
+    check_manual(s, manual, len(novel.get((manual.get(s.key) or {}).get('year') or '') or []))
+    # Both mirrors must have been read recently, or "nothing missing" means nothing.
+    blind = [label for label, stamp in (('Drugs@FDA', (us_recent.get('source') or {}).get('retrievedAt')), ('FDA press feed', ann.get('generated')))
+             if (age_days(stamp, now) if stamp else 99) > 3]
+    if blind:
+        s.set(unverified=f'{" and ".join(blind)} not read in the last 3 days')
+        s.mark(STALE, f'coverage NOT verified: {" and ".join(blind)} not read in the last 3 days')
     if missing:
         grace = LIMITS[s.key]['missing_grace']
         overdue = [m for m in missing if (age_days(m['date'], now) or 0) > grace]
@@ -688,6 +805,7 @@ def main():
     s = Source('fda_cber_cgt', 'FDA CBER cell & gene therapy list', 'FDA: every few weeks; manual snapshot')
     dates = sorted((v.get('d') for v in cgt.values() if isinstance(v, dict) and v.get('d')), reverse=True)
     s.set(count=len(cgt), fetchedAt=None)
+    check_manual(s, manual, len(cgt))
     if dates:
         check_upstream(s, dates[0], now)
     else:
@@ -704,7 +822,7 @@ def main():
         check_upstream(s, cdx.get('listDate'), now)
     else:
         s.mark(STALE, 'fda-cdx.json carries no list date')
-    check_cdx_probe(s, probes.get('pma_cdx'), cdx, now)
+    check_cdx_probe(s, probes.get('pma_cdx'), cdx, now, check_manual(s, manual, cdx.get('total')))
     check_against_previous(s, prev_src.get(s.key))
     sources.append(s)
 
@@ -807,6 +925,12 @@ def main():
     if gh and os.path.isdir(os.path.dirname(gh)):
         with open(gh, 'a', encoding='utf-8') as f:
             f.write(f'status={overall}\n')
+            # One line per list that needs a person — pipeline-alert.sh keeps a
+            # GitHub issue open while there is one (the roster was flagged STALE
+            # for days in November and December 2026 and nobody saw it).
+            gaps = [f'{s.name}: {s.notes[0]}' for s in sources
+                    if s.status == STALE and s.key in ('ema_medicines_report', 'fda_novel_roster', 'fda_cdx_list', 'fda_cber_cgt')]
+            f.write('gaps=' + ' ¦ '.join(g.replace('\n', ' ') for g in gaps) + '\n')
     print(text)
     sys.exit(1 if overall == FAILED and not a.no_fail else 0)
 

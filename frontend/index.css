@@ -4,7 +4,9 @@
    iPad Air 11" in portrait (820pt logical width) qualifies — the standard lg
    (1024px) would only cover landscape. */
 @theme {
-  --breakpoint-pad: 800px;
+  /* rem, not px: Tailwind orders breakpoints by unit first, so 800px was written
+     before sm (40rem) and sm:max-w-xl overrode pad:max-w-none. 50rem = 800px. */
+  --breakpoint-pad: 50rem;
 }
 
 /* App-level base styles (previously inline in index.html) */
