@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15",
+  "generated": "2026-12-16",
   "items": [
     {
       "title": "FDA Approves First Treatment for Severe Sjögren’s Disease, a Chronic Autoimmune Condition",
@@ -20,6 +20,16 @@
       ]
     },
     {
+      "title": "FDA Approves Anzupgo (delgocitinib) Cream for Adolescents Aged 12–17 with Chronic Hand Eczema",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-anzupgo-delgocitinib-cream-adolescents-aged-12-17-chronic-hand-eczema-6963.html",
+      "date": "2026-12-14",
+      "source": "Drugs.com",
+      "names": [
+        "anzupgo",
+        "delgocitinib"
+      ]
+    },
+    {
       "title": "FDA Approves Kindosys (sodium dichloroacetate) for the Treatment of Primary Pyruvate Dehydrogenase Complex Deficiency",
       "url": "https://www.drugs.com/newdrugs/fda-approves-kindosys-sodium-dichloroacetate-primary-pyruvate-dehydrogenase-complex-deficiency-6962.html",
       "date": "2026-12-14",
@@ -27,6 +37,18 @@
       "names": [
         "kindosys",
         "sodium"
+      ]
+    },
+    {
+      "title": "BioMarin's Pombiliti (cipaglucosidase alfa-atga) + Opfolda (miglustat) Receive U.S. FDA Approval to Expand Treatment to Adolescents 12 Years of Age and Older With Late-Onset Pompe Disease",
+      "url": "https://www.drugs.com/newdrugs/biomarin-s-pombiliti-cipaglucosidase-alfa-atga-opfolda-miglustat-receive-u-s-fda-approval-expand-6961.html",
+      "date": "2026-12-13",
+      "source": "Drugs.com",
+      "names": [
+        "cipaglucosidase",
+        "miglustat",
+        "opfolda",
+        "pombiliti"
       ]
     },
     {
@@ -227,23 +249,6 @@
         "bacfenssi",
         "doxycycline"
       ]
-    },
-    {
-      "title": "FDA Approves Ekitna (bezuclastinib) for Previously Treated Gastrointestinal Stromal Tumors",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-ekitna-bezuclastinib-previously-treated-gastrointestinal-stromal-tumors-6948.html",
-      "date": "2026-11-24",
-      "source": "Drugs.com",
-      "names": [
-        "bezuclastinib",
-        "ekitna"
-      ]
-    },
-    {
-      "title": "FDA Approves First New Hormone Therapy for Early-Stage Breast Cancer in More Than 20 Years",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPazMzdXBST3J1UDA3TzZZWWFMNXFuNXNLLUtCTkd1eE1tYmt1UWtiYVVncF9rVzJKUW15S2hmYjExUXAzZUVpSlUwOGoyVWtxbFA1eGRPLXRyRWhSaHhDdU9mTUNJamdwWF9QdS1mV1F1bTVjVFItYkNwRUdhMi1pWVBtSnl2MXFaYjZLcDR5YUhsNFBIemlDYlo1WURvQkUzYlpJYklGMDZQeVNyVUVDU0MxakNVdE9YQ3lnRHFObk1QUVcybG04SFRn?oc=5",
-      "date": "2026-11-23",
-      "source": "FDA",
-      "names": []
     }
   ]
 }
