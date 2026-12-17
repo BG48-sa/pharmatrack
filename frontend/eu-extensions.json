@@ -1017,12 +1017,12 @@
    "kind": "opinion",
    "date": "2026-09-17",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/pradaxa",
-   "proc": null,
+   "proc": "0000347421",
    "change": null,
    "text": null,
-   "decided": null,
-   "state": "unknown",
-   "read": null
+   "decided": "2026-10-16",
+   "state": "done",
+   "read": "2026-12-17"
   },
   {
    "key": "keytruda-2",
