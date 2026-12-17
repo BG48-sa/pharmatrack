@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-17",
- "checkedAt": "2026-12-17T00:40:14Z",
+ "checkedAt": "2026-12-17T07:33:19Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -22,32 +22,7 @@
   },
   "alerts": 6,
   "transitions": [],
-  "closed": [
-   {
-    "id": "EMA:EMEA/H/C/006634",
-    "drug": "Rexatilux",
-    "status": "LABEL_VERIFIED",
-    "why": "verified; approval older than 180 days — covered by the regular label corpus"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006579",
-    "drug": "Redemplo",
-    "status": "LABEL_VERIFIED",
-    "why": "verified; approval older than 180 days — covered by the regular label corpus"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006624",
-    "drug": "Palbociclib Viatris",
-    "status": "LABEL_VERIFIED",
-    "why": "verified; approval older than 180 days — covered by the regular label corpus"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006386",
-    "drug": "Cenrifki",
-    "status": "LABEL_VERIFIED",
-    "why": "verified; approval older than 180 days — covered by the regular label corpus"
-   }
-  ],
+  "closed": [],
   "retracted": []
  },
  "alerts": [
@@ -3507,7 +3482,8 @@
    ],
    "lastChecked": "2026-12-17",
    "decisionDate": "2026-12-14",
-   "decisionSource": "EU Union Register"
+   "decisionSource": "EU Union Register",
+   "note": "weekly label refresh could not download the product information last run"
   },
   {
    "id": "EMA:EMEA/H/C/007009",
@@ -3537,7 +3513,8 @@
    ],
    "lastChecked": "2026-12-17",
    "decisionDate": "2026-12-11",
-   "decisionSource": "EU Union Register"
+   "decisionSource": "EU Union Register",
+   "note": "weekly label refresh could not download the product information last run"
   },
   {
    "id": "EMA:EMEA/H/C/006204",
@@ -4700,6 +4677,11 @@
      "date": "2026-10-26",
      "status": "LABEL_VERIFIED",
      "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-10-26"
+    },
+    {
+     "date": "2026-12-17",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract revised (retrieved 2026-12-17)"
     }
    ],
    "lastChecked": "2026-12-17",
@@ -4707,9 +4689,9 @@
    "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/cavoley-epar-product-information_en.pdf",
-    "retrieved": "2026-10-26",
+    "retrieved": "2026-12-17",
     "detected": "2026-10-21",
-    "sha256": "c1ad64ef42d755364443b716b1c77ac3ee4a78638fae58a18724b125ce95059b",
+    "sha256": "845cc417cc27bac1d8d4b725bfd6a5bec3a0aaea24bbd8bb21993cc7421a602b",
     "source": "EMA product information (Annex I, SmPC)",
     "emaNumber": "EMEA/H/C/006937"
    }
@@ -5373,15 +5355,20 @@
      "date": "2026-10-18",
      "status": "LABEL_VERIFIED",
      "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-09-06"
+    },
+    {
+     "date": "2026-12-17",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract revised (retrieved 2026-12-17)"
     }
    ],
    "lastChecked": "2026-12-17",
    "summary": "Prophylaxis of influenza in adults 50 years of age and older. Aujemflu should be used in accordance with official recommendations.",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/aujemflu-epar-product-information_en.pdf",
-    "retrieved": "2026-09-06",
+    "retrieved": "2026-12-17",
     "detected": "2026-09-06",
-    "sha256": "1ea2b31444e03c2e7a1a31c82e6ea79876583e99f05db572c92e90377ccc068d",
+    "sha256": "f861a840a44746a7dd4b33688ee470d22d7ef4cd269fc31051e1c646559094cb",
     "source": "EMA product information (Annex I, SmPC)",
     "emaNumber": "EMEA/H/C/006692"
    }
