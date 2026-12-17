@@ -749,12 +749,25 @@
    "kind": "opinion",
    "date": "2026-11-12",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/cosentyx",
-   "proc": null,
-   "change": null,
-   "text": null,
+   "proc": "0000340032",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Adolescent hidradenitis suppurativa (HS)"
+     ]
+    ],
+    [
+     [
+      "",
+      "Cosentyx is indicated for the treatment of active moderate to severe hidradenitis suppurativa (acne inversa) in adolescents 12 years and older with an inadequate response to conventional systemic HS therapy (see section 5.1)."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "pending",
-   "read": null
+   "read": "2026-12-17"
   },
   {
    "key": "bexsero",
@@ -764,12 +777,31 @@
    "kind": "opinion",
    "date": "2026-11-12",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/bexsero",
-   "proc": null,
-   "change": null,
-   "text": null,
-   "decided": null,
-   "state": "unknown",
-   "read": null
+   "proc": "0000334463",
+   "change": "extension to the existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Bexsero is indicated for active immunisation of individuals from "
+     ],
+     [
+      "o",
+      "2 months "
+     ],
+     [
+      "n",
+      "6 weeks"
+     ],
+     [
+      "",
+      " of age and older against invasive meningococcal disease caused by Neisseria meningitidis group B. The impact of invasive disease in different age groups as well as the variability of antigen epidemiology for group B strains in different geographical areas should be considered when vaccinating. See section 5.1 for information on protection against specific group B strains. The use of this vaccine should be in accordance with official recommendations."
+     ]
+    ]
+   ],
+   "decided": "2026-12-11",
+   "state": "decided",
+   "read": "2026-12-17"
   },
   {
    "key": "tukysa",
@@ -780,11 +812,24 @@
    "date": "2026-10-15",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/tukysa",
    "proc": null,
-   "change": null,
-   "text": null,
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "HER2-positive breast cancer"
+     ]
+    ],
+    [
+     [
+      "",
+      "Tukysa is indicated in combination with trastuzumab and pertuzumab for the maintenance treatment of adult patients with unresectable or metastatic HER2-positive breast cancer following first-line chemotherapy."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "unknown",
-   "read": null
+   "read": "2026-12-17"
   },
   {
    "key": "talvey",
@@ -794,12 +839,39 @@
    "kind": "opinion",
    "date": "2026-10-15",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/talvey",
-   "proc": null,
-   "change": null,
-   "text": null,
+   "proc": "0000339914",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Talvey is indicated:"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "n",
+      "in combination with daratumumab and pomalidomide or in combination with daratumumab, for the treatment of adult patients with relapsed or refractory multiple myeloma, who have received at least one prior therapy."
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "as monotherapy for the treatment of adult patients with relapsed and refractory multiple myeloma, who have received at least 3 prior therapies, including an immunomodulatory agent, a proteasome inhibitor, and an anti CD38 antibody and have demonstrated disease progression on the last therapy."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "pending",
-   "read": null
+   "read": "2026-12-17"
   },
   {
    "key": "pandemic-influenza-vaccine-h5n1-astrazeneca-previously-pandemic-influenza-vaccine-h5n1-medimmune",
@@ -809,12 +881,53 @@
    "kind": "opinion",
    "date": "2026-10-15",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/pandemic-influenza-vaccine-h5n1-astrazeneca-previously-pandemic-influenza-vaccine-h5n1-medimmune",
-   "proc": null,
-   "change": null,
-   "text": null,
-   "decided": null,
-   "state": "unknown",
-   "read": null
+   "proc": "0000321324",
+   "change": "extension to the existing indication",
+   "text": [
+    [
+     [
+      "n",
+      "Pandemic influenza vaccine H5N1 AstraZeneca is indicated for active immunisation against "
+     ],
+     [
+      "o",
+      "Prophylaxis of"
+     ],
+     [
+      "",
+      " influenza in an officially declared pandemic situation"
+     ],
+     [
+      "o",
+      " in children and adolescents from 12 months to less than 18 years of age"
+     ],
+     [
+      "",
+      "."
+     ]
+    ],
+    [
+     [
+      "",
+      "Pandemic influenza vaccine H5N1 AstraZeneca should be used in accordance with official "
+     ],
+     [
+      "o",
+      "guidance "
+     ],
+     [
+      "n",
+      "recommendations"
+     ],
+     [
+      "",
+      "."
+     ]
+    ]
+   ],
+   "decided": "2026-11-12",
+   "state": "decided",
+   "read": "2026-12-17"
   },
   {
    "key": "ibrance",
@@ -824,12 +937,19 @@
    "kind": "withdrawn",
    "date": "2026-10-15",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/ibrance",
-   "proc": null,
+   "proc": "0000316536",
    "change": null,
-   "text": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied to extend the use of Ibrance to the maintenance treatment of adults with HR-positive, HER2-positive locally advanced or metastatic breast cancer. Ibrance was intended to be used in combination with medicines that block HER2 and endocrine (hormonal) therapies following an initial treatment to bring the cancer under control (induction treatment)."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "withdrawn",
-   "read": null
+   "read": "2026-12-17"
   },
   {
    "key": "sogroya",
@@ -839,12 +959,55 @@
    "kind": "opinion",
    "date": "2026-09-17",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/sogroya",
-   "proc": null,
-   "change": null,
-   "text": null,
-   "decided": null,
-   "state": "unknown",
-   "read": null
+   "proc": "0000264734",
+   "change": "new indications",
+   "text": [
+    [
+     [
+      "",
+      "Paediatric patients"
+     ]
+    ],
+    [
+     [
+      "",
+      "Sogroya is indicated for treatment of growth failure in children and adolescents in the following indications:"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "Growth disturbance (current height SDS < -2.5 and parental adjusted height SDS < -1) in short children born small for gestational age (SGA), with a birth weight and/or length below -2 SD, who failed to show catch-up growth (HV SDS < 0 during the last year) by 4 years of age or later,"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "Noonan syndrome (NS),"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "Children with idiopathic short stature with persistent growth disturbance (current height SDS < -2.5, HV SDS < 0 during the last year and parental adjusted height SDS < -1)."
+     ]
+    ]
+   ],
+   "decided": "2026-11-04",
+   "state": "decided",
+   "read": "2026-12-17"
   },
   {
    "key": "pradaxa",
