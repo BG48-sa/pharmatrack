@@ -974,12 +974,19 @@
    "kind": "opinion",
    "date": "2026-09-17",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/keytruda-2",
-   "proc": null,
-   "change": null,
-   "text": null,
-   "decided": null,
-   "state": "unknown",
-   "read": null
+   "proc": "0000336194",
+   "change": "change to an existing indication",
+   "text": [
+    [
+     [
+      "",
+      "KEYTRUDA, in combination with enfortumab vedotin, as neoadjuvant treatment and then continued after radical cystectomy as adjuvant treatment, is indicated for the treatment of adults with resectable muscle invasive bladder cancer (MIBC) who are ineligible for cisplatin-containing chemotherapy."
+     ]
+    ]
+   ],
+   "decided": "2026-10-16",
+   "state": "done",
+   "read": "2026-12-17"
   },
   {
    "key": "enhertu-0",
@@ -989,12 +996,25 @@
    "kind": "opinion",
    "date": "2026-09-17",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/enhertu-0",
-   "proc": null,
-   "change": null,
-   "text": null,
-   "decided": null,
-   "state": "unknown",
-   "read": null
+   "proc": "0000326482",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Early breast cancer"
+     ]
+    ],
+    [
+     [
+      "",
+      "Enhertu as monotherapy is indicated for the adjuvant treatment of adult patients with resected HER2-positive breast cancer who have residual invasive disease after neoadjuvant taxane-based and HER2-targeted treatment (for biomarker-based patient selection, see section 4.2)."
+     ]
+    ]
+   ],
+   "decided": "2026-10-23",
+   "state": "decided",
+   "read": "2026-12-17"
   },
   {
    "key": "truqap",
@@ -1026,12 +1046,19 @@
    "kind": "withdrawn",
    "date": "2026-09-10",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/alhemo",
-   "proc": null,
+   "proc": "0000335954",
    "change": null,
-   "text": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied to extend the use of Alhemo to prevent bleeding episodes in children below 12 years of age with haemophilia A or haemophilia B, with or without factor VIII or IX inhibitors."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "withdrawn",
-   "read": null
+   "read": "2026-12-17"
   },
   {
    "key": "kalydeco",
