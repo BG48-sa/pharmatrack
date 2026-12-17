@@ -410,64 +410,6 @@
    "read": "2026-12-16"
   },
   {
-   "key": "tivicay",
-   "num": "EMEA/H/C/002753",
-   "slug": "tivicay",
-   "name": "Tivicay",
-   "kind": "opinion",
-   "date": "2026-11-12",
-   "url": "https://www.ema.europa.eu/en/medicines/human/variation/tivicay",
-   "proc": "0000351003",
-   "change": "extension to an existing indication for Tivicay dispersable tablets",
-   "text": [
-    [
-     [
-      "",
-      "Tivicay is indicated in combination with other anti-retroviral medicinal products for the treatment of Human Immunodeficiency Virus (HIV) infected adults, adolescents"
-     ],
-     [
-      "n",
-      ", "
-     ],
-     [
-      "o",
-      "and "
-     ],
-     [
-      "",
-      "children "
-     ],
-     [
-      "n",
-      "and term neonates from birth "
-     ],
-     [
-      "o",
-      "of at least 4 weeks of age or older "
-     ],
-     [
-      "",
-      "and weighing at least "
-     ],
-     [
-      "n",
-      "2 "
-     ],
-     [
-      "o",
-      "3"
-     ],
-     [
-      "",
-      " kg."
-     ]
-    ]
-   ],
-   "decided": "2026-12-09",
-   "state": "decided",
-   "read": "2026-12-16"
-  },
-  {
    "key": "sunlenca",
    "num": "EMEA/H/C/005638",
    "slug": "sunlenca",
