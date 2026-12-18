@@ -410,54 +410,6 @@
    "read": "2026-12-16"
   },
   {
-   "key": "sunlenca",
-   "num": "EMEA/H/C/005638",
-   "slug": "sunlenca",
-   "name": "Sunlenca",
-   "kind": "opinion",
-   "date": "2026-11-12",
-   "url": "https://www.ema.europa.eu/en/medicines/human/variation/sunlenca",
-   "proc": "0000343413",
-   "change": "change to an existing indication for Sunlenca film-coated tablets",
-   "text": [
-    [
-     [
-      "",
-      "Sunlenca tablet, in combination with other antiretroviral(s), is indicated for the treatment of adults with multidrug resistant HIV 1 infection for whom it is otherwise not possible to construct a suppressive anti-viral regimen, for"
-     ]
-    ],
-    [
-     [
-      "",
-      "• "
-     ],
-     [
-      "",
-      "oral loading prior to administration of long-acting lenacapavir injection"
-     ]
-    ],
-    [
-     [
-      "",
-      "• "
-     ],
-     [
-      "n",
-      "oral bridging"
-     ]
-    ],
-    [
-     [
-      "",
-      "(see sections 4.2 and 5.1)."
-     ]
-    ]
-   ],
-   "decided": "2026-12-11",
-   "state": "decided",
-   "read": "2026-12-16"
-  },
-  {
    "key": "steglatro",
    "num": "EMEA/H/C/004315",
    "slug": "steglatro",
@@ -509,8 +461,8 @@
      ]
     ]
    ],
-   "decided": null,
-   "state": "pending",
+   "decided": "2026-12-11",
+   "state": "decided",
    "read": "2026-12-16"
   },
   {
@@ -709,68 +661,6 @@
    ],
    "decided": null,
    "state": "pending",
-   "read": "2026-12-17"
-  },
-  {
-   "key": "bexsero",
-   "num": "EMEA/H/C/002333",
-   "slug": "bexsero",
-   "name": "Bexsero",
-   "kind": "opinion",
-   "date": "2026-11-12",
-   "url": "https://www.ema.europa.eu/en/medicines/human/variation/bexsero",
-   "proc": "0000334463",
-   "change": "extension to the existing indication",
-   "text": [
-    [
-     [
-      "",
-      "Bexsero is indicated for active immunisation of individuals from "
-     ],
-     [
-      "o",
-      "2 months "
-     ],
-     [
-      "n",
-      "6 weeks"
-     ],
-     [
-      "",
-      " of age and older against invasive meningococcal disease caused by Neisseria meningitidis group B. The impact of invasive disease in different age groups as well as the variability of antigen epidemiology for group B strains in different geographical areas should be considered when vaccinating. See section 5.1 for information on protection against specific group B strains. The use of this vaccine should be in accordance with official recommendations."
-     ]
-    ]
-   ],
-   "decided": "2026-12-11",
-   "state": "decided",
-   "read": "2026-12-17"
-  },
-  {
-   "key": "tukysa",
-   "num": "EMEA/H/C/005263",
-   "slug": "tukysa",
-   "name": "Tukysa",
-   "kind": "opinion",
-   "date": "2026-10-15",
-   "url": "https://www.ema.europa.eu/en/medicines/human/variation/tukysa",
-   "proc": null,
-   "change": "new indication",
-   "text": [
-    [
-     [
-      "",
-      "HER2-positive breast cancer"
-     ]
-    ],
-    [
-     [
-      "",
-      "Tukysa is indicated in combination with trastuzumab and pertuzumab for the maintenance treatment of adult patients with unresectable or metastatic HER2-positive breast cancer following first-line chemotherapy."
-     ]
-    ]
-   ],
-   "decided": null,
-   "state": "unknown",
    "read": "2026-12-17"
   },
   {
@@ -1068,12 +958,19 @@
    "kind": "withdrawn",
    "date": "2026-09-01",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/kalydeco",
-   "proc": null,
+   "proc": "0000343903",
    "change": null,
-   "text": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied to extend the use of Kalydeco to children aged 1 year and older with cystic fibrosis who have at least one non-class I mutation in the CFTR gene, in combination with ivacaftor/ tezacaftor/elexacaftor."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "withdrawn",
-   "read": null
+   "read": "2026-12-18"
   },
   {
    "key": "kaftrio",
@@ -1083,12 +980,19 @@
    "kind": "withdrawn",
    "date": "2026-09-01",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/kaftrio",
-   "proc": null,
+   "proc": "0000343848",
    "change": null,
-   "text": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied to extend the use of Kaftrio in combination with ivacaftor to children aged 1 year and older with cystic fibrosis who have at least one non-class I mutation in the CFTR gene, together with a new dosage strength for the granule formulation."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "withdrawn",
-   "read": null
+   "read": "2026-12-18"
   },
   {
    "key": "trodelvy",
