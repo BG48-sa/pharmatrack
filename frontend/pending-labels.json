@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-18",
- "checkedAt": "2026-12-18T18:26:10Z",
+ "checkedAt": "2026-12-18T22:27:10Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -11,10 +11,10 @@
   "ecDecisionDays": 120
  },
  "summary": {
-  "total": 133,
-  "unresolved": 42,
+  "total": 134,
+  "unresolved": 43,
   "byStatus": {
-   "AWAITING_USPI": 18,
+   "AWAITING_USPI": 19,
    "AWAITING_EC_DECISION": 18,
    "AWAITING_SMPC": 6,
    "LABEL_AVAILABLE": 0,
@@ -23,11 +23,11 @@
   "alerts": 7,
   "transitions": [
    {
-    "id": "EMA:EMEA/H/C/006627",
-    "drug": "Yuviwel",
-    "from": "AWAITING_EC_DECISION",
-    "to": "AWAITING_SMPC",
-    "note": "authorised 2026-12-09 (EU Union Register)"
+    "id": "FDA:nylaspeg",
+    "drug": "Nylaspeg",
+    "from": null,
+    "to": "AWAITING_USPI",
+    "note": "new"
    }
   ],
   "closed": [],
@@ -85,6 +85,31 @@
   }
  ],
  "entries": [
+  {
+   "id": "FDA:nylaspeg",
+   "jurisdiction": "FDA",
+   "drug": "Nylaspeg",
+   "inn": "pegfilgrastim",
+   "applicationNumber": "BLA761518",
+   "approvalDate": "2026-12-15",
+   "sources": [
+    "drugsfda"
+   ],
+   "summary": null,
+   "sponsor": "Qilu Pharmaceutical Co., Ltd.",
+   "biosimilar": null,
+   "status": "AWAITING_USPI",
+   "firstSeen": "2026-12-18",
+   "statusSince": "2026-12-18",
+   "history": [
+    {
+     "date": "2026-12-18",
+     "status": "AWAITING_USPI",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-18"
+  },
   {
    "id": "FDA:kindosys",
    "jurisdiction": "FDA",
