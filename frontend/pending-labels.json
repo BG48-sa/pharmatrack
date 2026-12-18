@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-18",
- "checkedAt": "2026-12-18T10:04:24Z",
+ "checkedAt": "2026-12-18T15:21:57Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -20,7 +20,7 @@
    "LABEL_AVAILABLE": 0,
    "LABEL_VERIFIED": 91
   },
-  "alerts": 6,
+  "alerts": 7,
   "transitions": [],
   "closed": [],
   "retracted": []
@@ -39,6 +39,13 @@
    "jurisdiction": "FDA",
    "status": "AWAITING_USPI",
    "message": "no US prescribing information at openFDA or DailyMed 63 days after approval"
+  },
+  {
+   "id": "FDA:bixlenvo",
+   "drug": "Bixlenvo",
+   "jurisdiction": "FDA",
+   "status": "LABEL_VERIFIED",
+   "message": "label record found at openFDA but failed validation: applicationMatch — verified label kept (set ID 072a3c7e-33fb-4a87-ba21-3d8dad3f5c48, version 1 of 2026-08-27)"
   },
   {
    "id": "FDA:tauklarify",
@@ -229,12 +236,12 @@
    ],
    "lastChecked": "2026-12-18",
    "checks": {
-    "applicationMatch": true,
+    "applicationMatch": null,
     "nameMatch": true,
     "nameBasis": "brand",
     "indicationsPresent": true,
-    "prescription": true,
-    "harmonised": true
+    "prescription": null,
+    "harmonised": false
    },
    "label": {
     "setId": "619b658a-c202-48d7-9b4c-0c0891e52cca",
@@ -245,12 +252,13 @@
     "retrieved": "2026-12-08",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=619b658a-c202-48d7-9b4c-0c0891e52cca",
     "source": "openFDA drug label (US Prescribing Information)",
-    "usBrand": "Velexbru",
-    "usGeneric": "TIRABRUTINIB",
-    "applicationNumber": "NDA219758",
-    "harmonised": true,
+    "usBrand": null,
+    "usGeneric": null,
+    "applicationNumber": null,
+    "harmonised": false,
     "sha256": "ba2f29deb8556986fd8c784bf27c990cd8d550d7603e46d4b1c345ae78d5b28a",
-    "indications": "1 INDICATIONS AND USAGE VELEXBRU is a kinase inhibitor indicated for the treatment of adult patients with primary central nervous system lymphoma (PCNSL) who have received at least 1 prior line of therapy, including a high-dose methotrexate-based regimen. This indication is approved under accelerated approval based on response rate and durability of response [see Clinical Studies ( 14.1 )] . Continued approval for this indication may be contingent upon verification and description of clinical benefit in a confirmatory trial. VELEXBRU is a kinase inhibitor indicated for the treatment of adult patients with primary central nervous system lymphoma (PCNSL) who have received at least 1 prior line of therapy, including a high-dose methotrexate-based regimen. ( 1 ) This indication is approved under accelerated approval based on response rate and durability of response. Continued approval for this indication may be contingent upon verification and description of clinical benefit in a confirmatory trial."
+    "indications": "1 INDICATIONS AND USAGE VELEXBRU is a kinase inhibitor indicated for the treatment of adult patients with primary central nervous system lymphoma (PCNSL) who have received at least 1 prior line of therapy, including a high-dose methotrexate-based regimen. This indication is approved under accelerated approval based on response rate and durability of response [see Clinical Studies ( 14.1 )] . Continued approval for this indication may be contingent upon verification and description of clinical benefit in a confirmatory trial. VELEXBRU is a kinase inhibitor indicated for the treatment of adult patients with primary central nervous system lymphoma (PCNSL) who have received at least 1 prior line of therapy, including a high-dose methotrexate-based regimen. ( 1 ) This indication is approved under accelerated approval based on response rate and durability of response. Continued approval for this indication may be contingent upon verification and description of clinical benefit in a confirmatory trial.",
+    "note": "label found in the SPL product data; openFDA has not yet linked it to the application number"
    }
   },
   {
@@ -2308,7 +2316,19 @@
     "harmonised": true,
     "sha256": "39d46f0c0afbdc606ae0d36a1755b7678f833ba2f6b3891ade83d082b4f763f8",
     "indications": "1 INDICATIONS AND USAGE BIXLENVO is indicated as a complete regimen for the treatment of human immunodeficiency virus type 1 (HIV-1) infection in adults to replace the current antiretroviral regimen in those who are virologically suppressed (HIV-1 RNA less than 50 copies per mL) on a stable antiretroviral regimen with no known or suspected resistance to the individual components of BIXLENVO [see Clinical Studies (14) ] . BIXLENVO, a two-drug combination of bictegravir (BIC), a human immunodeficiency virus type 1 (HIV-1) integrase strand transfer inhibitor (INSTI), and lenacapavir (LEN), an HIV-1 capsid inhibitor, is indicated as a complete regimen for the treatment of HIV-1 in adults to replace the current antiretroviral regimen in those who are virologically suppressed (HIV-1 RNA less than 50 copies per mL) on a stable antiretroviral regimen with no known or suspected resistance to the individual components of BIXLENVO."
-   }
+   },
+   "rejectedCandidate": {
+    "setId": "b2a3ef0e-3ded-45d7-9ba6-f33c4d372dc1",
+    "effective": "2026-09-29",
+    "version": "2",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b2a3ef0e-3ded-45d7-9ba6-f33c4d372dc1",
+    "failed": [
+     "applicationMatch"
+    ],
+    "firstSeen": "2026-12-18",
+    "lastSeen": "2026-12-18"
+   },
+   "alert": "label record found at openFDA but failed validation: applicationMatch — verified label kept (set ID 072a3c7e-33fb-4a87-ba21-3d8dad3f5c48, version 1 of 2026-08-27)"
   },
   {
    "id": "FDA:rasonque",
@@ -2776,9 +2796,9 @@
    },
    "label": {
     "setId": "ecfa41cc-c8c8-419b-8da3-ee5b819398c2",
-    "splId": "cd3c5560-ab25-4e15-9432-f2c8110f82e9",
-    "effective": "2026-07-31",
-    "version": "1",
+    "splId": "a92438c5-828b-418a-aec3-51adf94ca8a0",
+    "effective": "2026-10-16",
+    "version": "2",
     "detected": "2026-10-27",
     "retrieved": "2026-10-27",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ecfa41cc-c8c8-419b-8da3-ee5b819398c2",
@@ -2821,29 +2841,28 @@
    ],
    "lastChecked": "2026-12-18",
    "checks": {
-    "applicationMatch": null,
+    "applicationMatch": true,
     "nameMatch": true,
     "nameBasis": "brand",
     "indicationsPresent": true,
-    "prescription": null,
-    "harmonised": false
+    "prescription": true,
+    "harmonised": true
    },
    "label": {
     "setId": "7f9a3014-b3d4-4943-a83a-92a77d8f947c",
-    "splId": "c397a7ca-1508-46af-ae5b-48956181d281",
-    "effective": "2026-10-29",
-    "version": "3",
+    "splId": "91c0defb-be4f-4614-aa17-01fa912e9974",
+    "effective": "2026-12-10",
+    "version": "4",
     "detected": "2026-10-18",
     "retrieved": "2026-10-18",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f9a3014-b3d4-4943-a83a-92a77d8f947c",
     "source": "openFDA drug label (US Prescribing Information)",
-    "usBrand": null,
-    "usGeneric": null,
-    "applicationNumber": null,
-    "harmonised": false,
+    "usBrand": "LYTENAVA",
+    "usGeneric": "BEVACIZUMAB-VIKG",
+    "applicationNumber": "BLA761320",
+    "harmonised": true,
     "sha256": "35bb693f974085db0805fe1365a3dae2fe1abd075c65b1a148204a67a11b6cb0",
-    "indications": "1 INDICATIONS AND USAGE LYTENAVA is indicated for the treatment of patients with neovascular (wet) age-related macular degeneration (nAMD). LYTENAVA is a vascular endothelial growth factor (VEGF) inhibitor indicated for the treatment of patients with neovascular (wet) age-related macular degeneration (nAMD) ( 1 ).",
-    "note": "label found in the SPL product data; openFDA has not yet linked it to the application number"
+    "indications": "1 INDICATIONS AND USAGE LYTENAVA is indicated for the treatment of patients with neovascular (wet) age-related macular degeneration (nAMD). LYTENAVA is a vascular endothelial growth factor (VEGF) inhibitor indicated for the treatment of patients with neovascular (wet) age-related macular degeneration (nAMD) ( 1 )."
    }
   },
   {
