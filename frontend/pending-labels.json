@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-19",
- "checkedAt": "2026-12-19T16:31:21Z",
+ "checkedAt": "2026-12-19T17:55:05Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -21,29 +21,7 @@
    "LABEL_VERIFIED": 92
   },
   "alerts": 7,
-  "transitions": [
-   {
-    "id": "FDA:glemway",
-    "drug": "Glemway",
-    "from": null,
-    "to": "AWAITING_USPI",
-    "note": "new"
-   },
-   {
-    "id": "FDA:khondaya",
-    "drug": "Khondaya",
-    "from": null,
-    "to": "AWAITING_USPI",
-    "note": "new"
-   },
-   {
-    "id": "FDA:khondaya",
-    "drug": "Khondaya",
-    "from": "AWAITING_USPI",
-    "to": "LABEL_VERIFIED",
-    "note": "USPI verified: set ID b91656b2-3cbd-4b69-a716-80afd2095495, label version 1 of 2026-12-14"
-   }
-  ],
+  "transitions": [],
   "closed": [],
   "retracted": []
  },
@@ -179,7 +157,7 @@
    ],
    "lastChecked": "2026-12-19",
    "checks": {
-    "applicationMatch": null,
+    "applicationMatch": true,
     "nameMatch": true,
     "nameBasis": "brand",
     "indicationsPresent": true,
@@ -5907,13 +5885,5 @@
     "emaNumber": "EMEA/H/C/006498"
    }
   }
- ],
- "warnings": [
-  "EMA HEAD failed for foundayo: HTTP Error 429: Too Many Requests",
-  "EMA HEAD failed for neuzafy: HTTP Error 429: Too Many Requests",
-  "EMA HEAD failed for yuviwel: HTTP Error 429: Too Many Requests",
-  "EMA HEAD failed for lifyorli: HTTP Error 429: Too Many Requests",
-  "EMA HEAD failed for riociguat-accord: HTTP Error 429: Too Many Requests",
-  "EMA HEAD failed for onswik: HTTP Error 429: Too Many Requests"
  ]
 }
