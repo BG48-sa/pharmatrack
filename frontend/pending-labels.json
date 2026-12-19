@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-19",
- "checkedAt": "2026-12-19T09:38:46Z",
+ "checkedAt": "2026-12-19T16:31:21Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -11,17 +11,39 @@
   "ecDecisionDays": 120
  },
  "summary": {
-  "total": 134,
-  "unresolved": 43,
+  "total": 136,
+  "unresolved": 44,
   "byStatus": {
-   "AWAITING_USPI": 19,
+   "AWAITING_USPI": 20,
    "AWAITING_EC_DECISION": 18,
    "AWAITING_SMPC": 6,
    "LABEL_AVAILABLE": 0,
-   "LABEL_VERIFIED": 91
+   "LABEL_VERIFIED": 92
   },
   "alerts": 7,
-  "transitions": [],
+  "transitions": [
+   {
+    "id": "FDA:glemway",
+    "drug": "Glemway",
+    "from": null,
+    "to": "AWAITING_USPI",
+    "note": "new"
+   },
+   {
+    "id": "FDA:khondaya",
+    "drug": "Khondaya",
+    "from": null,
+    "to": "AWAITING_USPI",
+    "note": "new"
+   },
+   {
+    "id": "FDA:khondaya",
+    "drug": "Khondaya",
+    "from": "AWAITING_USPI",
+    "to": "LABEL_VERIFIED",
+    "note": "USPI verified: set ID b91656b2-3cbd-4b69-a716-80afd2095495, label version 1 of 2026-12-14"
+   }
+  ],
   "closed": [],
   "retracted": []
  },
@@ -78,6 +100,31 @@
  ],
  "entries": [
   {
+   "id": "FDA:glemway",
+   "jurisdiction": "FDA",
+   "drug": "Glemway",
+   "inn": "semaglutide and cagrilintide",
+   "applicationNumber": null,
+   "approvalDate": "2026-12-17",
+   "sources": [
+    "novel"
+   ],
+   "summary": "To use in weight reduction and long-term maintenance in adults with obesity or adults with overweight with at least one weight-related comorbid condition, in conjunction with a reduced-calorie diet and increased physical activity",
+   "sponsor": null,
+   "biosimilar": null,
+   "status": "AWAITING_USPI",
+   "firstSeen": "2026-12-19",
+   "statusSince": "2026-12-19",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "status": "AWAITING_USPI",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-19"
+  },
+  {
    "id": "FDA:nylaspeg",
    "jurisdiction": "FDA",
    "drug": "Nylaspeg",
@@ -101,6 +148,60 @@
     }
    ],
    "lastChecked": "2026-12-19"
+  },
+  {
+   "id": "FDA:khondaya",
+   "jurisdiction": "FDA",
+   "drug": "Khondaya",
+   "inn": "ianalumab-bdux",
+   "applicationNumber": "BLA761479",
+   "approvalDate": "2026-12-14",
+   "sources": [
+    "novel"
+   ],
+   "summary": "To treat adults with severe Sjögren’s disease",
+   "sponsor": null,
+   "biosimilar": null,
+   "status": "LABEL_VERIFIED",
+   "firstSeen": "2026-12-19",
+   "statusSince": "2026-12-19",
+   "history": [
+    {
+     "date": "2026-12-19",
+     "status": "AWAITING_USPI",
+     "note": "entered the queue"
+    },
+    {
+     "date": "2026-12-19",
+     "status": "LABEL_VERIFIED",
+     "note": "USPI verified: set ID b91656b2-3cbd-4b69-a716-80afd2095495, label version 1 of 2026-12-14"
+    }
+   ],
+   "lastChecked": "2026-12-19",
+   "checks": {
+    "applicationMatch": null,
+    "nameMatch": true,
+    "nameBasis": "brand",
+    "indicationsPresent": true,
+    "prescription": true,
+    "harmonised": true
+   },
+   "label": {
+    "setId": "b91656b2-3cbd-4b69-a716-80afd2095495",
+    "splId": "b91656b2-3cbd-4b69-a716-80afd2095495",
+    "effective": "2026-12-14",
+    "version": "1",
+    "detected": "2026-12-19",
+    "retrieved": "2026-12-19",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b91656b2-3cbd-4b69-a716-80afd2095495",
+    "source": "openFDA drug label (US Prescribing Information)",
+    "usBrand": "KHONDAYA",
+    "usGeneric": "IANALUMAB-BDUX",
+    "applicationNumber": "BLA761479",
+    "harmonised": true,
+    "sha256": "bacdbc4356ae274420389839642eb557c9ecb894a762c64f975cca736e56ce6e",
+    "indications": "1 INDICATIONS AND USAGE KHONDAYA ® is indicated for the treatment of severe Sjögren's disease in adults. KHONDAYA is a B lymphocyte activating factor receptor antagonist indicated for the treatment of severe Sjögren's disease in adults. ( 1 )"
+   }
   },
   {
    "id": "FDA:kindosys",
@@ -5806,5 +5907,13 @@
     "emaNumber": "EMEA/H/C/006498"
    }
   }
+ ],
+ "warnings": [
+  "EMA HEAD failed for foundayo: HTTP Error 429: Too Many Requests",
+  "EMA HEAD failed for neuzafy: HTTP Error 429: Too Many Requests",
+  "EMA HEAD failed for yuviwel: HTTP Error 429: Too Many Requests",
+  "EMA HEAD failed for lifyorli: HTTP Error 429: Too Many Requests",
+  "EMA HEAD failed for riociguat-accord: HTTP Error 429: Too Many Requests",
+  "EMA HEAD failed for onswik: HTTP Error 429: Too Many Requests"
  ]
 }
