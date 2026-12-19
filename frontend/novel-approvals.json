@@ -1,11 +1,18 @@
 {
   "2026": [
     {
+      "no": 60,
+      "brandName": "Glemway",
+      "genericName": "semaglutide and cagrilintide",
+      "approvalDate": "2026-12-17",
+      "indication": "To use in weight reduction and long-term maintenance in adults with obesity or adults with overweight with at least one weight-related comorbid condition, in conjunction with a reduced-calorie diet and increased physical activity"
+    },
+    {
       "no": 59,
-      "brandName": "Kindosys",
-      "genericName": "sodium dichloroacetate",
-      "approvalDate": "2026-12-11",
-      "indication": "To treat primary pyruvate dehydrogenase complex deficiency (PDCD)"
+      "brandName": "Khondaya",
+      "genericName": "ianalumab-bdux",
+      "approvalDate": "2026-12-14",
+      "indication": "To treat adults with severe Sjögren’s disease"
     },
     {
       "no": 58,
