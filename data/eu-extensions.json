@@ -1,0 +1,1103 @@
+{
+ "generated": "2026-12-19",
+ "items": [
+  {
+   "key": "sunlenca-0",
+   "num": "EMEA/H/C/005638",
+   "slug": "sunlenca",
+   "name": "Sunlenca",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/sunlenca-0",
+   "proc": "0000370106",
+   "change": "new indication for Sunlenca film-coated tablets",
+   "text": [
+    [
+     [
+      "n",
+      "Treatment of HIV-1 in adults with multidrug resistant HIV-1"
+     ]
+    ],
+    [
+     [
+      "",
+      "Sunlenca tablet, in combination with other antiretroviral(s), is indicated for the treatment of adults with multidrug resistant HIV‑1 infection for whom it is otherwise not possible to construct a suppressive anti‑viral regimen, for oral loading prior to administration of long-acting lenacapavir injection (see sections 4.2 and 5.1)."
+     ]
+    ],
+    [
+     [
+      "n",
+      "Oral loading for initiation of antiretroviral agents"
+     ]
+    ],
+    [
+     [
+      "n",
+      "Sunlenca tablet is indicated in adults for oral loading for antiretroviral agents that require oral lenacapavir as a component of their initiation regimen for the treatment of HIV-1 (see section 4.2)."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "sogroya-0",
+   "num": "EMEA/H/C/005030",
+   "slug": "sogroya",
+   "name": "Sogroya",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/sogroya-0",
+   "proc": "0000350795",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Sogroya is indicated for treatment of growth failure in children and adolescents in the following indication:"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "Turner Syndrome (TS)"
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "keytruda-3",
+   "num": "EMEA/H/C/003820",
+   "slug": "keytruda",
+   "name": "Keytruda",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/keytruda-3",
+   "proc": null,
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Keytruda, in combination with chemotherapy with or without radiation, is indicated for the adjuvant treatment of dMMR endometrial cancer in adults who are at high risk of recurrence (for selection criteria, see section 5.1)."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "gazyvaro-1",
+   "num": "EMEA/H/C/002799",
+   "slug": "gazyvaro",
+   "name": "Gazyvaro",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/gazyvaro-1",
+   "proc": "0000350995",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Gazyvaro is indicated for the treatment of adult patients with primary membranous nephropathy (pMN) with moderate to high risk of progressive loss of kidney function (see section 5.1)."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "fintepla-0",
+   "num": "EMEA/H/C/003933",
+   "slug": "fintepla",
+   "name": "Fintepla",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/fintepla-0",
+   "proc": "0000350597",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Fintepla is indicated for the treatment of seizures associated with:"
+     ]
+    ],
+    [
+     [
+      "",
+      "- Dravet syndrome (DS) and Lennox-Gastaut syndrome (LGS) for patients 2 years of age and older"
+     ]
+    ],
+    [
+     [
+      "n",
+      "- cyclin-dependant kinase-like 5 (CDKL5) deficiency disorder (CDD) for patients 1 year of age and older"
+     ]
+    ],
+    [
+     [
+      "",
+      "as "
+     ],
+     [
+      "o",
+      "an add-on "
+     ],
+     [
+      "n",
+      "adjunctive"
+     ],
+     [
+      "",
+      " therapy "
+     ],
+     [
+      "n",
+      "in patients inadequately controlled with "
+     ],
+     [
+      "o",
+      "to other"
+     ],
+     [
+      "",
+      " anti-"
+     ],
+     [
+      "o",
+      "epileptic"
+     ],
+     [
+      "n",
+      "seizure"
+     ],
+     [
+      "",
+      " medicines."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "fintepla",
+   "num": "EMEA/H/C/003933",
+   "slug": "fintepla",
+   "name": "Fintepla",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/fintepla",
+   "proc": "0000350494",
+   "change": "extension to an existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Fintepla is indicated for the treatment of seizures associated with:"
+     ]
+    ],
+    [
+     [
+      "",
+      "- Dravet syndrome (DS) "
+     ],
+     [
+      "n",
+      "for patients 1 year of age and older"
+     ]
+    ],
+    [
+     [
+      "",
+      "- "
+     ],
+     [
+      "o",
+      "and"
+     ],
+     [
+      "",
+      " Lennox Gastaut syndrome for patients 2 years of age and older.as an add-on therapy to other anti-epileptic medicines"
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "fetcroja",
+   "num": "EMEA/H/C/004829",
+   "slug": "fetcroja",
+   "name": "Fetcroja",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/fetcroja",
+   "proc": "0000347573",
+   "change": "extension to the existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Fetcroja is indicated for the treatment of infections due to aerobic Gram-negative organisms in adult"
+     ],
+     [
+      "o",
+      "s "
+     ],
+     [
+      "n",
+      "and paediatric patients from birth,"
+     ],
+     [
+      "",
+      " with limited treatment options (see sections 4.2, 4.4 and 5.1)."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "eliquis",
+   "num": "EMEA/H/C/002148",
+   "slug": "eliquis",
+   "name": "Eliquis",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/eliquis",
+   "proc": "0000327005",
+   "change": "extension to an existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Adults"
+     ]
+    ],
+    [
+     [
+      "",
+      "Prevention of venous thromboembolic events (VTE) in adult patients who have undergone elective hip or knee replacement surgery."
+     ]
+    ],
+    [
+     [
+      "",
+      "Prevention of stroke and systemic embolism in adult patients with non‑valvular atrial fibrillation (NVAF), with one or more risk factors, such as prior stroke or transient ischaemic attack (TIA); age ≥75years; hypertension; diabetes mellitus; symptomatic heart failure (NYHA Class ≥II)."
+     ]
+    ],
+    [
+     [
+      "",
+      "Treatment of deep vein thrombosis (DVT) and pulmonary embolism (PE), and prevention of recurrent DVT and PE in adults (see section 4.4 for haemodynamically unstable PE patients)."
+     ]
+    ],
+    [
+     [
+      "",
+      "Paediatric population"
+     ]
+    ],
+    [
+     [
+      "",
+      "Treatment of venous thromboembolism (VTE) and prevention of recurrent VTE in paediatric patients from "
+     ],
+     [
+      "o",
+      "28 days "
+     ],
+     [
+      "n",
+      "birth"
+     ],
+     [
+      "",
+      " to less than 18 years of age."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "aqneursa",
+   "num": "EMEA/H/C/006327",
+   "slug": "aqneursa",
+   "name": "Aqneursa",
+   "kind": "opinion",
+   "date": "2026-12-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/aqneursa",
+   "proc": "0000354947",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Ataxia-telangiectasia (A-T)"
+     ]
+    ],
+    [
+     [
+      "",
+      "Aqneursa is indicated for the treatment of neurological manifestations of ataxia-telangiectasia (A-T) in adults and children aged 6 years and older and weighing at least 20 kg."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "verquvo",
+   "num": "EMEA/H/C/005319",
+   "slug": "verquvo",
+   "name": "Verquvo",
+   "kind": "withdrawn",
+   "date": "2026-11-26",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/verquvo",
+   "proc": "0000368537",
+   "change": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied to remove the requirement for people to have recently received intravenous treatment for worsening symptoms of heart failure before receiving Verquvo."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "withdrawn",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "welireg",
+   "num": "EMEA/H/C/005636",
+   "slug": "welireg",
+   "name": "Welireg",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/welireg",
+   "proc": "0000326853",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Welireg, in combination with lenvatinib, is indicated for the treatment of adult patients with advanced clear cell renal cell carcinoma that progressed following prior therapy that included a PD‑(L)1 inhibitor."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "steglatro",
+   "num": "EMEA/H/C/004315",
+   "slug": "steglatro",
+   "name": "Steglatro",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/steglatro",
+   "proc": "0000335920",
+   "change": "extension to an existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Steglatro is indicated for the treatment of adults "
+     ],
+     [
+      "n",
+      "and children aged 10 years and above"
+     ],
+     [
+      "",
+      " with insufficiently controlled type 2 diabetes mellitus as an adjunct to diet and exercise:"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "as monotherapy when metformin is considered inappropriate due to intolerance or contraindications"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "in addition to other medicinal products for the treatment of diabetes."
+     ]
+    ],
+    [
+     [
+      "",
+      "For study results with respect to combinations of therapies, effects on glycaemic control, cardiovascular events, and the populations studied, see sections 4.4, 4.5, and 5.1."
+     ]
+    ]
+   ],
+   "decided": "2026-12-11",
+   "state": "decided",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "isturisa",
+   "num": "EMEA/H/C/004821",
+   "slug": "isturisa",
+   "name": "Isturisa",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/isturisa",
+   "proc": "0000315678",
+   "change": "extension to the existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Isturisa is indicated for the treatment of endogenous Cushing’s syndrome in adults"
+     ],
+     [
+      "n",
+      ", adolescents and children aged ≥6 years with a body weight ≥30 kg"
+     ],
+     [
+      "",
+      "."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "gazyvaro-0",
+   "num": "EMEA/H/C/002799",
+   "slug": "gazyvaro",
+   "name": "Gazyvaro",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/gazyvaro-0",
+   "proc": "0000327013",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Gazyvaro is indicated as an add-on therapy for the treatment of adult patients with moderate to severe, active, autoantibody-positive systemic lupus erythematosus (SLE) despite standard therapy."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "enflonsia",
+   "num": "EMEA/H/C/006497",
+   "slug": "enflonsia",
+   "name": "Enflonsia",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/enflonsia",
+   "proc": "0000358149",
+   "change": "extension to the existing indication",
+   "text": [
+    [
+     [
+      "",
+      "Enflonsia is indicated for the prevention of respiratory syncytial virus (RSV) lower respiratory tract disease in:"
+     ]
+    ],
+    [
+     [
+      "",
+      "- "
+     ],
+     [
+      "o",
+      "n"
+     ],
+     [
+      "n",
+      "N"
+     ],
+     [
+      "",
+      "eonates and infants during their first RSV season."
+     ]
+    ],
+    [
+     [
+      "n",
+      "- Children up to 24 months of age who remain vulnerable to severe RSV disease through their second RSV season (see section 5.1)."
+     ]
+    ],
+    [
+     [
+      "",
+      "Enflonsia should be used in accordance with official recommendations."
+     ]
+    ]
+   ],
+   "decided": "2026-12-09",
+   "state": "decided",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "dovato",
+   "num": "EMEA/H/C/004909",
+   "slug": "dovato",
+   "name": "Dovato",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/dovato",
+   "proc": "0000335457",
+   "change": "new indication associated with new Dovato 5 mg / 30 mg dispersible tablets",
+   "text": [
+    [
+     [
+      "",
+      "Dovato is indicated for the treatment of Human Immunodeficiency Virus type 1 (HIV-1) infection in children at least 3 months of age, weighing at least 6 kg to less than 25 kg, with no known or suspected resistance to the integrase inhibitor class, or lamivudine (see section 5.1)."
+     ]
+    ],
+    [
+     [
+      "",
+      "The CHMP also adopted an extension to the existing indication for Dovato 50 mg / 300 mg film-coated tablets, as follows:"
+     ]
+    ],
+    [
+     [
+      "",
+      "Dovato is indicated for the treatment of Human Immunodeficiency Virus type 1 (HIV-1) infection in adults, "
+     ],
+     [
+      "o",
+      "and"
+     ],
+     [
+      "",
+      " adolescents "
+     ],
+     [
+      "n",
+      "and children "
+     ],
+     [
+      "o",
+      "above 12 years of age"
+     ],
+     [
+      "",
+      " weighing at least "
+     ],
+     [
+      "n",
+      "20"
+     ],
+     [
+      "o",
+      "40"
+     ],
+     [
+      "",
+      " kg, with no known or suspected resistance to the integrase inhibitor class, or lamivudine (see section 5.1)."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "cosentyx",
+   "num": "EMEA/H/C/003729",
+   "slug": "cosentyx",
+   "name": "Cosentyx",
+   "kind": "opinion",
+   "date": "2026-11-12",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/cosentyx",
+   "proc": "0000340032",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Adolescent hidradenitis suppurativa (HS)"
+     ]
+    ],
+    [
+     [
+      "",
+      "Cosentyx is indicated for the treatment of active moderate to severe hidradenitis suppurativa (acne inversa) in adolescents 12 years and older with an inadequate response to conventional systemic HS therapy (see section 5.1)."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-17"
+  },
+  {
+   "key": "talvey",
+   "num": "EMEA/H/C/005864",
+   "slug": "talvey",
+   "name": "Talvey",
+   "kind": "opinion",
+   "date": "2026-10-15",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/talvey",
+   "proc": "0000339914",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Talvey is indicated:"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "n",
+      "in combination with daratumumab and pomalidomide or in combination with daratumumab, for the treatment of adult patients with relapsed or refractory multiple myeloma, who have received at least one prior therapy."
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "as monotherapy for the treatment of adult patients with relapsed and refractory multiple myeloma, who have received at least 3 prior therapies, including an immunomodulatory agent, a proteasome inhibitor, and an anti CD38 antibody and have demonstrated disease progression on the last therapy."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "pending",
+   "read": "2026-12-17"
+  },
+  {
+   "key": "pandemic-influenza-vaccine-h5n1-astrazeneca-previously-pandemic-influenza-vaccine-h5n1-medimmune",
+   "num": "EMEA/H/C/003963",
+   "slug": "pandemic-influenza-vaccine-h5n1-astrazeneca",
+   "name": "Pandemic influenza vaccine H5N1 AstraZeneca (previously Pandemic influenza vaccine H5N1 Medimmune)",
+   "kind": "opinion",
+   "date": "2026-10-15",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/pandemic-influenza-vaccine-h5n1-astrazeneca-previously-pandemic-influenza-vaccine-h5n1-medimmune",
+   "proc": "0000321324",
+   "change": "extension to the existing indication",
+   "text": [
+    [
+     [
+      "n",
+      "Pandemic influenza vaccine H5N1 AstraZeneca is indicated for active immunisation against "
+     ],
+     [
+      "o",
+      "Prophylaxis of"
+     ],
+     [
+      "",
+      " influenza in an officially declared pandemic situation"
+     ],
+     [
+      "o",
+      " in children and adolescents from 12 months to less than 18 years of age"
+     ],
+     [
+      "",
+      "."
+     ]
+    ],
+    [
+     [
+      "",
+      "Pandemic influenza vaccine H5N1 AstraZeneca should be used in accordance with official "
+     ],
+     [
+      "o",
+      "guidance "
+     ],
+     [
+      "n",
+      "recommendations"
+     ],
+     [
+      "",
+      "."
+     ]
+    ]
+   ],
+   "decided": "2026-11-12",
+   "state": "decided",
+   "read": "2026-12-17"
+  },
+  {
+   "key": "ibrance",
+   "num": "EMEA/H/C/003853",
+   "slug": "ibrance",
+   "name": "Ibrance",
+   "kind": "withdrawn",
+   "date": "2026-10-15",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/ibrance",
+   "proc": "0000316536",
+   "change": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied to extend the use of Ibrance to the maintenance treatment of adults with HR-positive, HER2-positive locally advanced or metastatic breast cancer. Ibrance was intended to be used in combination with medicines that block HER2 and endocrine (hormonal) therapies following an initial treatment to bring the cancer under control (induction treatment)."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "withdrawn",
+   "read": "2026-12-17"
+  },
+  {
+   "key": "sogroya",
+   "num": "EMEA/H/C/005030",
+   "slug": "sogroya",
+   "name": "Sogroya",
+   "kind": "opinion",
+   "date": "2026-09-17",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/sogroya",
+   "proc": "0000264734",
+   "change": "new indications",
+   "text": [
+    [
+     [
+      "",
+      "Paediatric patients"
+     ]
+    ],
+    [
+     [
+      "",
+      "Sogroya is indicated for treatment of growth failure in children and adolescents in the following indications:"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "Growth disturbance (current height SDS < -2.5 and parental adjusted height SDS < -1) in short children born small for gestational age (SGA), with a birth weight and/or length below -2 SD, who failed to show catch-up growth (HV SDS < 0 during the last year) by 4 years of age or later,"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "Noonan syndrome (NS),"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "Children with idiopathic short stature with persistent growth disturbance (current height SDS < -2.5, HV SDS < 0 during the last year and parental adjusted height SDS < -1)."
+     ]
+    ]
+   ],
+   "decided": "2026-11-04",
+   "state": "done",
+   "read": "2026-12-17"
+  },
+  {
+   "key": "pradaxa",
+   "num": "EMEA/H/C/000829",
+   "slug": "pradaxa",
+   "name": "Pradaxa",
+   "kind": "opinion",
+   "date": "2026-09-17",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/pradaxa",
+   "proc": "0000347421",
+   "change": null,
+   "text": null,
+   "decided": "2026-10-16",
+   "state": "done",
+   "read": "2026-12-17"
+  },
+  {
+   "key": "keytruda-2",
+   "num": "EMEA/H/C/003820",
+   "slug": "keytruda",
+   "name": "Keytruda",
+   "kind": "opinion",
+   "date": "2026-09-17",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/keytruda-2",
+   "proc": "0000336194",
+   "change": "change to an existing indication",
+   "text": [
+    [
+     [
+      "",
+      "KEYTRUDA, in combination with enfortumab vedotin, as neoadjuvant treatment and then continued after radical cystectomy as adjuvant treatment, is indicated for the treatment of adults with resectable muscle invasive bladder cancer (MIBC) who are ineligible for cisplatin-containing chemotherapy."
+     ]
+    ]
+   ],
+   "decided": "2026-10-16",
+   "state": "done",
+   "read": "2026-12-17"
+  },
+  {
+   "key": "enhertu-0",
+   "num": "EMEA/H/C/005124",
+   "slug": "enhertu",
+   "name": "Enhertu",
+   "kind": "opinion",
+   "date": "2026-09-17",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/enhertu-0",
+   "proc": "0000326482",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Early breast cancer"
+     ]
+    ],
+    [
+     [
+      "",
+      "Enhertu as monotherapy is indicated for the adjuvant treatment of adult patients with resected HER2-positive breast cancer who have residual invasive disease after neoadjuvant taxane-based and HER2-targeted treatment (for biomarker-based patient selection, see section 4.2)."
+     ]
+    ]
+   ],
+   "decided": "2026-10-23",
+   "state": "decided",
+   "read": "2026-12-17"
+  },
+  {
+   "key": "truqap",
+   "num": "EMEA/H/C/006017",
+   "slug": "truqap",
+   "name": "Truqap",
+   "kind": "withdrawn",
+   "date": "2026-09-16",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/truqap",
+   "proc": "0000293735",
+   "change": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied for an extension of indication to add the treatment of newly diagnosed PTEN-deficient prostate cancer that responds to hormone treatment and is metastatic. It was to be used in combination with abiraterone, prednisolone or prednisone, as well as background hormonal therapy."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "withdrawn",
+   "read": "2026-12-16"
+  },
+  {
+   "key": "alhemo",
+   "num": "EMEA/H/C/005938",
+   "slug": "alhemo",
+   "name": "Alhemo",
+   "kind": "withdrawn",
+   "date": "2026-09-10",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/alhemo",
+   "proc": "0000335954",
+   "change": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied to extend the use of Alhemo to prevent bleeding episodes in children below 12 years of age with haemophilia A or haemophilia B, with or without factor VIII or IX inhibitors."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "withdrawn",
+   "read": "2026-12-17"
+  },
+  {
+   "key": "kalydeco",
+   "num": "EMEA/H/C/002494",
+   "slug": "kalydeco",
+   "name": "Kalydeco",
+   "kind": "withdrawn",
+   "date": "2026-09-01",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/kalydeco",
+   "proc": "0000343903",
+   "change": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied to extend the use of Kalydeco to children aged 1 year and older with cystic fibrosis who have at least one non-class I mutation in the CFTR gene, in combination with ivacaftor/ tezacaftor/elexacaftor."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "withdrawn",
+   "read": "2026-12-18"
+  },
+  {
+   "key": "kaftrio",
+   "num": "EMEA/H/C/005269",
+   "slug": "kaftrio",
+   "name": "Kaftrio",
+   "kind": "withdrawn",
+   "date": "2026-09-01",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/kaftrio",
+   "proc": "0000343848",
+   "change": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied to extend the use of Kaftrio in combination with ivacaftor to children aged 1 year and older with cystic fibrosis who have at least one non-class I mutation in the CFTR gene, together with a new dosage strength for the granule formulation."
+     ]
+    ]
+   ],
+   "decided": null,
+   "state": "withdrawn",
+   "read": "2026-12-18"
+  },
+  {
+   "key": "trodelvy",
+   "num": "EMEA/H/C/005182",
+   "slug": "trodelvy",
+   "name": "Trodelvy",
+   "kind": "opinion",
+   "date": "2026-07-23",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/trodelvy",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "riltrava-aerosphere",
+   "num": "EMEA/H/C/005311",
+   "slug": "riltrava-aerosphere",
+   "name": "Riltrava Aerosphere",
+   "kind": "opinion",
+   "date": "2026-07-23",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/riltrava-aerosphere",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "unknown",
+   "read": null
+  },
+  {
+   "key": "imfinzi",
+   "num": "EMEA/H/C/004771",
+   "slug": "imfinzi",
+   "name": "Imfinzi",
+   "kind": "withdrawn",
+   "date": "2026-06-24",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/imfinzi",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  },
+  {
+   "key": "dupixent",
+   "num": "EMEA/H/C/004390",
+   "slug": "dupixent",
+   "name": "Dupixent",
+   "kind": "withdrawn",
+   "date": "2026-06-24",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/dupixent",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  },
+  {
+   "key": "duoresp-spiromax",
+   "num": "EMEA/H/C/002348",
+   "slug": "duoresp-spiromax",
+   "name": "DuoResp Spiromax",
+   "kind": "withdrawn",
+   "date": "2026-04-27",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/duoresp-spiromax",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  },
+  {
+   "key": "biresp-spiromax",
+   "num": "EMEA/H/C/003890",
+   "slug": "biresp-spiromax",
+   "name": "BiResp Spiromax",
+   "kind": "withdrawn",
+   "date": "2026-04-27",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/biresp-spiromax",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  },
+  {
+   "key": "pluvicto",
+   "num": "EMEA/H/C/005483",
+   "slug": "pluvicto",
+   "name": "Pluvicto",
+   "kind": "withdrawn",
+   "date": "2026-04-23",
+   "url": "https://www.ema.europa.eu/en/medicines/human/variation/pluvicto",
+   "proc": null,
+   "change": null,
+   "text": null,
+   "decided": null,
+   "state": "withdrawn",
+   "read": null
+  }
+ ]
+}
