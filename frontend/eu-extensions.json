@@ -1002,12 +1002,29 @@
    "kind": "opinion",
    "date": "2026-07-23",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/trodelvy",
-   "proc": null,
-   "change": null,
-   "text": null,
-   "decided": null,
-   "state": "unknown",
-   "read": null
+   "proc": "0000320818",
+   "change": "new indication",
+   "text": [
+    [
+     [
+      "",
+      "Trodelvy is indicated:"
+     ]
+    ],
+    [
+     [
+      "",
+      "• "
+     ],
+     [
+      "",
+      "in combination with pembrolizumab, for the treatment of adult patients with unresectable locally advanced or metastatic triple-negative breast cancer (TNBC) who have not received prior systemic therapy for metastatic disease and whose tumours express PD-L1 with a combined positive score (CPS) ≥ 10 (see sections 4.2 and 5.1)."
+     ]
+    ]
+   ],
+   "decided": "2026-08-21",
+   "state": "done",
+   "read": "2026-12-19"
   },
   {
    "key": "riltrava-aerosphere",
@@ -1017,12 +1034,12 @@
    "kind": "opinion",
    "date": "2026-07-23",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/riltrava-aerosphere",
-   "proc": null,
+   "proc": "0000287672",
    "change": null,
    "text": null,
-   "decided": null,
-   "state": "unknown",
-   "read": null
+   "decided": "2026-09-18",
+   "state": "done",
+   "read": "2026-12-19"
   },
   {
    "key": "imfinzi",
@@ -1032,12 +1049,19 @@
    "kind": "withdrawn",
    "date": "2026-06-24",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/imfinzi",
-   "proc": null,
+   "proc": "0000289524",
    "change": null,
-   "text": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied for an extension of indication to add the treatment of high-risk non-muscle invasive bladder cancer (NMIBC), where the cancer has not spread into the muscle layer but is at high risk of coming back or spreading beyond the inner lining. It was to be used with Bacillus Calmette-Guérin (BCG; a standard bladder cancer treatment that stimulates the immune system) in patients who had not received BCG before."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "withdrawn",
-   "read": null
+   "read": "2026-12-19"
   },
   {
    "key": "dupixent",
@@ -1047,12 +1071,19 @@
    "kind": "withdrawn",
    "date": "2026-06-24",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/dupixent",
-   "proc": null,
+   "proc": "0000248778",
    "change": null,
-   "text": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied for an extension of indication to add the treatment of bullous pemphigoid in adults. During the procedure, the company amended the indication to the treatment of moderate to severe bullous pemphigoid in adults."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "withdrawn",
-   "read": null
+   "read": "2026-12-19"
   },
   {
    "key": "duoresp-spiromax",
@@ -1064,10 +1095,17 @@
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/duoresp-spiromax",
    "proc": null,
    "change": null,
-   "text": null,
+   "text": [
+    [
+     [
+      "",
+      "Currently DuoResp Spiromax is authorised in asthma for maintenance use and as reliever when needed in combination with maintenance treatment. The company applied for an extension of indication so it can also be used for relieving symptoms of mild asthma when needed, with no need for maintenance treatment (reliever-only treatment)."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "withdrawn",
-   "read": null
+   "read": "2026-12-19"
   },
   {
    "key": "biresp-spiromax",
@@ -1079,10 +1117,17 @@
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/biresp-spiromax",
    "proc": null,
    "change": null,
-   "text": null,
+   "text": [
+    [
+     [
+      "",
+      "Currently BiResp Spiromax is authorised in asthma for maintenance use and as reliever when needed in combination with maintenance treatment. The company applied for an extension of indication so it can also be used for relieving symptoms of mild asthma when needed, with no need for maintenance treatment (reliever-only treatment)."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "withdrawn",
-   "read": null
+   "read": "2026-12-19"
   },
   {
    "key": "pluvicto",
@@ -1092,12 +1137,19 @@
    "kind": "withdrawn",
    "date": "2026-04-23",
    "url": "https://www.ema.europa.eu/en/medicines/human/variation/pluvicto",
-   "proc": null,
+   "proc": "0000288073",
    "change": null,
-   "text": null,
+   "text": [
+    [
+     [
+      "",
+      "The company applied to extend the use of Pluvicto to treat adults with PSMA-positive mCRPC who have no or mild symptoms, after their cancer has worsened despite treatment with a hormone‑blocking medicine. It was intended for patients who are not yet eligible for chemotherapy."
+     ]
+    ]
+   ],
    "decided": null,
    "state": "withdrawn",
-   "read": null
+   "read": "2026-12-19"
   }
  ]
 }
