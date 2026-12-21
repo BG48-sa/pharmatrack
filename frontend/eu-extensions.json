@@ -636,34 +636,6 @@
    "read": "2026-12-16"
   },
   {
-   "key": "cosentyx",
-   "num": "EMEA/H/C/003729",
-   "slug": "cosentyx",
-   "name": "Cosentyx",
-   "kind": "opinion",
-   "date": "2026-11-12",
-   "url": "https://www.ema.europa.eu/en/medicines/human/variation/cosentyx",
-   "proc": "0000340032",
-   "change": "new indication",
-   "text": [
-    [
-     [
-      "",
-      "Adolescent hidradenitis suppurativa (HS)"
-     ]
-    ],
-    [
-     [
-      "",
-      "Cosentyx is indicated for the treatment of active moderate to severe hidradenitis suppurativa (acne inversa) in adolescents 12 years and older with an inadequate response to conventional systemic HS therapy (see section 5.1)."
-     ]
-    ]
-   ],
-   "decided": null,
-   "state": "pending",
-   "read": "2026-12-17"
-  },
-  {
    "key": "talvey",
    "num": "EMEA/H/C/005864",
    "slug": "talvey",
