@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "items": [
   {
    "key": "sunlenca-0",
@@ -93,7 +93,7 @@
    ],
    "decided": null,
    "state": "pending",
-   "read": "2026-12-16"
+   "read": "2026-12-21"
   },
   {
    "key": "gazyvaro-1",
@@ -993,53 +993,6 @@
    "decided": null,
    "state": "withdrawn",
    "read": "2026-12-18"
-  },
-  {
-   "key": "trodelvy",
-   "num": "EMEA/H/C/005182",
-   "slug": "trodelvy",
-   "name": "Trodelvy",
-   "kind": "opinion",
-   "date": "2026-07-23",
-   "url": "https://www.ema.europa.eu/en/medicines/human/variation/trodelvy",
-   "proc": "0000320818",
-   "change": "new indication",
-   "text": [
-    [
-     [
-      "",
-      "Trodelvy is indicated:"
-     ]
-    ],
-    [
-     [
-      "",
-      "• "
-     ],
-     [
-      "",
-      "in combination with pembrolizumab, for the treatment of adult patients with unresectable locally advanced or metastatic triple-negative breast cancer (TNBC) who have not received prior systemic therapy for metastatic disease and whose tumours express PD-L1 with a combined positive score (CPS) ≥ 10 (see sections 4.2 and 5.1)."
-     ]
-    ]
-   ],
-   "decided": "2026-08-21",
-   "state": "done",
-   "read": "2026-12-19"
-  },
-  {
-   "key": "riltrava-aerosphere",
-   "num": "EMEA/H/C/005311",
-   "slug": "riltrava-aerosphere",
-   "name": "Riltrava Aerosphere",
-   "kind": "opinion",
-   "date": "2026-07-23",
-   "url": "https://www.ema.europa.eu/en/medicines/human/variation/riltrava-aerosphere",
-   "proc": "0000287672",
-   "change": null,
-   "text": null,
-   "decided": "2026-09-18",
-   "state": "done",
-   "read": "2026-12-19"
   },
   {
    "key": "imfinzi",
