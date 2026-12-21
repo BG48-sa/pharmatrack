@@ -1,6 +1,6 @@
 {
   "_about": "FDA lists that no script can read (fda.gov refuses automated requests). Each entry records the last time a person or Claude opened the page in a browser and compared it with our snapshot: checked = day of that comparison, pageDate = the page's own 'Content current as of', count = rows on the page. scripts/source-freshness.py reads it.",
-  "fda_novel_roster": { "checked": "2026-12-19", "pageDate": "2026-12-18", "year": "2026", "count": 60 },
-  "fda_cdx_list": { "checked": "2026-12-16", "pageDate": "2026-11-03", "count": 235 },
-  "fda_cber_cgt": { "checked": "2026-12-19", "pageDate": "2026-10-30", "count": 55 }
+  "fda_novel_roster": { "checked": "2026-12-21", "pageDate": "2026-12-21", "year": "2026", "count": 61 },
+  "fda_cdx_list": { "checked": "2026-12-21", "pageDate": "2026-12-16", "count": 237 },
+  "fda_cber_cgt": { "checked": "2026-12-21", "pageDate": "2026-10-30", "count": 55 }
 }

@@ -5,6 +5,7 @@ import { parseIndication } from '../services/indicationParser';
 import { drugKey } from '../services/notes';
 import { GitCompare, X, FileText } from 'lucide-react';
 import { describeUsApproval } from '../services/usApproval';
+import { euOutlookOf } from '../services/euOutlook';
 
 /**
  * Side-by-side comparison of two-to-many drugs. Reads the same normalised
@@ -32,6 +33,8 @@ const fmt = (val?: string): string => {
 const euStatus = (d: DrugDetailData): string => {
   if (d.expectedDecision) return `Decision expected ~${fmt(d.expectedDecision)}`;
   if (d.emaApprovalDate && /^\d/.test(d.emaApprovalDate)) return `Authorised ${fmt(d.emaApprovalDate)}`;
+  const outlook = euOutlookOf(d);
+  if (outlook) return `${outlook.text}${outlook.date ? ` · ${fmt(outlook.date)}` : ''}`;
   if (d.emaApprovalDate === 'Not in EMA') return 'Not centrally authorised';
   return '—';
 };

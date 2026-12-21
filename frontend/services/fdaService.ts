@@ -1,3 +1,4 @@
+import { substanceKey } from './euOutlook';
 import { Drug, DrugDataResponse, Source } from '../types';
 import { allNovelApprovals } from './novelApprovals';
 import { usLabelEntry, usLabelNote } from './labelQueue';
@@ -36,11 +37,6 @@ let emaByName: Record<string, EmaRec> = {};
 let emaComponents: Record<string, number> = {};
 let emaCombos: Record<string, EmaRec> = {};
 
-// 'Bictegravir Sodium' → 'bictegravir', 'tenofovir disoproxil fumarate' →
-// 'tenofovir disoproxil': salt / hydrate words differ between FDA and EMA.
-const SALT_WORDS = /\b(?:sodium|disodium|potassium|dipotassium|calcium|magnesium|zinc|hydrochloride|dihydrochloride|hcl|hydrobromide|fumarate|hemifumarate|maleate|mesylate|mesilate|dimesylate|besylate|besilate|tosylate|tartrate|bitartrate|succinate|citrate|sulfate|sulphate|phosphate|acetate|bromide|chloride|lauryl ?sulfate|laurylsulfate|monohydrate|dihydrate|trihydrate|sesquihydrate|hydrate|anhydrous)\b/g;
-const substanceKey = (name: string): string =>
-  name.toLowerCase().replace(SALT_WORDS, ' ').replace(/[^a-z0-9-]+/g, ' ').trim().replace(/\s+/g, ' ');
 const comboKey = (keys: Iterable<string>): string => [...new Set(keys)].filter(Boolean).sort().join('+');
 
 // Swap in a fresher snapshot fetched at runtime (see services/liveData.ts).

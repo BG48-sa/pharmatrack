@@ -13,6 +13,7 @@ import {
   Sparkles, Hourglass, Stethoscope, GitCompare, Check, Share, FileText, FileDown, Loader2, Crosshair,
 } from 'lucide-react';
 import { describeUsApproval } from '../services/usApproval';
+import { euOutlookOf } from '../services/euOutlook';
 import { fdaLinkFor } from '../services/drugsAtFda';
 import { targetsOf } from '../services/targetAgents';
 import { preloadPdfLibrary, saveDrugPdf } from '../services/drugPdf';
@@ -65,6 +66,8 @@ const shareText = (d: DrugDetailData): string => {
   else if (d.expectedDecision) lines.push(`EU decision expected ~${d.expectedDecision} (estimate: positive CHMP opinion + 67 days; European Commission decision pending)`);
   else if (d.emaApprovalDate && /^\d/.test(d.emaApprovalDate)) lines.push(`EU marketing authorisation: ${d.emaApprovalDate}${d.statusNote ? ` (${d.statusNote})` : ''}${d.sourceNote ? ` (${d.sourceNote})` : ''}`);
   else if (d.emaApprovalDate && /^Same substance/.test(d.emaApprovalDate)) lines.push(`EU: ${d.emaApprovalDate} — not this product`);
+  const outlook = euOutlookOf(d);
+  if (outlook) lines.push(`EU: not authorised — ${outlook.text}${outlook.date ? ` (${outlook.date})` : ''}`);
   if (d.badge) lines.push(`Type: ${d.badge}`);
   const mech = targetsOf(d.genericName);
   if (mech.length && !d.drugClass?.startsWith('Acts on')) lines.push(`Mechanism: acts on ${mech.join(', ')}`);
@@ -105,6 +108,7 @@ export const DrugDetailContent: React.FC<{
 }> = ({ data, onViewTrials, onOpenGlossary, onToggleCompare, inCompare, onCompareEuUs, euUsButtonLabel }) => {
   const trialQuery = data.genericName && data.genericName !== '—' ? data.genericName : data.brandName;
   const hasEma = !!data.emaApprovalDate && /^\d/.test(data.emaApprovalDate);
+  const outlook = euOutlookOf(data);
   const usInfo = describeUsApproval(data.approvalDate, formatPretty);
   const fdaLink = fdaLinkFor(data.brandName, data.applicationNumber);
   const badgeId = badgeGlossaryId(data.badge);
@@ -256,6 +260,12 @@ export const DrugDetailContent: React.FC<{
               )}
               {data.sourceNote && (
                 <span className="block text-[11px] font-normal text-slate-500 mt-0.5">{data.sourceNote}</span>
+              )}
+              {outlook && (
+                <span className="block text-[11px] font-semibold text-amber-800 leading-snug mt-0.5">
+                  {outlook.text}{outlook.date ? ` · ${formatPretty(outlook.date)}` : ''}
+                  {outlook.url && <>{' '}<a href={outlook.url} target="_blank" rel="noopener noreferrer" className="underline">EMA page</a></>}
+                </span>
               )}
             </p>
           </div>

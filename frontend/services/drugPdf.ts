@@ -16,6 +16,7 @@ import { targetsOf } from './targetAgents';
 import { fdaLinkFor } from './drugsAtFda';
 import { changedParagraphs, describeExtension, extensionListDate, extensionsFor, spelledOut } from './euExtensions';
 import { describeUsApproval, US_COVERAGE_NOTE } from './usApproval';
+import { euOutlookOf } from './euOutlook';
 
 const fmtDate = (val?: string): string => {
   if (!val) return '';
@@ -223,7 +224,9 @@ export const buildDrugPdf = async (d: DrugDetailData): Promise<{ bytes: ArrayBuf
   const us = describeUsApproval(d.approvalDate, fmtDate);
   fact('FDA (US)', us.state === 'approved' ? `Approved ${us.date}` : us.text, us.state === 'none' ? US_COVERAGE_NOTE : undefined);
   const hasEma = !!d.emaApprovalDate && /^\d/.test(d.emaApprovalDate);
+  const outlook = euOutlookOf(d);
   const emaNotes = [
+    outlook ? `${outlook.text}${outlook.date ? ` ${fmtDate(outlook.date)}` : ''}` : '',
     d.statusNote && /^Conditional MA converted/.test(d.statusNote)
       ? `Conditional at grant, converted to full MA ${fmtDate(d.statusNote.replace(/^.* /, ''))}`
       : '',

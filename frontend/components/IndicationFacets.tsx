@@ -40,6 +40,8 @@ const IndicationFacets: React.FC<{ indication?: string; notApproved?: boolean }>
   const groups = parseIndicationGroups(indication);
   if (groups.length === 0) return null;
   const multi = groups.length > 1;
+  // Which strength a passage applies to matters only when it is not all of them.
+  const presentations = new Set(groups.flatMap((g) => g.presentations || []));
   const shown = expanded || groups.length <= SHOW_FIRST + 2 ? groups : groups.slice(0, SHOW_FIRST);
 
   return (
@@ -60,6 +62,9 @@ const IndicationFacets: React.FC<{ indication?: string; notApproved?: boolean }>
                 <span className="font-semibold text-slate-600">{i + 1}.</span>{' '}
                 {g.clause.length > 110 ? g.clause.slice(0, 107).replace(/\s+\S*$/, '') + '…' : g.clause}
               </p>
+            )}
+            {multi && !!g.presentations?.length && g.presentations.length < presentations.size && (
+              <p className="text-[10px] text-slate-400 leading-snug mb-1">Listed under {g.presentations.join(' · ')}</p>
             )}
             {g.uncertain ? (
               <p className="inline-flex items-start gap-1.5 text-[11px] leading-snug text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2 py-1">

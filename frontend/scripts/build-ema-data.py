@@ -64,7 +64,7 @@ def smpc_indication(slug):
         return None
     return text, doc.get("retrieved")
 
-PARSER_VERSION = "ema-2026.12.16"   # bump when the mapping below changes
+PARSER_VERSION = "ema-2026.12.21"   # bump when the mapping below changes
 EMA_XLSX_URL = "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx"
 # reg_last.htm is the page itself (HTTPS); the older newproc.htm address only
 # redirects there over plain http://, so it is no longer used.
@@ -168,6 +168,19 @@ def clean(v):
 def trunc(v, n=320):
     t = " ".join(detext(v).split())
     return (t[:n].rsplit(" ", 1)[0] + "…") if len(t) > n else t
+
+
+def trunc_lines(v, n):
+    """Like trunc(), but one line per paragraph / bullet / heading of the source.
+
+    Section 4.1 states its indications as separate paragraphs, often repeated
+    per tablet strength under a "▸ …" line. Flattened to one line, the paediatric
+    indication of Eliquis 2.5 mg ran on into the "Adults" heading of the 5 mg
+    tablet, and the app's badges mixed the two populations (21.12.2026).
+    """
+    lines = [" ".join(x.split()) for x in detext(v).splitlines()]
+    t = "\n".join(x for x in lines if x)
+    return (re.sub(r"\s+\S*$", "", t[:n]) + "…") if len(t) > n else t
 
 
 def norm_keys(inn, substance):
@@ -435,7 +448,7 @@ for i, row in enumerate(rows):
         text41, retrieved = hit
         table_text = base["ind"] or ""
         t_ages, s_ages = age_thresholds(table_text), age_thresholds(text41)
-        base["ind"] = trunc(text41, 12000)
+        base["ind"] = trunc_lines(text41, 12000)
         base["indSrc"] = "smpc"
         if retrieved:
             base["indRet"] = retrieved

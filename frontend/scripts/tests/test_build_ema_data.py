@@ -126,6 +126,22 @@ class BuildEmaDataTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_smpc_indication_keeps_its_paragraphs(self):
+        """Section 4.1 per tablet strength: one line per paragraph, or the badges mix the populations."""
+        scripts = os.path.join(self.dir, "scripts")
+        os.makedirs(scripts)
+        os.makedirs(os.path.join(self.dir, "smpc-data"))
+        for f in ("build-ema-data.py", "agephrases.py"):
+            shutil.copy(os.path.join(SCRIPTS_DIR, f), os.path.join(scripts, f))
+        text = "▸ Alphazon 2.5 mg tablets\n\nAdults\n\nPrevention of  stroke in adults.\n\n▸ Alphazon 5 mg tablets\n\n•     Treatment of VTE."
+        with open(os.path.join(self.dir, "smpc-data", "alphazon.json"), "w", encoding="utf-8") as f:
+            json.dump({"retrieved": "2026-12-21", "sections": {"4.1": {"text": text}}}, f)
+        run_script(os.path.join(scripts, "build-ema-data.py"), self.xlsx, self.out, "", cwd=self.dir)
+        with open(self.out, encoding="utf-8") as f:
+            rec = next(m for m in json.load(f)["authorised"] if m["n"] == "Alphazon")
+        self.assertEqual(rec["indSrc"], "smpc")
+        self.assertEqual(rec["ind"], "▸ Alphazon 2.5 mg tablets\nAdults\nPrevention of stroke in adults.\n▸ Alphazon 5 mg tablets\n• Treatment of VTE.")
+
     def build(self, register_path):
         return run_script(self.script, self.xlsx, self.out, register_path or "", cwd=self.dir)
 

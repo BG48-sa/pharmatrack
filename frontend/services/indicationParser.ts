@@ -48,6 +48,11 @@ export interface IndicationFacetGroup {
    * diagnostics, but must not be shown as one set of badges.
    */
   uncertain?: string;
+  /**
+   * The presentations ("2.5 mg film-coated tablets") whose section of the label
+   * carries this passage, when the label states its indications per presentation.
+   */
+  presentations?: string[];
 }
 
 type Negated = (index: number) => boolean;
@@ -118,7 +123,7 @@ const looksLikeHeading = (s: string, next?: string): boolean => {
 // chemotherapy must have included …", "Continued approval may be contingent
 // …", "The safety and efficacy in children have not been established"): not an
 // indication, so it neither gets the list stem nor yields facets.
-const NOTE_PHRASES = /\b(?:not been established|not been studied|not been evaluated|no data|limited data|continued approval|not recommended)\b/i;
+const NOTE_PHRASES = /\b(?:not been established|not been studied|not been evaluated|no data|limited data|experience[^.]{0,60} is limited|not for use|continued approval|not recommended)\b/i;
 const NOTE_START = /^(?:\S+\s+){0,7}(?:must|should|may|cannot)\b|^(?:for (?:study|further|the) results|see |refer to |please |note[:\s]|relative to|compared (?:to|with)|the (?:efficacy|safety)|efficacy|safety|clinical benefit)/i;
 // A note that states how the medicine is given ("may be used as monotherapy
 // or in combination with MTX") also carries its regimen.
@@ -131,7 +136,7 @@ export const isNote = (s: string): boolean =>
 // for:") is repeated in front of each of its items — a sub-stem ("in
 // combination with:") on top of it — so an item never loses the regimen or
 // population stated once for the whole list.
-export interface Passage { text: string; note: boolean }
+export interface Passage { text: string; note: boolean; presentation?: string }
 
 const BULLET = /^[•\-–]\s*/;
 
@@ -269,8 +274,26 @@ export const splitPassages = (text: string): Passage[] => {
   return joinFragments(pieces).filter((p) => p.text.length > 12);
 };
 
+// A label that covers several strengths repeats section 4.1 for each of them,
+// under a "▸ Eliquis 5 mg film-coated tablets" line. That line is a boundary: a
+// passage never runs from one presentation into the next, and a list stem or
+// heading of one never reaches the other. (Without it the paediatric passage of
+// the 2.5 mg tablet swallowed the "Adults" heading of the 5 mg tablet.)
+const splitPresentations = (text: string): { presentation?: string; body: string }[] => {
+  if (!text.includes('▸')) return [{ body: text }];
+  return text.split(/\s*(?=▸)/).filter((s) => s.trim()).map((s) => {
+    const m = s.match(/^▸[ \t]*([^\n]+)\n([^]*)$/);
+    // No line break after the name (flattened text): the end of the name is unknown.
+    return m ? { presentation: m[1].trim(), body: m[2] } : { body: s.replace(/^▸\s*/, '') };
+  });
+};
+
+const splitAll = (text: string): Passage[] =>
+  splitPresentations(text).flatMap(({ presentation, body }) =>
+    splitPassages(body).map((p) => (presentation ? { ...p, presentation } : p)));
+
 /** The indication passages as plain text (explanatory notes included). */
-export const splitIndicationClauses = (text: string): string[] => splitPassages(text).map((p) => p.text);
+export const splitIndicationClauses = (text: string): string[] => splitAll(text).map((p) => p.text);
 
 // --- Facets of one passage ------------------------------------------------------
 
@@ -278,7 +301,85 @@ export const splitIndicationClauses = (text: string): string[] => splitPassages(
 // chemotherapy", "after adjuvant therapy", "prior adjuvant …".
 const HISTORY_BEFORE = /(?:prior|previous|previously|completing|completed|after|following|during|received)\s+(?:[\w,]+[\s-]+){0,3}\(?$/;
 
-const parseClause = (text: string): Facet[] => {
+// A hyphen that kept the space of a line break ("first- line", "non- metastatic")
+// hides the keyword — or, worse, its negation. A hanging hyphen before "and" /
+// "or" ("pre- and post-menopausal") is left alone.
+const joinHyphens = (t: string): string => t.replace(/([A-Za-z0-9])- +(?!(?:and|or|to)\b)(?=[A-Za-z])/g, '$1-');
+
+// --- Population: age limits -----------------------------------------------------
+
+const UNIT = String.raw`(days?|weeks?|months?|years?)`;
+const NUM = String.raw`(\d{1,3}|one|two|three|four|five|six|twelve|eighteen)`;
+const WORD_NUM: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, twelve: 12, eighteen: 18 };
+const num = (s: string): number => WORD_NUM[s] ?? parseInt(s, 10);
+const inYears = (n: number, unit: string): number => (/^day/.test(unit) ? n / 365 : /^week/.test(unit) ? n / 52 : /^month/.test(unit) ? n / 12 : n);
+const OF_AGE = String.raw`(?:\s*-?\s*(?:of age|old|in age))`;
+const PEOPLE = String.raw`(?:adults?|children|child|patients?|adolescents?|infants?|neonates?|toddlers?|women|men|females?|males?|girls?|boys?|individuals|persons|people|subjects|population|paediatrics?|pediatrics?|aged?|ages)`;
+
+interface AgeLimit { index: number; end: number; min?: number; max?: number; label: string }
+
+// "12 years and older" / "from 28 days to less than 18 years of age" /
+// "< 18 years of age". A number of years is an age only when the text says so
+// ("of age", "aged", "and older", or a word for people right before it) — a
+// duration ("up to 2 years", "≥ 6 months after surgery") is not.
+const ageLimits = (t: string): AgeLimit[] => {
+  const out: AgeLimit[] = [];
+  const taken: Array<[number, number]> = [];
+  const scan = (re: string, make: (m: RegExpExecArray) => Omit<AgeLimit, 'index' | 'end'> | null) => {
+    const g = new RegExp(re, 'g');
+    let m: RegExpExecArray | null;
+    while ((m = g.exec(t))) {
+      const [from, to] = [m.index, m.index + m[0].length];
+      if (taken.some(([a, b]) => from < b && to > a)) continue;
+      const made = make(m);
+      if (!made) continue;
+      taken.push([from, to]);
+      out.push({ index: from, end: to, ...made });
+    }
+  };
+  const unitOf = (n: string, u: string) => (num(n) === 1 ? u.replace(/s$/, '') : u.replace(/s?$/, 's'));
+  const peopleBefore = (i: number): boolean => new RegExp(String.raw`\b${PEOPLE}[\s(,:]*(?:who are |between |from |with )?$`).test(t.slice(Math.max(0, i - 40), i));
+
+  // Range: "6 months to 11 years", "from 28 days to less than 18 years", "≥1 to <18 years", "birth to less than 18 years".
+  scan(String.raw`(?:(?:≥|>=|from|between|aged?)\s*)*(?:${NUM}\s*${UNIT}?${OF_AGE}?|(birth))\s*(?:to|-|–|and|through|until|up to)\s*(?:and including\s*)?(<|less than|under|below)?\s*${NUM}\s*${UNIT}(${OF_AGE})?`, (m) => {
+    const [, lo, loUnit, birth, below, hi, hiUnit, ofAge] = m;
+    if (!ofAge && !/age/.test(m[0]) && !peopleBefore(m.index)) return null;
+    const u = loUnit || hiUnit;
+    const min = birth ? 0 : inYears(num(lo), u);
+    const max = inYears(num(hi), hiUnit);
+    if (max <= min) return null;
+    const a = birth ? 'birth' : loUnit && unitOf(lo, loUnit) !== unitOf(hi, hiUnit) ? `${num(lo)} ${unitOf(lo, loUnit)}` : `${num(lo)}`;
+    return { min, max, label: `Age ${a} to ${below ? '<' : ''}${num(hi)} ${unitOf(hi, hiUnit)}` };
+  });
+  // Open upwards: "12 years (of age) and older", "over 60 years of age", "≥ 65 years".
+  scan(String.raw`(≥|>=|>|at least|from(?: the age of)?|over|above|older than|aged?)?\s*${NUM}\s*${UNIT}${OF_AGE}?\s*(?:\(?\s*(?:and|or)\s+(?:older|above|over|greater|up|upwards?|onwards?)\b)`, (m) =>
+    ({ min: inYears(num(m[2]), m[3]), label: `Age ≥${num(m[2])} ${unitOf(m[2], m[3])}` }));
+  scan(String.raw`(≥|>=|>|at least|from(?: the age of)?|over|above|older than|greater than)\s*${NUM}\s*${UNIT}(${OF_AGE})?`, (m) => {
+    if (!m[4] && !/age/.test(m[0]) && !peopleBefore(m.index)) return null;
+    return { min: inYears(num(m[2]), m[3]), label: `Age ${/^(?:>|over|above|older|greater)/.test(m[1]) && m[1] !== '>=' ? '>' : '≥'}${num(m[2])} ${unitOf(m[2], m[3])}` };
+  });
+  // "aged 55 or over" — years understood.
+  scan(String.raw`\baged?\s*(\d{2})\s*(?:and|or)\s+(?:older|above|over)\b`, (m) => ({ min: num(m[1]), label: `Age ≥${m[1]} years` }));
+  // Open downwards: "less than 18 years of age", "up to and including 25 years of age", "≤ 6 years of age", "11 years and younger".
+  scan(String.raw`(<|≤|<=|less than|under|below|younger than|up to(?: and including)?|until)\s*(?:the age of\s*)?${NUM}\s*${UNIT}(${OF_AGE})?`, (m) => {
+    if (!m[4] && !/age/.test(m[0]) && !peopleBefore(m.index)) return null;
+    return { max: inYears(num(m[2]), m[3]), label: `Age ${/^(?:≤|<=|up to|until)/.test(m[1]) ? '≤' : '<'}${num(m[2])} ${unitOf(m[2], m[3])}` };
+  });
+  return out;
+};
+
+// An age that is one example in a list of risk factors ("one or more risk
+// factors, such as prior stroke; age ≥ 75 years; hypertension"), or that dates
+// the disease ("onset before 6 months of age"), says nothing about who may be
+// treated.
+const AGE_NOT_POPULATION = /\b(?:risk factors?|such as|e\.g\.|for example|at least (?:one|two|1|2) of|one or more of|due to (?:their )?age|following (?:criteria|characteristics|conditions))\b[^.]*$|\b(?:onset|symptoms?|born|gestation\w*|diagnos(?:ed|is) (?:at|before|by|under|prior to)|to protect infants)\b[^.;,]{0,40}$/;
+// Weeks of pregnancy ("at least 32 weeks gestational age"), a time after an
+// event ("at least one week after transplantation"), and an age that is only one
+// of several alternatives ("75 years or older, or who have comorbidities …").
+const NOT_AN_AGE_LIMIT = /^[\s)]*(?:(?:of )?gestation|post-?\s?menstrual|(?:after|before|prior|following|since|from)\b|,?\s*or\s+(?:who|ineligible|are|have|with)\b)/;
+
+const parseClause = (rawText: string): Facet[] => {
+  const text = joinHyphens(rawText);
   // "eGFR" is kidney function, not the EGFR gene — keep it from the gene rules.
   // "≥ 50% tumour proportion score (TPS)" / "a ≥ 1% TPS" put the threshold BEFORE the
   // score word; rewrite to "tps ≥ 50%" so one PD-L1 rule reads both orders.
@@ -428,7 +529,17 @@ const parseClause = (text: string): Facet[] => {
 
   // --- Population ---
   if (has(/\badults?\b/)) add('Population', 'Adults');
-  if (has(/paediatric|pediatric|children|adolescent|infant|neonate|young adult|(?:\d+|one|two|three|four|five|six|twelve|18|25) (?:months|years) (?:of age )?(?:and|or) (?:older|above|over)|up to (?:and including )?\d+ years|\b\d+ (?:to|-|–) (?:<\s?)?\d+ (?:months|years)|\baged? \d+|from (?:the age of )?\d+ (?:months|years|weeks)|≥\s?\d+ (?:months|years)/)) add('Population', 'Paediatric / age-limited');
+const limits = ageLimits(t).filter((a) => !negated(a.index) && !AGE_NOT_POPULATION.test(t.slice(0, a.index)) && !NOT_AN_AGE_LIMIT.test(t.slice(a.end)));
+  // "Paediatric" needs the word, or an age range that ends in childhood. An open
+  // lower limit ("patients 12 years and older") is shown as the limit it is: it
+  // is neither a paediatric indication nor a statement about adults.
+  if (has(/paediatric|pediatric|\bchild(?:ren)?\b(?![\s-]*bearing)|adolescent|(?<!protect )\binfants?\b|\bneonates?\b|\bneonatal\b(?! fc)|newborn|toddler/) || limits.some((a) => a.max !== undefined && a.max <= 18))
+    add('Population', 'Paediatric');
+  // "18 years and older" is what "adults" means; "less than 18 years" is what "paediatric" means.
+  if (limits.some((a) => a.min === 18 && a.max === undefined)) add('Population', 'Adults');
+  const shownLimits = [...new Set(limits.filter((a) => !(a.min === 18 && a.max === undefined) && !(a.min === undefined && a.max === 18)).map((a) => a.label))];
+  if (shownLimits.length > 2) add('Population', 'Several age limits');
+  else shownLimits.forEach((l) => add('Population', l));
 
   return out;
 };
@@ -461,6 +572,27 @@ const uncertainReason = (clause: string, facets: Facet[]): string | undefined =>
   return undefined;
 };
 
+// Comparison key for "the same passage again". A population heading, the
+// cross-references, case, spacing and punctuation do not count; numbers and
+// operators do. The US highlights add what the medicine is ("X is a GLP-1
+// receptor agonist indicated …") — that description is dropped, but only when it
+// says nothing else: a disease heading or a combination partner before
+// "indicated" makes it a different indication, and so does another product name
+// (a vaccine variant, "subcutaneous formulation").
+const POPULATION_HEADING = /^(?:adults?|(?:paediatric|pediatric) (?:population|patients)|children|adolescents)\s*:\s*/i;
+const sameWording = (clause: string): string => {
+  const c = clause.replace(POPULATION_HEADING, '');
+  const at = c.search(/\bindicated\b/i);
+  const opening = at > 0 ? c.slice(0, at) : '';
+  const plain = at > 0 && /\b(?:is|are)\b/i.test(opening) && !/[:;,(]|\b(?:with|combination|monotherapy|agent|plus|after|following|for|in|alone|also|not)\b/i.test(opening);
+  const name = opening.replace(/\b(?:is|are)\b[^]*$/i, '').replace(/[®™]|\bTM\b/g, '').replace(/\b(?:tablets?|capsules?)\b/gi, '');
+  return (plain ? `${name} ${c.slice(at)}` : c)
+    .toLowerCase()
+    .replace(/\(?see (?:also )?sections?[^).]*\)?/g, '')
+    .replace(/[^a-z0-9≥≤<>%=.]+/g, '')
+    .replace(/\.(?!\d)/g, '');
+};
+
 /**
  * Parse an indication text passage by passage. Returns one group per passage
  * that yields facets, keeping population, setting, biomarker and regimen
@@ -469,7 +601,8 @@ const uncertainReason = (clause: string, facets: Facet[]): string | undefined =>
 export const parseIndicationGroups = (text?: string): IndicationFacetGroup[] => {
   if (!text || !text.trim()) return [];
   const groups: IndicationFacetGroup[] = [];
-  for (const { text: clause, note } of splitPassages(text)) {
+  const seen = new Map<string, IndicationFacetGroup>();
+  for (const { text: clause, note, presentation } of splitAll(text)) {
     // An explanatory note ("screening for HLA-B*57:01 should be performed",
     // "may be used as monotherapy or in combination with MTX") can carry a
     // biomarker requirement or a regimen, but no setting, line or population.
@@ -478,7 +611,18 @@ export const parseIndicationGroups = (text?: string): IndicationFacetGroup[] => 
       : parseClause(clause);
     if (!facets.length) continue;
     const uncertain = uncertainReason(clause, facets);
-    groups.push(uncertain ? { clause, facets, uncertain } : { clause, facets });
+    // The same wording for the next strength (EU), or once in the highlights and
+    // once in section 1 (US), is one passage: listed once, with every
+    // presentation it applies to.
+    const key = `${sameWording(clause)}|${facets.map((f) => f.label).sort().join('|')}`;
+    const twin = seen.get(key);
+    if (twin) {
+      if (presentation && !twin.presentations?.includes(presentation)) twin.presentations = [...(twin.presentations || []), presentation];
+      continue;
+    }
+    const group: IndicationFacetGroup = { clause, facets, ...(uncertain ? { uncertain } : {}), ...(presentation ? { presentations: [presentation] } : {}) };
+    seen.set(key, group);
+    groups.push(group);
   }
   return groups;
 };

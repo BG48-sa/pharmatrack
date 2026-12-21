@@ -1,7 +1,7 @@
 {
- "updated": "11/03/2026",
+ "updated": "12/16/2026",
  "source": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/list-fda-authorized-companion-diagnostic-devices-in-vitro-and-imaging-tools",
- "extracted": "2026-11-30",
+ "extracted": "2026-12-21",
  "columns": [
   "Diagnostic Name (Manufacturer)",
   "Indication - Sample Type",
@@ -603,6 +603,14 @@
   ],
   [
    "FoundationOne Liquid CDx (Foundation Medicine, Inc.)",
+   "Breast Cancer - Plasma",
+   "WILSERDLY (giredestrant) NDA 220791 in combination with everolimus",
+   "ESR1",
+   "ESR1 missense mutations occurring within amino acids 310-547",
+   "P190032/S031\n(11/16/2026)"
+  ],
+  [
+   "FoundationOne Liquid CDx (Foundation Medicine, Inc.)",
    "Metastatic Castrate Resistant Prostate cancer (mCRPC)-Plasma",
    "TALZENNA (talazoparib) in combination with XTANDI (enzalutamide) NDA 211651/S010",
    "Homologous recombination repair (HRR) genes",
@@ -1160,6 +1168,14 @@
    "Microsatellite stable/MSS (Not MSI-High)",
    "MSS (Not Microsatellite instability high/not MSI-H)",
    "P240026\n(11/05/2025)"
+  ],
+  [
+   "Oncomine Dx Express Test (Life Technologies Corporation)",
+   "Non-Small Cell Lung Cancer (NSCLC) - Plasma",
+   "HYRNUO (sevabertinib) NDA 219972",
+   "ERBB2 (HER2)",
+   "ERBB2/HER2 activating mutations (SNVs in exons 18-21 within the tyrosine kinase domain and exon 20 insertions)",
+   "P260014\n(12/02/2026)"
   ],
   [
    "Oncomine Dx Express Test (Life Technologies Corporation)",

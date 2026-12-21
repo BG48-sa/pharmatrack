@@ -1,6 +1,7 @@
 import { EmaData, EmaMedicine, EmaPipelineItem, EmaGoneItem, DrugDetailData, EmaFlags } from '../types';
 import { usApprovalFor } from './usApproval';
 import { euLabelFields } from './labelQueue';
+import { __setEuOutlook } from './euOutlook';
 
 /**
  * European medicines service — the EU-first counterpart to fdaService.
@@ -23,7 +24,7 @@ import { euLabelFields } from './labelQueue';
 let data: EmaData = { generated: '', byInn: {}, authorised: [], pipeline: [], gone: [] };
 
 // Swap in a fresher snapshot fetched at runtime (see services/liveData.ts).
-export const __setEmaData = (d: EmaData): void => { data = d; };
+export const __setEmaData = (d: EmaData): void => { data = d; __setEuOutlook(d); };
 
 export const emaGeneratedDate = (): string => data.generated;
 

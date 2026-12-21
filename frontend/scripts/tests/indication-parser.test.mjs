@@ -39,7 +39,7 @@ const CASES = [
   {
     name: 'Keytruda (US) — adjuvant melanoma, adults and children from 12, resected (not metastatic)',
     text: 'for the adjuvant treatment of adult and pediatric (12 years and older) patients with Stage IIB, IIC, or III melanoma following complete resection.',
-    has: ['Adjuvant', 'Adults', 'Paediatric / age-limited'],
+    has: ['Adjuvant', 'Adults', 'Paediatric', 'Age ≥12 years'],
     not: ['Metastatic', 'Unresectable'],
   },
   {
@@ -57,21 +57,21 @@ const CASES = [
   {
     name: 'Kymriah (EU) — paediatric and young adult ALL up to 25 years, relapsed/refractory',
     text: 'Paediatric and young adult patients up to and including 25 years of age with B-cell acute lymphoblastic leukaemia (ALL) that is refractory, in relapse post-transplant or in second or later relapse.',
-    has: ['Paediatric / age-limited', 'Relapsed/refractory'],
+    has: ['Paediatric', 'Age ≤25 years', 'Relapsed/refractory'],
     not: ['First-line / untreated', 'Maintenance'],
   },
   {
     name: 'Casgevy (EU) — from 12 years; "HLA-matched donor not available" is no HLA biomarker; no "Adults"',
     text: 'Casgevy is indicated for the treatment of transfusion-dependent β-thalassemia (TDT) in patients 12 years of age and older for whom haematopoietic stem cell (HSC) transplantation is appropriate and a human leukocyte antigen (HLA)-matched related HSC donor is not available.',
-    has: ['Paediatric / age-limited'],
-    not: ['Adults'],
+    has: ['Age ≥12 years'],
+    not: ['Adults', 'Paediatric'],
     noGroup: 'Biomarker',
   },
   {
     name: 'Casgevy (US) — from 2 years',
     text: 'CASGEVY is indicated for the treatment of patients aged 2 years and older with: sickle cell disease (SCD) with recurrent vaso-occlusive crises transfusion-dependent β - thalassemia (TDT)',
-    has: ['Paediatric / age-limited'],
-    not: ['Adults'],
+    has: ['Age ≥2 years'],
+    not: ['Adults', 'Paediatric'],
   },
   {
     name: 'Trodelvy (EU) — first-line metastatic TNBC with PD-L1 CPS ≥ 10: "have not received prior systemic therapy" is untreated, not previously treated',
@@ -131,7 +131,7 @@ const CASES = [
   {
     name: 'Xalkori (EU) — paediatric ALK-positive ALCL, 1 to <18 years, relapsed/refractory, not adults',
     text: 'The treatment of paediatric patients (age ≥1 to <18 years) with relapsed or refractory systemic anaplastic lymphoma kinase (ALK)-positive anaplastic large cell lymphoma (ALCL)',
-    has: ['Paediatric / age-limited', 'ALK', 'Relapsed/refractory'],
+    has: ['Paediatric', 'Age 1 to <18 years', 'ALK', 'Relapsed/refractory'],
     not: ['Adults', 'First-line / untreated'],
   },
   {
@@ -143,20 +143,20 @@ const CASES = [
   {
     name: 'Dupixent (EU) — severe atopic dermatitis in children 6 months to 11 years: no "Adults"',
     text: 'Children 6 months to 11 years of age Dupixent is indicated for the treatment of severe atopic dermatitis in children 6 months to 11 years old who are candidates for systemic therapy.',
-    has: ['Paediatric / age-limited'],
+    has: ['Paediatric', 'Age 6 months to 11 years'],
     not: ['Adults'],
   },
   {
     name: 'Opdivo (EU) — adjuvant melanoma after complete resection: "metastatic disease who have undergone complete resection" is resected, not metastatic',
     text: 'OPDIVO as monotherapy is indicated for the adjuvant treatment of adults and adolescents 12 years of age and older with Stage IIB or IIC melanoma, or melanoma with involvement of lymph nodes or metastatic disease who have undergone complete resection (see section 5.1).',
-    has: ['Adjuvant', 'Adults', 'Paediatric / age-limited', 'Monotherapy'],
+    has: ['Adjuvant', 'Adults', 'Paediatric', 'Age ≥12 years', 'Monotherapy'],
     not: ['Metastatic'],
     certain: true,
   },
   {
     name: 'Vitrakvi (EU) — NTRK fusion, adults and children, bullet continuation lines belong to one indication',
     text: 'VITRAKVI as monotherapy is indicated for the treatment of adult and paediatric patients with solid tumours that display a Neurotrophic Tyrosine Receptor Kinase (NTRK) gene fusion,\n-    who have a disease that is locally advanced, metastatic or where surgical resection is likely to result in severe morbidity, and\n-    who have no satisfactory treatment options (see sections 4.4 and 5.1).',
-    has: ['NTRK fusion', 'Monotherapy', 'Adults', 'Paediatric / age-limited'],
+    has: ['NTRK fusion', 'Monotherapy', 'Adults', 'Paediatric'],
     not: ['Combination', 'Previously treated'],
   },
 ];
@@ -209,4 +209,75 @@ test('the PD-L1 operator is kept as written: "<1%" never becomes "≥1"', () => 
   const { all } = labels('for the treatment of adult patients with metastatic NSCLC whose tumours express PD-L1 with a tumour proportion score (TPS) < 1%.');
   assert.ok(all.has('PD-L1 TPS <1%'), [...all].join(', '));
   assert.ok(![...all].some((l) => /PD-L1 TPS ≥/.test(l)));
+});
+
+// 21.12.2026: the App Store screenshot of Eliquis showed "Paediatric" on the
+// stroke-prevention passage (age ≥ 75 years is a risk factor there) and "Adults"
+// on the paediatric one (it ran on into the next tablet strength).
+const ELIQUIS = `▸ Eliquis 2.5 mg film-coated tablets
+Adults
+Prevention of venous thromboembolic events (VTE) in adult patients who have undergone elective hip or knee replacement surgery.
+Prevention of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation (NVAF), with one or more risk factors, such as prior stroke or transient ischaemic attack (TIA); age ≥ 75 years; hypertension; diabetes mellitus; symptomatic heart failure (NYHA Class ≥ II).
+Paediatric population
+Treatment of venous thromboembolism (VTE) and prevention of recurrent VTE in paediatric patients from 28 days to less than 18 years of age.
+▸ Eliquis 5 mg film-coated tablets
+Adults
+Prevention of stroke and systemic embolism in adult patients with non-valvular atrial fibrillation (NVAF), with one or more risk factors, such as prior stroke or transient ischaemic attack (TIA); age≥ 75 years; hypertension; diabetes mellitus; symptomatic heart failure (NYHA Class ≥ II).
+Paediatric population
+Treatment of venous thromboembolism (VTE) and prevention of recurrent VTE in paediatric patients from 28 days to less than 18 years of age.`;
+const population = (g) => g.facets.filter((f) => f.group === 'Population').map((f) => f.label);
+
+test('Eliquis (EU) — a risk-factor age is no population, strengths do not run into each other, repeats are listed once', () => {
+  const groups = parseIndicationGroups(ELIQUIS);
+  assert.deepEqual(groups.map(population), [['Adults'], ['Adults'], ['Paediatric', 'Age 28 days to <18 years']], groups.map((g) => g.clause).join(' || '));
+  assert.deepEqual(groups.map((g) => g.presentations), [
+    ['Eliquis 2.5 mg film-coated tablets'],
+    ['Eliquis 2.5 mg film-coated tablets', 'Eliquis 5 mg film-coated tablets'],
+    ['Eliquis 2.5 mg film-coated tablets', 'Eliquis 5 mg film-coated tablets'],
+  ]);
+});
+
+test('Eliquis (EU) — also when the line breaks are lost (data published before 21.12.2026)', () => {
+  for (const g of parseIndicationGroups(ELIQUIS.replace(/\n/g, ' '))) {
+    const l = population(g);
+    assert.ok(!(l.includes('Adults') && l.includes('Paediatric')), `${l.join(', ')} — ${g.clause}`);
+    if (/atrial fibrillation/.test(g.clause)) assert.deepEqual(l, ['Adults']);
+  }
+});
+
+test('Foundayo (US) — highlights and section 1 say the same: one passage', () => {
+  const s = 'indicated in combination with a reduced-calorie diet and increased physical activity to reduce excess body weight and maintain weight reduction long term in adults with obesity.';
+  assert.equal(parseIndicationGroups(`1 INDICATIONS AND USAGE FOUNDAYO TM is ${s} FOUNDAYO™ is a GLP-1 receptor agonist ${s} ( 1 )`).length, 1);
+});
+
+test('passages that differ in partner, disease heading or product name are never merged', () => {
+  const count = (t) => parseIndicationGroups(t).length;
+  assert.equal(count('X in combination with carboplatin is indicated for the treatment of adults with lung cancer.\nX in combination with docetaxel is indicated for the treatment of adults with lung cancer.'), 2);
+  assert.equal(count('Psoriasis\nX is indicated for use in adult patients.\nCrohn disease\nX is indicated for use in adult patients.'), 2);
+  assert.equal(count('Nuvaxovid is indicated for active immunisation in individuals 12 years of age and older.\nNuvaxovid JN.1 is indicated for active immunisation in individuals 12 years of age and older.'), 2);
+  assert.equal(count('X is indicated for adults whose tumours express PD-L1 with a TPS ≥ 1%.\nX is indicated for adults whose tumours express PD-L1 with a TPS ≥ 50%.'), 2);
+});
+
+test('population badges: what is an age limit and what is not', () => {
+  const pop = (t) => parseIndicationGroups(t).flatMap(population);
+  const CHECKS = [
+    ['Arexvy is indicated for immunisation in adults 18 years of age and older.', ['Adults']],
+    ['Abrysvo is indicated for immunisation of individuals 18 years of age and older.', ['Adults']],
+    ['X is indicated for prophylaxis of influenza in adults 50 years of age and older.', ['Adults', 'Age ≥50 years']],
+    ['X is indicated for poor sleep in patients who are aged 55 or over.', ['Age ≥55 years']],
+    ['VYVGART is a neonatal Fc receptor blocker indicated for the treatment of adult patients with gMG.', ['Adults']],
+    ['X is indicated in adult and pediatric patients (at least 32 weeks gestational age) with infections.', ['Adults', 'Paediatric']],
+    ['Prevention of hepatitis B re-infection in adult patients at least one week after liver transplantation.', ['Adults']],
+    ['X is indicated for newly diagnosed AML in adults 75 years or older, or who have comorbidities.', ['Adults']],
+    ['X is indicated for adults with prostate cancer and a life expectancy ≥ 10 years.', ['Adults']],
+    ['X is indicated with corticosteroids for 2 to 3 months in adult patients.', ['Adults']],
+  ];
+  for (const [t, want] of CHECKS) assert.deepEqual(pop(t), want, t);
+});
+
+test('a hyphen left from a line break hides neither the keyword nor its negation', () => {
+  const { all } = labels('KEYTRUDA, in combination with pemetrexed and platinum chemotherapy, is indicated for the first- line treatment of metastatic non-squamous non-small cell lung carcinoma in adults.');
+  assert.ok(all.has('First-line / untreated'), [...all].join(', '));
+  const n = labels('X is indicated for the treatment of adults with non- metastatic castration-resistant prostate cancer.').all;
+  assert.ok(n.has('Non-metastatic') && !n.has('Metastatic'), [...n].join(', '));
 });
