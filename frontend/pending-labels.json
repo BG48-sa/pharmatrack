@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-21",
- "checkedAt": "2026-12-21T16:06:41Z",
+ "checkedAt": "2026-12-21T21:52:09Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -20,16 +20,8 @@
    "LABEL_AVAILABLE": 0,
    "LABEL_VERIFIED": 92
   },
-  "alerts": 7,
-  "transitions": [
-   {
-    "id": "FDA:lohypto",
-    "drug": "Lohypto",
-    "from": null,
-    "to": "AWAITING_USPI",
-    "note": "new"
-   }
-  ],
+  "alerts": 6,
+  "transitions": [],
   "closed": [],
   "retracted": []
  },
@@ -47,13 +39,6 @@
    "jurisdiction": "FDA",
    "status": "AWAITING_USPI",
    "message": "no US prescribing information at openFDA or DailyMed 66 days after approval"
-  },
-  {
-   "id": "FDA:bixlenvo",
-   "drug": "Bixlenvo",
-   "jurisdiction": "FDA",
-   "status": "LABEL_VERIFIED",
-   "message": "label record found at openFDA but failed validation: applicationMatch — verified label kept (set ID 072a3c7e-33fb-4a87-ba21-3d8dad3f5c48, version 1 of 2026-08-27)"
   },
   {
    "id": "FDA:tauklarify",
@@ -114,14 +99,15 @@
    "id": "FDA:glemway",
    "jurisdiction": "FDA",
    "drug": "Glemway",
-   "inn": "semaglutide and cagrilintide",
-   "applicationNumber": null,
-   "approvalDate": "2026-12-17",
+   "inn": "semaglutide, cagrilintide",
+   "applicationNumber": "NDA220573",
+   "approvalDate": "2026-12-18",
    "sources": [
+    "drugsfda",
     "novel"
    ],
    "summary": "To use in weight reduction and long-term maintenance in adults with obesity or adults with overweight with at least one weight-related comorbid condition, in conjunction with a reduced-calorie diet and increased physical activity",
-   "sponsor": null,
+   "sponsor": "Novo Nordisk Inc",
    "biosimilar": null,
    "status": "AWAITING_USPI",
    "firstSeen": "2026-12-19",
@@ -168,10 +154,11 @@
    "applicationNumber": "BLA761479",
    "approvalDate": "2026-12-14",
    "sources": [
+    "drugsfda",
     "novel"
    ],
    "summary": "To treat adults with severe Sjögren’s disease",
-   "sponsor": null,
+   "sponsor": "Novartis Pharms Corp",
    "biosimilar": null,
    "status": "LABEL_VERIFIED",
    "firstSeen": "2026-12-19",
@@ -321,7 +308,7 @@
    "id": "FDA:arayhu",
    "jurisdiction": "FDA",
    "drug": "Arayhu",
-   "inn": "atomoxetine",
+   "inn": "atomoxetine hydrochloride",
    "applicationNumber": "NDA221259",
    "approvalDate": "2026-12-04",
    "sources": [
@@ -346,7 +333,7 @@
    "id": "FDA:velexbru",
    "jurisdiction": "FDA",
    "drug": "Velexbru",
-   "inn": "tirabrutinib",
+   "inn": "tirabrutinib hydrochloride",
    "applicationNumber": "NDA219758",
    "approvalDate": "2026-12-03",
    "sources": [
@@ -373,29 +360,28 @@
    ],
    "lastChecked": "2026-12-21",
    "checks": {
-    "applicationMatch": null,
+    "applicationMatch": true,
     "nameMatch": true,
     "nameBasis": "brand",
     "indicationsPresent": true,
-    "prescription": null,
-    "harmonised": false
+    "prescription": true,
+    "harmonised": true
    },
    "label": {
     "setId": "619b658a-c202-48d7-9b4c-0c0891e52cca",
-    "splId": "5771ded7-05de-4109-bb58-8b965df5ce21",
-    "effective": "2026-12-03",
-    "version": "2",
+    "splId": "7f0099ad-8779-47a1-b249-6a0ae27409b0",
+    "effective": "2026-12-04",
+    "version": "3",
     "detected": "2026-12-08",
     "retrieved": "2026-12-08",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=619b658a-c202-48d7-9b4c-0c0891e52cca",
     "source": "openFDA drug label (US Prescribing Information)",
-    "usBrand": null,
-    "usGeneric": null,
-    "applicationNumber": null,
-    "harmonised": false,
+    "usBrand": "Velexbru",
+    "usGeneric": "TIRABRUTINIB",
+    "applicationNumber": "NDA219758",
+    "harmonised": true,
     "sha256": "ba2f29deb8556986fd8c784bf27c990cd8d550d7603e46d4b1c345ae78d5b28a",
-    "indications": "1 INDICATIONS AND USAGE VELEXBRU is a kinase inhibitor indicated for the treatment of adult patients with primary central nervous system lymphoma (PCNSL) who have received at least 1 prior line of therapy, including a high-dose methotrexate-based regimen. This indication is approved under accelerated approval based on response rate and durability of response [see Clinical Studies ( 14.1 )] . Continued approval for this indication may be contingent upon verification and description of clinical benefit in a confirmatory trial. VELEXBRU is a kinase inhibitor indicated for the treatment of adult patients with primary central nervous system lymphoma (PCNSL) who have received at least 1 prior line of therapy, including a high-dose methotrexate-based regimen. ( 1 ) This indication is approved under accelerated approval based on response rate and durability of response. Continued approval for this indication may be contingent upon verification and description of clinical benefit in a confirmatory trial.",
-    "note": "label found in the SPL product data; openFDA has not yet linked it to the application number"
+    "indications": "1 INDICATIONS AND USAGE VELEXBRU is a kinase inhibitor indicated for the treatment of adult patients with primary central nervous system lymphoma (PCNSL) who have received at least 1 prior line of therapy, including a high-dose methotrexate-based regimen. This indication is approved under accelerated approval based on response rate and durability of response [see Clinical Studies ( 14.1 )] . Continued approval for this indication may be contingent upon verification and description of clinical benefit in a confirmatory trial. VELEXBRU is a kinase inhibitor indicated for the treatment of adult patients with primary central nervous system lymphoma (PCNSL) who have received at least 1 prior line of therapy, including a high-dose methotrexate-based regimen. ( 1 ) This indication is approved under accelerated approval based on response rate and durability of response. Continued approval for this indication may be contingent upon verification and description of clinical benefit in a confirmatory trial."
    }
   },
   {
@@ -508,7 +494,7 @@
    "id": "FDA:wilserdly",
    "jurisdiction": "FDA",
    "drug": "Wilserdly",
-   "inn": "giredestrant",
+   "inn": "giredestrant tartrate",
    "applicationNumber": "NDA220791",
    "approvalDate": "2026-11-23",
    "sources": [
@@ -2440,9 +2426,9 @@
    },
    "label": {
     "setId": "072a3c7e-33fb-4a87-ba21-3d8dad3f5c48",
-    "splId": "1da44bad-4470-4f3d-b7b2-bc3730f496d1",
-    "effective": "2026-08-27",
-    "version": "1",
+    "splId": "2e8dc6b4-2a56-4e74-9155-08e41dad48d5",
+    "effective": "2026-12-10",
+    "version": "2",
     "detected": "2026-10-18",
     "retrieved": "2026-10-18",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=072a3c7e-33fb-4a87-ba21-3d8dad3f5c48",
@@ -2453,19 +2439,7 @@
     "harmonised": true,
     "sha256": "39d46f0c0afbdc606ae0d36a1755b7678f833ba2f6b3891ade83d082b4f763f8",
     "indications": "1 INDICATIONS AND USAGE BIXLENVO is indicated as a complete regimen for the treatment of human immunodeficiency virus type 1 (HIV-1) infection in adults to replace the current antiretroviral regimen in those who are virologically suppressed (HIV-1 RNA less than 50 copies per mL) on a stable antiretroviral regimen with no known or suspected resistance to the individual components of BIXLENVO [see Clinical Studies (14) ] . BIXLENVO, a two-drug combination of bictegravir (BIC), a human immunodeficiency virus type 1 (HIV-1) integrase strand transfer inhibitor (INSTI), and lenacapavir (LEN), an HIV-1 capsid inhibitor, is indicated as a complete regimen for the treatment of HIV-1 in adults to replace the current antiretroviral regimen in those who are virologically suppressed (HIV-1 RNA less than 50 copies per mL) on a stable antiretroviral regimen with no known or suspected resistance to the individual components of BIXLENVO."
-   },
-   "rejectedCandidate": {
-    "setId": "b2a3ef0e-3ded-45d7-9ba6-f33c4d372dc1",
-    "effective": "2026-09-29",
-    "version": "2",
-    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b2a3ef0e-3ded-45d7-9ba6-f33c4d372dc1",
-    "failed": [
-     "applicationMatch"
-    ],
-    "firstSeen": "2026-12-18",
-    "lastSeen": "2026-12-21"
-   },
-   "alert": "label record found at openFDA but failed validation: applicationMatch — verified label kept (set ID 072a3c7e-33fb-4a87-ba21-3d8dad3f5c48, version 1 of 2026-08-27)"
+   }
   },
   {
    "id": "FDA:rasonque",
