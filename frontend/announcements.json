@@ -120,6 +120,13 @@
       ]
     },
     {
+      "title": "FDA Approves First Generic Progesterone Vaginal Gel",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOb0ZuSVZKWUxlM3FZVkZBTFRkbmVuN0Jpc1pPTE1HdWQ3MTc3UHZYR1NGQlJKaGRBdzdMQ21kVDJxRWtQZ0tqd1d1UHUxbmx2X0dTcmlEYnpsbFNRSEtPX1hhQTF6TFpRTUZSdXd3UFpQUmVGT0VqZ3VmSTZhZmdmZWcxWlVnN1hDM01aYnppWWU5c19iRnlsdDNlZnU5SEFqNU5sUENuSQ?oc=5",
+      "date": "2026-12-10",
+      "source": "FDA",
+      "names": []
+    },
+    {
       "title": "FDA approves teclistamab for relapsed or refractory multiple myeloma",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZ2l2dDE3cThhUENQVHJOYVBGLWoweWVNakhYR3pmSmJQTURJSHZ4ZlVRUHN3cHVMMXR2U2xaN3NXSzBRa00tTkdKcVFqNVBKUTZwaklNUW81UUhOd3dlZ29KYUdMbE95ZlhfMm00XzA4YjVlMnNyM1NfOWpoNHVGM0p2X3E4THJPMVdNYkZNNDROM1psX21aUm9ZcE9TaXBfSTV6NV9id1M1M00?oc=5",
       "date": "2026-12-10",
@@ -127,13 +134,6 @@
       "names": [
         "teclistamab"
       ]
-    },
-    {
-      "title": "FDA Approves First Generic Progesterone Vaginal Gel",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOb0ZuSVZKWUxlM3FZVkZBTFRkbmVuN0Jpc1pPTE1HdWQ3MTc3UHZYR1NGQlJKaGRBdzdMQ21kVDJxRWtQZ0tqd1d1UHUxbmx2X0dTcmlEYnpsbFNRSEtPX1hhQTF6TFpRTUZSdXd3UFpQUmVGT0VqZ3VmSTZhZmdmZWcxWlVnN1hDM01aYnppWWU5c19iRnlsdDNlZnU5SEFqNU5sUENuSQ?oc=5",
-      "date": "2026-12-10",
-      "source": "FDA",
-      "names": []
     },
     {
       "title": "Johnson & Johnson Receives FDA Approval for Expanded Multiple Myeloma Indications for Talvey and Tecvayli",
@@ -229,6 +229,15 @@
       ]
     },
     {
+      "title": "FDA grants accelerated approval to tirabrutinib for primary central nervous system lymphoma",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPaFZScXFCQ25CYl9sN25KM0pfc1g5bWFHMW9CcVJOZUo1OHdmNzc4VDdMa19POWpHTGFHVUFNcFdxSFEzeHpjYkR5QVcxSTg0VGRMSTkyVkRCNkEwYWlkYXVZUXI3X3dZXzFPVDh3b1hqMTZPaXFoS2dnaUdxNllGWFotYlZqMUZsQmgyVmdwSnFDOGFUN0xjYmZ1aUo0SWltNlRJUHRsX0ZmbHNlTnFrYV9PZTR5dWpoRnlWVVQ5NThlWFpjTEE?oc=5",
+      "date": "2026-12-03",
+      "source": "FDA",
+      "names": [
+        "tirabrutinib"
+      ]
+    },
+    {
       "title": "FDA Grants Accelerated Approval to Velexbru (tirabrutinib) for the Treatment of Primary Central Nervous System Lymphoma",
       "url": "https://www.drugs.com/newdrugs/fda-grants-accelerated-approval-velexbru-tirabrutinib-primary-central-nervous-lymphoma-6951.html",
       "date": "2026-12-03",
@@ -259,16 +268,6 @@
       ],
       "namesFrom": "Drugs.com",
       "nameLabel": "Bacfenssi (doxycycline hyclate)"
-    },
-    {
-      "title": "FDA approves bezuclastinib in combination with sunitinib for advanced gastrointestinal stromal tumors",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYzBhS2Z0Vm9xSlRZbjVTTjQ5WmdGYkxBWWJnSE1NejdDZkpNQUtvMUpxQVljUk02WUZoTmVDaDVIaXFtMVNSX05WM2ltYVZhVXlWbVFXMmFZR180aHczdng0ZHB0RkY4eURpT1pxOFcxZ3h4bm1XQjJIUkJlbTdCd1I3MWt5VW1WeHNrN3EyWDdoOXVVSzM2YndwSnFUSllRTjVZNXlhdVRuaDh4MDg1TDhMMWo2a3dDZVppcWF3NExIbWxod1BlMkZ1X1U?oc=5",
-      "date": "2026-11-24",
-      "source": "FDA",
-      "names": [
-        "bezuclastinib",
-        "sunitinib"
-      ]
     }
   ]
 }

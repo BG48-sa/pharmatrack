@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-21",
- "checkedAt": "2026-12-21T07:37:33Z",
+ "checkedAt": "2026-12-21T16:02:59Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -11,17 +11,25 @@
   "ecDecisionDays": 120
  },
  "summary": {
-  "total": 136,
-  "unresolved": 44,
+  "total": 137,
+  "unresolved": 45,
   "byStatus": {
-   "AWAITING_USPI": 20,
+   "AWAITING_USPI": 21,
    "AWAITING_EC_DECISION": 18,
    "AWAITING_SMPC": 6,
    "LABEL_AVAILABLE": 0,
    "LABEL_VERIFIED": 92
   },
   "alerts": 7,
-  "transitions": [],
+  "transitions": [
+   {
+    "id": "FDA:lohypto",
+    "drug": "Lohypto",
+    "from": null,
+    "to": "AWAITING_USPI",
+    "note": "new"
+   }
+  ],
   "closed": [],
   "retracted": []
  },
@@ -77,6 +85,31 @@
   }
  ],
  "entries": [
+  {
+   "id": "FDA:lohypto",
+   "jurisdiction": "FDA",
+   "drug": "Lohypto",
+   "inn": "lorundrostat",
+   "applicationNumber": null,
+   "approvalDate": "2026-12-18",
+   "sources": [
+    "novel"
+   ],
+   "summary": "To treat hypertension in combination with other antihypertensive drugs in adults who are not adequately controlled on other drugs",
+   "sponsor": null,
+   "biosimilar": null,
+   "status": "AWAITING_USPI",
+   "firstSeen": "2026-12-21",
+   "statusSince": "2026-12-21",
+   "history": [
+    {
+     "date": "2026-12-21",
+     "status": "AWAITING_USPI",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-21"
+  },
   {
    "id": "FDA:glemway",
    "jurisdiction": "FDA",
