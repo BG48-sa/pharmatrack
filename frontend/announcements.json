@@ -1,6 +1,23 @@
 {
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "items": [
+    {
+      "title": "FDA Approves Generic Nasal Spray for Treatment-Resistant Depression,",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPaXJNOGpDSUJzWEpDczFJVEZBX09ZTF9EbUdmdDZEYjBvR1VyOTFBR2RDQ1dJVmJwNFpMTU5LUE4tWnVRV1NlRzgyMTRuWlpMS0E4eUFjM0REV0FRX1c4NGxlM1RqV1ZhQW1CX095T2pmU1lFZVRVTzFiWW5FUWpVSEliRGJ4QnlGMDQybDFWLWgycjBHS2xwUDVCdzlEOHlWTWFLRWdNSmFLNVhKZndjYWw3a1FrcHpuUUwzOFVNZ2E0SlQzam1qY0x1dkFKSkdIOWdud25mT2c0WXdaN2l5MEJn?oc=5",
+      "date": "2026-12-21",
+      "source": "FDA",
+      "names": []
+    },
+    {
+      "title": "FDA Approves Lohypto (lorundrostat) for Adults with Hypertension Not Adequately Controlled on Other Antihypertensive Medications",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-lohypto-lorundrostat-adults-hypertension-not-adequately-controlled-other-6967.html",
+      "date": "2026-12-21",
+      "source": "Drugs.com",
+      "names": [
+        "lohypto",
+        "lorundrostat"
+      ]
+    },
     {
       "title": "FDA Approves New Fixed-Dose Combination Therapy for Weight Reduction and Long-Term Maintenance",
       "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNcHJBR1JUQkhXdDhzMnJmUkxyVy0xS0lQdDc4VlU3X3oxakRhb2lhSWZ0eGtWSDZBTk91NXgxVzdhZXU5Uk9LRzVWanUtVTJmUFFIOTJORXptWHNIRlZUaTJXM1l3WkJMbVR3OEk4NHgwZlFIUnUwUTdUcDhVY0ExWTRBbW84Q002d3ZJYVJocnZWMkdLdDg3eGhaMWw5WFVseXN3RUdZNTB2ZVU1NS1xUG4ydExRV0ZmMk9taTQ2OGkxdXhsak41bmpTVHVhUFJJQWxOdGdHdw?oc=5",
@@ -246,28 +263,6 @@
         "tirabrutinib",
         "velexbru"
       ]
-    },
-    {
-      "title": "Novo’s Ozempic Pill, the Only Oral GLP-1 Peptide for Adults with Type 2 Diabetes, Now FDA-Approved in a Higher 25 mg Dose",
-      "url": "https://www.drugs.com/newdrugs/novo-s-ozempic-pill-only-oral-glp-1-peptide-adults-type-2-diabetes-now-fda-approved-higher-25-mg-6950.html",
-      "date": "2026-12-03",
-      "source": "Drugs.com",
-      "names": [
-        "ozempic",
-        "semaglutide"
-      ]
-    },
-    {
-      "title": "FDA Approves First Locally Applied Treatment to Reduce Surgical Site Infections After Colorectal Surgery",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPN2tYT2poZVlmRGJ4V2hNLVVfUy1CQmFWY2tYUDlFMHhFSnBDZ2M1NzZOOGF1cVZEeHdSNjNmMDdQcWtOdTl6STFkZUFtUjFWOHBLM21XR2FnUHBBU2cwLWpZQm55UU1nWWFaaEZZNUJHVXlSQ0JIY1c4Y29SM3dZNUdaZzk0Tkw0b0I1QktSVm5nckc1X19xeWZXSUFRcFhDUGZCdm5ody16R09xZXlDVlhYbEtMVHpCX3dFdUZwMFFtLXBQUHd1YnlHdGcxMk8tWHZzVmZkZ3hlLU0?oc=5",
-      "date": "2026-11-24",
-      "source": "FDA",
-      "names": [
-        "bacfenssi",
-        "doxycycline"
-      ],
-      "namesFrom": "Drugs.com",
-      "nameLabel": "Bacfenssi (doxycycline hyclate)"
     }
   ]
 }
