@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-22",
- "checkedAt": "2026-12-22T10:46:32Z",
+ "checkedAt": "2026-12-22T16:11:12Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -15,32 +15,39 @@
   "unresolved": 44,
   "byStatus": {
    "AWAITING_USPI": 20,
-   "AWAITING_EC_DECISION": 17,
+   "AWAITING_EC_DECISION": 16,
    "AWAITING_SMPC": 7,
-   "LABEL_AVAILABLE": 0,
+   "LABEL_AVAILABLE": 1,
    "LABEL_VERIFIED": 93
   },
-  "alerts": 6,
+  "alerts": 7,
   "transitions": [
    {
-    "id": "FDA:arayhu",
-    "drug": "Arayhu",
-    "from": "AWAITING_USPI",
-    "to": "LABEL_VERIFIED",
-    "note": "USPI verified: set ID 3b7f19db-7771-4f71-95d0-dbbd2bed054a, label version 1 of 2026-12-17"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006892",
-    "drug": "Kizfizo",
+    "id": "EMA:EMEA/H/C/007167",
+    "drug": "Aumseqa",
     "from": "AWAITING_EC_DECISION",
     "to": "AWAITING_SMPC",
-    "note": "authorised 2026-12-17 (EU Union Register)"
+    "note": "authorised 2026-12-21 (EU Union Register)"
+   },
+   {
+    "id": "EMA:EMEA/H/C/007167",
+    "drug": "Aumseqa",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_AVAILABLE",
+    "note": "product information listed by EMA (updated 2026-10-05) — awaiting the weekly label refresh"
    }
   ],
   "closed": [],
   "retracted": []
  },
  "alerts": [
+  {
+   "id": "FDA:arayhu",
+   "drug": "Arayhu",
+   "jurisdiction": "FDA",
+   "status": "LABEL_VERIFIED",
+   "message": "openFDA no longer returns the verified label — check DailyMed"
+  },
   {
    "id": "FDA:voceryq",
    "drug": "Voceryq",
@@ -372,7 +379,8 @@
     "sha256": "129bb899f4fd1a15fe17790f4ce1833581f8e1331f541d530a026835de78d656",
     "indications": "1 INDICATIONS AND USAGE ARAYHU is indicated for the treatment of attention-deficit/hyperactivity disorder (ADHD) in adult and pediatric patients 6 years of age and older. ARAYHU is indicated as an integral part of a total treatment program for ADHD that may include other measures (psychological, educational, social) for patients with ADHD. ARAYHU is a selective norepinephrine reuptake inhibitor indicated for the treatment of ADHD in adults and pediatric patients 6 years of age and older. ( 1 )",
     "note": "label read from DailyMed; openFDA does not serve this SPL yet"
-   }
+   },
+   "alert": "openFDA no longer returns the verified label — check DailyMed"
   },
   {
    "id": "FDA:velexbru",
@@ -3630,6 +3638,48 @@
    "note": "biosimilar: no SPL at openFDA or DailyMed 229 days after approval — expected until commercial launch"
   },
   {
+   "id": "EMA:EMEA/H/C/007167",
+   "jurisdiction": "EMA",
+   "drug": "Aumseqa",
+   "inn": "Aumolertinib",
+   "emaNumber": "EMEA/H/C/007167",
+   "slug": "aumseqa",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/aumseqa",
+   "opinionDate": "2026-11-12",
+   "summary": "Aumseqa as monotherapy is indicated for: • the first‑line treatment of adult patients with advanced non‑small cell lung cancer (NSCLC) whose tumours have EGFR exon 19 deletions or exon 21 (L858R) substitution mutations (for biomarker‑based patient selection, see section 4.2). • the treatment of adult patients with advanced EGFR T790M mutation‑positive NSCLC (for biomarker‑based patient selection, see section 4.2). Treatment with Aumseqa should be initiated by a physician experienced in the use of anticancer medicinal products.",
+   "holder": "SFL Pharmaceuticals Deutschland GmbH",
+   "status": "LABEL_AVAILABLE",
+   "firstSeen": "2026-11-17",
+   "statusSince": "2026-12-22",
+   "history": [
+    {
+     "date": "2026-11-17",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    },
+    {
+     "date": "2026-12-22",
+     "status": "AWAITING_SMPC",
+     "note": "authorised 2026-12-21 (EU Union Register)"
+    },
+    {
+     "date": "2026-12-22",
+     "status": "LABEL_AVAILABLE",
+     "note": "product information listed by EMA (updated 2026-10-05) — awaiting the weekly label refresh"
+    }
+   ],
+   "lastChecked": "2026-12-22",
+   "decisionDate": "2026-12-21",
+   "decisionSource": "EU Union Register",
+   "label": {
+    "url": "https://www.ema.europa.eu/en/documents/product-information/aumseqa-epar-product-information_en.pdf",
+    "detected": "2026-12-22",
+    "emaUpdated": "2026-10-05",
+    "source": "EMA product information (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/007167"
+   }
+  },
+  {
    "id": "EMA:EMEA/H/C/006892",
    "jurisdiction": "EMA",
    "drug": "Kizfizo",
@@ -4754,29 +4804,6 @@
    "opinionDate": "2026-11-12",
    "summary": "Baxfendy is indicated for the treatment of adult patients with arterial hypertension insufficiently controlled with at least two antihypertensive medicinal products (see section 5.1).",
    "holder": "AstraZeneca AB",
-   "status": "AWAITING_EC_DECISION",
-   "firstSeen": "2026-11-17",
-   "statusSince": "2026-11-17",
-   "history": [
-    {
-     "date": "2026-11-17",
-     "status": "AWAITING_EC_DECISION",
-     "note": "entered the queue"
-    }
-   ],
-   "lastChecked": "2026-12-22"
-  },
-  {
-   "id": "EMA:EMEA/H/C/007167",
-   "jurisdiction": "EMA",
-   "drug": "Aumseqa",
-   "inn": "Aumolertinib",
-   "emaNumber": "EMEA/H/C/007167",
-   "slug": "aumseqa",
-   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/aumseqa",
-   "opinionDate": "2026-11-12",
-   "summary": "Aumseqa as monotherapy is indicated for: • the first‑line treatment of adult patients with advanced non‑small cell lung cancer (NSCLC) whose tumours have EGFR exon 19 deletions or exon 21 (L858R) substitution mutations (for biomarker‑based patient selection, see section 4.2). • the treatment of adult patients with advanced EGFR T790M mutation‑positive NSCLC (for biomarker‑based patient selection, see section 4.2). Treatment with Aumseqa should be initiated by a physician experienced in the use of anticancer medicinal products.",
-   "holder": "SFL Pharmaceuticals Deutschland GmbH",
    "status": "AWAITING_EC_DECISION",
    "firstSeen": "2026-11-17",
    "statusSince": "2026-11-17",
