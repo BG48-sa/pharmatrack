@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-22",
- "checkedAt": "2026-12-22T01:01:21Z",
+ "checkedAt": "2026-12-22T10:46:32Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -12,16 +12,31 @@
  },
  "summary": {
   "total": 137,
-  "unresolved": 45,
+  "unresolved": 44,
   "byStatus": {
-   "AWAITING_USPI": 21,
-   "AWAITING_EC_DECISION": 18,
-   "AWAITING_SMPC": 6,
+   "AWAITING_USPI": 20,
+   "AWAITING_EC_DECISION": 17,
+   "AWAITING_SMPC": 7,
    "LABEL_AVAILABLE": 0,
-   "LABEL_VERIFIED": 92
+   "LABEL_VERIFIED": 93
   },
   "alerts": 6,
-  "transitions": [],
+  "transitions": [
+   {
+    "id": "FDA:arayhu",
+    "drug": "Arayhu",
+    "from": "AWAITING_USPI",
+    "to": "LABEL_VERIFIED",
+    "note": "USPI verified: set ID 3b7f19db-7771-4f71-95d0-dbbd2bed054a, label version 1 of 2026-12-17"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006892",
+    "drug": "Kizfizo",
+    "from": "AWAITING_EC_DECISION",
+    "to": "AWAITING_SMPC",
+    "note": "authorised 2026-12-17 (EU Union Register)"
+   }
+  ],
   "closed": [],
   "retracted": []
  },
@@ -317,17 +332,47 @@
    "summary": null,
    "sponsor": "Rosemont Pharms",
    "biosimilar": null,
-   "status": "AWAITING_USPI",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-12-12",
-   "statusSince": "2026-12-12",
+   "statusSince": "2026-12-22",
    "history": [
     {
      "date": "2026-12-12",
      "status": "AWAITING_USPI",
      "note": "entered the queue"
+    },
+    {
+     "date": "2026-12-22",
+     "status": "LABEL_VERIFIED",
+     "note": "USPI verified: set ID 3b7f19db-7771-4f71-95d0-dbbd2bed054a, label version 1 of 2026-12-17"
     }
    ],
-   "lastChecked": "2026-12-22"
+   "lastChecked": "2026-12-22",
+   "checks": {
+    "applicationMatch": true,
+    "nameMatch": true,
+    "nameBasis": "brand",
+    "indicationsPresent": true,
+    "prescription": false,
+    "harmonised": true
+   },
+   "label": {
+    "setId": "3b7f19db-7771-4f71-95d0-dbbd2bed054a",
+    "splId": "62d69033-94e1-d7cc-e063-6294a90a54f6",
+    "effective": "2026-12-17",
+    "version": "1",
+    "detected": "2026-12-22",
+    "retrieved": "2026-12-22",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b7f19db-7771-4f71-95d0-dbbd2bed054a",
+    "source": "DailyMed SPL (US Prescribing Information; not yet served by openFDA)",
+    "usBrand": "ARAYHU",
+    "usGeneric": "atomoxetine hydrochloride",
+    "applicationNumber": "NDA221259",
+    "harmonised": false,
+    "sha256": "129bb899f4fd1a15fe17790f4ce1833581f8e1331f541d530a026835de78d656",
+    "indications": "1 INDICATIONS AND USAGE ARAYHU is indicated for the treatment of attention-deficit/hyperactivity disorder (ADHD) in adult and pediatric patients 6 years of age and older. ARAYHU is indicated as an integral part of a total treatment program for ADHD that may include other measures (psychological, educational, social) for patients with ADHD. ARAYHU is a selective norepinephrine reuptake inhibitor indicated for the treatment of ADHD in adults and pediatric patients 6 years of age and older. ( 1 )",
+    "note": "label read from DailyMed; openFDA does not serve this SPL yet"
+   }
   },
   {
    "id": "FDA:velexbru",
@@ -3585,6 +3630,36 @@
    "note": "biosimilar: no SPL at openFDA or DailyMed 229 days after approval — expected until commercial launch"
   },
   {
+   "id": "EMA:EMEA/H/C/006892",
+   "jurisdiction": "EMA",
+   "drug": "Kizfizo",
+   "inn": "temozolomide",
+   "emaNumber": "EMEA/H/C/006892",
+   "slug": "kizfizo",
+   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/kizfizo",
+   "opinionDate": "2026-10-15",
+   "summary": "Kizfizo is indicated for the treatment of: • adult patients with newly‑diagnosed glioblastoma multiforme concomitantly with radiotherapy (RT) and subsequently as monotherapy treatment. • children from the age of one year, adolescents and adult patients with malignant glioma, such as glioblastoma multiforme or anaplastic astrocytoma, showing recurrence or progression after standard therapy. Kizfizo should be prescribed by physicians experienced in the treatment of brain tumours.",
+   "holder": "ORPHELIA Pharma",
+   "status": "AWAITING_SMPC",
+   "firstSeen": "2026-10-18",
+   "statusSince": "2026-12-22",
+   "history": [
+    {
+     "date": "2026-10-18",
+     "status": "AWAITING_EC_DECISION",
+     "note": "entered the queue"
+    },
+    {
+     "date": "2026-12-22",
+     "status": "AWAITING_SMPC",
+     "note": "authorised 2026-12-17 (EU Union Register)"
+    }
+   ],
+   "lastChecked": "2026-12-22",
+   "decisionDate": "2026-12-17",
+   "decisionSource": "EU Union Register"
+  },
+  {
    "id": "EMA:EMEA/H/C/006632",
    "jurisdiction": "EMA",
    "drug": "Foundayo",
@@ -4761,29 +4836,6 @@
     "source": "EMA product information (Annex I, SmPC)",
     "emaNumber": "EMEA/H/C/006241"
    }
-  },
-  {
-   "id": "EMA:EMEA/H/C/006892",
-   "jurisdiction": "EMA",
-   "drug": "Kizfizo",
-   "inn": "temozolomide",
-   "emaNumber": "EMEA/H/C/006892",
-   "slug": "kizfizo",
-   "emaUrl": "https://www.ema.europa.eu/en/medicines/human/EPAR/kizfizo",
-   "opinionDate": "2026-10-15",
-   "summary": "Kizfizo is indicated for the treatment of: • adult patients with newly‑diagnosed glioblastoma multiforme concomitantly with radiotherapy (RT) and subsequently as monotherapy treatment. • children from the age of one year, adolescents and adult patients with malignant glioma, such as glioblastoma multiforme or anaplastic astrocytoma, showing recurrence or progression after standard therapy. Kizfizo should be prescribed by physicians experienced in the treatment of brain tumours.",
-   "holder": "ORPHELIA Pharma",
-   "status": "AWAITING_EC_DECISION",
-   "firstSeen": "2026-10-18",
-   "statusSince": "2026-10-18",
-   "history": [
-    {
-     "date": "2026-10-18",
-     "status": "AWAITING_EC_DECISION",
-     "note": "entered the queue"
-    }
-   ],
-   "lastChecked": "2026-12-22"
   },
   {
    "id": "EMA:EMEA/H/C/006937",
