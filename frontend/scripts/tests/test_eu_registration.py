@@ -49,6 +49,58 @@ class JudgeTests(unittest.TestCase):
         self.assertEqual(reg.recorded_numbers({'euNumbers': ['EU/1/25/2006']}, e, 'a'), ['EU/1/25/2006'])
 
 
+def register_page(num, status, *procedures):
+    rows = [{'type': t, 'ema_number': n, 'closed': c, 'decision': {'number': no, 'date': d}} for t, n, c, no, d in
+            (('Centralised - Authorisation', num, '2022-08-26', '(2022) 1', '2022-08-24'), *procedures)]
+    return ('var dataSet_product_information = ' + json.dumps([{'type': 'name', 'value': 'X', 'meta': {'status_name': status}}])
+            + ';\n var dataSet_proc = ' + json.dumps(rows) + ';\n')
+
+
+class EndedTests(unittest.TestCase):
+    """EMA's table says authorised, the Union Register says ended (Roctavian, 28.12.2026)."""
+    WITHDRAWAL = ('Centralised - Withdrawal', None, '2026-05-05', '(2026) 3038', '2026-04-30')
+    MED = {'n': 'Roctavian', 'num': 'EMEA/H/C/005830', 'eu': 'EU/1/22/1668', 'd': '2022-08-24'}
+    ACT, NACT = [{'eu': 'EU/1/20/1519', 'name': 'Other'}], [{'eu': 'EU/1/22/1668', 'name': 'Roctavian'}]
+    RW = {'st': 'Withdrawn', 'd': '2026-04-30', 'dec': 'C(2026) 3038', 'id': 1668}
+
+    def flag(self, med, page='', active=ACT, inactive=NACT, previous=None):
+        m, self.fetched = dict(med), []
+        n, open_ = reg.flag_ended([m], active, inactive, previous or {}, lambda s: self.fetched.append(s) or page)
+        return m.get('rw'), open_
+
+    def test_withdrawn_with_the_decision_and_no_second_download(self):
+        page = register_page('EMEA/H/C/5830', 'WITHDRAWN', self.WITHDRAWAL)
+        self.assertEqual(self.flag(self.MED, page), (self.RW, []))
+        self.assertEqual(self.flag(self.MED, '', previous={self.MED['num']: self.RW})[0], self.RW)
+        self.assertEqual(self.fetched, [])
+
+    def test_expired_without_a_decision(self):
+        page = register_page('EMEA/H/C/005830', 'EXPIRED', ('Centralised - Withdrawal (sunset clause)', None, '2019-04-13', None, None))
+        self.assertEqual(self.flag(self.MED, page)[0], {'st': 'Expired', 'd': '2019-04-13', 'id': 1668})
+
+    def test_never_without_proof(self):
+        for name, page in (('no page', ''), ('active', register_page('EMEA/H/C/005830', 'ACTIVE', self.WITHDRAWAL)),
+                           ('another medicine', register_page('EMEA/H/C/006000', 'WITHDRAWN', self.WITHDRAWAL)),
+                           ('no end recorded', register_page('EMEA/H/C/005830', 'WITHDRAWN'))):
+            with self.subTest(name):
+                self.assertEqual(self.flag(self.MED, page), (None, ['Roctavian']))
+
+    def test_active_again_drops_the_note_an_outage_keeps_it(self):
+        prev = {self.MED['num']: self.RW}
+        self.assertIsNone(self.flag(self.MED, active=self.NACT, inactive=self.ACT, previous=prev)[0])
+        self.assertEqual(self.flag(self.MED, active=[], inactive=[], previous=prev)[0], self.RW)
+
+    def test_unnumbered_namesake_is_decided_by_the_product_number(self):
+        med = {k: v for k, v in self.MED.items() if k != 'eu'}
+        self.assertEqual(self.flag(med, register_page('EMEA/H/C/005830', 'WITHDRAWN', self.WITHDRAWAL))[0], self.RW)
+        self.assertEqual(self.flag(med, register_page('EMEA/H/C/006000', 'WITHDRAWN', self.WITHDRAWAL)), (None, []))
+
+    def test_many_at_once_are_a_fault(self):
+        meds = [{'n': f'M{i}', 'num': f'N{i}', 'eu': f'EU/1/20/{1000 + i}'} for i in range(reg.ENDED_MAX + 1)]
+        n, _ = reg.flag_ended(meds, [], [], {m['num']: self.RW for m in meds}, None)
+        self.assertEqual((n, [m for m in meds if m.get('rw')]), (0, []))
+
+
 class AssignTests(unittest.TestCase):
     def assign(self, authorised, gone=(), active=(), inactive=(), decisions=None, previous=None):
         rows = lambda x: [{'eu': e, 'name': n} for e, n in x]  # noqa: E731

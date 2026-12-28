@@ -15,6 +15,7 @@ import {
 import { describeUsApproval } from '../services/usApproval';
 import { flagStageOf } from '../services/emaFlags';
 import { euOutlookOf } from '../services/euOutlook';
+import { registerEndOf } from '../services/euRegister';
 import { EuAnnexInfo, euAnnexFor } from '../services/euLabelSource';
 import { fdaLinkFor } from '../services/drugsAtFda';
 import { targetsOf } from '../services/targetAgents';
@@ -68,6 +69,8 @@ const shareText = (d: DrugDetailData): string => {
   else if (d.expectedDecision) lines.push(`EU decision expected ~${d.expectedDecision} (estimate: positive CHMP opinion + 67 days; European Commission decision pending)`);
   else if (d.emaApprovalDate && /^\d/.test(d.emaApprovalDate)) lines.push(`EU marketing authorisation: ${d.emaApprovalDate}${d.statusNote ? ` (${d.statusNote})` : ''}${d.sourceNote ? ` (${d.sourceNote})` : ''}`);
   else if (d.emaApprovalDate && /^Same substance/.test(d.emaApprovalDate)) lines.push(`EU: ${d.emaApprovalDate} — not this product`);
+  const ended = registerEndOf(d, (iso) => iso);
+  if (ended) lines.push(`${ended.text} ${ended.url}`);
   const outlook = euOutlookOf(d);
   if (outlook) lines.push(`EU: not authorised — ${outlook.text}${outlook.date ? ` (${outlook.date})` : ''}`);
   if (d.badge) lines.push(`Type: ${d.badge}`);
@@ -111,6 +114,7 @@ export const DrugDetailContent: React.FC<{
   const trialQuery = data.genericName && data.genericName !== '—' ? data.genericName : data.brandName;
   const hasEma = !!data.emaApprovalDate && /^\d/.test(data.emaApprovalDate);
   const outlook = euOutlookOf(data);
+  const ended = registerEndOf(data, formatPretty);
   // EU wording taken from a Commission decision annex instead of EMA's PDF: says so.
   const [annex, setAnnex] = useState<EuAnnexInfo | null>(null);
   useEffect(() => {
@@ -199,6 +203,18 @@ export const DrugDetailContent: React.FC<{
         </div>
       )}
 
+      {/* EMA's table and the Commission's register disagree: both are told. */}
+      {ended && (
+        <div className="mb-4 bg-amber-50 border border-amber-200 rounded-2xl p-4">
+          <p className="text-[10px] uppercase tracking-wider text-amber-700 font-semibold mb-1">EU status</p>
+          <p className="text-base font-bold text-amber-900 leading-snug">{ended.short}</p>
+          <p className="text-[11px] text-amber-800 mt-1.5 leading-snug">
+            {ended.text}{' '}
+            <a href={ended.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline">Register entry</a>
+          </p>
+        </div>
+      )}
+
       {/* New or changed EU uses (CHMP opinion) that the label below does not carry yet. */}
       {!(data.statusNote && !/^Conditional MA converted/.test(data.statusNote)) && <EuExtensions emaUrl={data.emaUrl} />}
 
@@ -274,6 +290,7 @@ export const DrugDetailContent: React.FC<{
               {data.statusNote && /^Conditional MA converted/.test(data.statusNote) && (
                 <span className="block text-[11px] font-normal text-slate-500 mt-0.5">conditional at grant · converted to full MA {formatPretty(data.statusNote.replace(/^.* /, ''))}</span>
               )}
+              {ended && <span className="block text-[11px] font-semibold text-amber-800 leading-snug mt-0.5">{ended.short}</span>}
               {data.sourceNote && (
                 <span className="block text-[11px] font-normal text-slate-500 mt-0.5">{data.sourceNote}</span>
               )}

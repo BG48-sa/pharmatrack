@@ -2,6 +2,7 @@ import React from 'react';
 import { DrugDetailData } from '../types';
 import { describeUsApproval } from '../services/usApproval';
 import { euOutlookOf } from '../services/euOutlook';
+import { registerEndOf } from '../services/euRegister';
 import { CheckCircle2, Hourglass, MinusCircle, ExternalLink, MapPin } from 'lucide-react';
 
 /**
@@ -65,9 +66,11 @@ const AccessStatus: React.FC<{ data: DrugDetailData }> = ({ data }) => {
   // EU regulatory status
   let eu: { s: State; d: string };
   const outlook = euOutlookOf(data);
+  const ended = registerEndOf(data, fmt);
   if (data.expectedDecision) eu = { s: 'pending', d: `Decision expected ~${fmt(data.expectedDecision)}` };
   else if (data.statusNote && !/^Conditional MA converted/.test(data.statusNote)) eu = { s: 'no', d: data.statusNote.replace(/ (\d{4}-\d{2}-\d{2})$/, (_, d) => ` ${fmt(d)}`) };
   else if (data.emaApprovalDate && /^Same substance/.test(data.emaApprovalDate)) eu = { s: 'no', d: `${data.emaApprovalDate} — not this product` };
+  else if (ended) eu = { s: 'no', d: ended.short };
   else if (fmt(data.emaApprovalDate)) eu = { s: 'yes', d: `Authorised ${fmt(data.emaApprovalDate)}` };
   else if (outlook) eu = { s: outlook.state, d: `${outlook.text}${outlook.date ? ` · ${fmt(outlook.date)}` : ''}` };
   else if (data.emaApprovalDate === 'Not in EMA') eu = { s: 'no', d: 'Not centrally authorised' };

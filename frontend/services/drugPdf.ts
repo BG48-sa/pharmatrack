@@ -19,6 +19,7 @@ import { describeUsApproval } from './usApproval';
 import { flagStageOf, flagSuffix } from './emaFlags';
 import { euAnnexFor } from './euLabelSource';
 import { euOutlookOf } from './euOutlook';
+import { registerEndOf } from './euRegister';
 
 const fmtDate = (val?: string): string => {
   if (!val) return '';
@@ -229,6 +230,9 @@ export const buildDrugPdf = async (d: DrugDetailData): Promise<{ bytes: ArrayBuf
     );
   }
 
+  const ended = registerEndOf(d, fmtDate);
+  if (ended) callout('EU status', ended.short, ended.text, '#fffbeb', '#fde68a', '#92400e');
+
   // ── Approvals ────────────────────────────────────────────────────────────
   heading('Approvals');
   const us = describeUsApproval(d, fmtDate);
@@ -240,6 +244,7 @@ export const buildDrugPdf = async (d: DrugDetailData): Promise<{ bytes: ArrayBuf
     d.statusNote && /^Conditional MA converted/.test(d.statusNote)
       ? `Conditional at grant, converted to full MA ${fmtDate(d.statusNote.replace(/^.* /, ''))}`
       : '',
+    ended?.short || '',
     d.sourceNote || '',
   ].filter(Boolean).join(' · ');
   const noLongerAuthorised = !!d.statusNote && !/^Conditional MA converted/.test(d.statusNote);

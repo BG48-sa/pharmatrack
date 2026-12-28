@@ -106,6 +106,7 @@ export interface EmaMedicine extends EmaFlags {
   indSrc?: 'smpc' | 'opinion';  // 'ind' is the SmPC section 4.1 wording / the full wording of the CHMP opinion (else EMA's abbreviated medicine table)
   indRet?: string;  // date the SmPC text was retrieved from EMA (YYYY-MM-DD)
   indT?: string[];  // age phrases of EMA's table where it disagrees with the SmPC
+  rw?: EuRegisterEnd; // EMA's table says authorised, the EU Union Register says the authorisation has ended
 }
 
 // A medicine with a CHMP opinion adopted but no MA yet — the European
@@ -146,6 +147,14 @@ export interface EmaGoneItem extends EmaFlags {
   ex?: boolean;      // e is the latest EC decision date, not an explicit withdrawal date
   d?: string;        // original marketing-authorisation date, if it ever had one
   op?: string;       // CHMP opinion date, if recorded
+}
+
+/** End of an authorisation in the Commission's Union Register (scripts/smpc/eu_registration.py). */
+export interface EuRegisterEnd {
+  st: string;       // 'Withdrawn', 'Expired', …
+  d: string;        // date of the Commission decision, else of the register entry (YYYY-MM-DD)
+  dec?: string;     // Commission decision number, e.g. 'C(2026) 3038'
+  id: number;       // register page h<id>.htm
 }
 
 export interface EmaData {

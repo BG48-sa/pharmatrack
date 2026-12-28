@@ -568,6 +568,8 @@ if len(_active) < 1000 or len(_inactive) < 300:     # outage page or truncated d
     _active, _inactive = [], []
 numbered = eu_registration.assign(authorised, gone, _active, _inactive, register,
                                   {r.get("num"): r["eu"] for k in ("authorised", "gone") for r in _before.get(k) or [] if r.get("eu")})
+ended_n, ended_open = eu_registration.flag_ended(authorised, _active, _inactive,
+                                                   {r.get("num"): r["rw"] for r in _before.get("authorised") or [] if r.get("rw")})
 _twice, _ledger = eu_registration.reissued({"authorised": authorised, "gone": gone}), _json("label-fingerprints.json")
 wrong_label = []
 for m in authorised:
@@ -668,6 +670,8 @@ print(
 )
 print(f"EU registration numbers: {numbered} of {len(authorised)} authorised medicines"
       + ("" if _active else " (register lists not available — numbers of earlier builds)"))
+print(f"Authorised in EMA's table, ended in the Union Register: {ended_n}"
+      + (f" (not confirmed on the register's page: {'; '.join(ended_open)})" if ended_open else ""))
 if wrong_label:
     print("WARN: label text refused, not this authorisation's document: " + "; ".join(wrong_label))
 if dates_recovered:

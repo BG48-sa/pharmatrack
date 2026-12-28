@@ -30,6 +30,7 @@ import json
 import os
 import re
 import unicodedata
+import urllib.request
 
 # judge() → states a label must not have: each needs evidence AGAINST the label;
 # missing evidence never condemns one. The other two are 'match' and
@@ -206,3 +207,84 @@ def assign(authorised, gone, active, inactive, decisions, previous):
         if eu and not claimed.get(eu):
             g['eu'] = eu
     return sum(1 for m in authorised if m.get('eu'))
+
+
+# ------------------------------------- authorisations the register says have ended
+# EMA's medicine table can call a medicine "Authorised" years after the Commission
+# withdrew it (28.12.2026: 21 of 1,583, the oldest from 2019). The app keeps them in
+# EMA's list and adds what the register says: `rw` = {st, d, dec?, id}.
+PAGE_URL = 'https://ec.europa.eu/health/documents/community-register/html/h%s.htm'
+ENDED_MAX = 60     # more than this at once is a fault of ours or of the download
+
+
+def fetch_page(serial_no):
+    try:
+        req = urllib.request.Request(PAGE_URL % serial_no, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read().decode('utf-8', 'replace')
+    except OSError:
+        return ''
+
+
+def _product_number(num):
+    m = re.match(r'EMEA/H/C/0*(\d+)', str(num or ''))      # the register also writes EMEA/H/C/315
+    return m.group(1) if m else None
+
+
+def ended(page, num):
+    """{'st', 'd', 'dec'?} from a medicine's register page, or None unless the page is that
+    of EMA product number `num` and gives it an ended status with a date."""
+    def rows(var):
+        m = re.search(var + r' = (\[.*?\]);\s*\n', page or '', re.S)
+        try:
+            return json.loads(m.group(1), strict=False) if m else []
+        except ValueError:
+            return []
+    status = next(((r.get('meta') or {}).get('status_name') for r in rows('dataSet_product_information') if r.get('type') == 'name'), '')
+    procedures = rows('dataSet_proc')
+    if not status or status == 'ACTIVE' or _product_number(num) not in {_product_number(p.get('ema_number')) for p in procedures} - {None}:
+        return None
+    ends = [p for p in procedures if re.search(r'withdrawal|revocation|expir|sunset|non-renewal', str(p.get('type')), re.I)]
+    if not ends:
+        return None
+    last = max(ends, key=lambda p: str((p.get('decision') or {}).get('date') or p.get('closed') or ''))
+    dec = last.get('decision') or {}
+    out = {'st': status.capitalize(), 'd': dec.get('date') or last.get('closed')}
+    if dec.get('date') and dec.get('number'):
+        out['dec'] = 'C' + dec['number']
+    return out if re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(out['d'] or '')) else None
+
+
+def flag_ended(authorised, active, inactive, previous, fetch=fetch_page):
+    """Write `rw` onto authorised records that the register lists as no longer active.
+    previous: {product number: rw} of the last build — only new cases are fetched, and it
+    stands in while the register is unavailable. Returns (flagged, unconfirmed names)."""
+    act, nact = {serial(r['eu']) for r in active}, {serial(r['eu']) for r in inactive}
+    names = collections.defaultdict(set)
+    for r in inactive:
+        names[name_key(r['name'])].add(serial(r['eu']))
+    found, unconfirmed = {}, []
+    for m in authorised:
+        m.pop('rw', None)
+        s = serial(m.get('eu'))
+        # Without a number (names that swapped) the page's product number decides.
+        tries = [s] if s else sorted({x for k in name_keys(m.get('n')) for x in names.get(k, ())})
+        tries = [x for x in tries if x in nact and x not in act]
+        old = previous.get(m.get('num'))
+        if old and (not inactive or old.get('id') in tries):
+            found[m['num']] = old
+            continue
+        for x in tries:
+            hit = ended(fetch(x), m.get('num'))
+            if hit:
+                found[m['num']] = {**hit, 'id': x}
+                break
+        else:
+            if s and tries:
+                unconfirmed.append(m['n'])
+    if len(found) > ENDED_MAX:
+        return 0, [f'{len(found)} at once: none flagged']
+    for m in authorised:
+        if m.get('num') in found:
+            m['rw'] = found[m['num']]
+    return len(found), unconfirmed

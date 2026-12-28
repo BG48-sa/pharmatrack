@@ -19,6 +19,7 @@ import { getDataFreshness, EuLabelCheck } from '../services/liveData';
 import Loader from './Loader';
 import { EmaMedicine, EmaPipelineItem, EmaGoneItem, DrugDetailData } from '../types';
 import EmaBadges from './EmaBadges';
+import { describeRegisterEnd } from '../services/euRegister';
 import { findDiseaseMatches, DiseaseEntity, classForInn } from '../services/diseaseEntities';
 import DiseaseClassCard from './DiseaseClassCard';
 import {
@@ -160,6 +161,11 @@ const ApprovedCard: React.FC<{ m: EmaMedicine; isNew: boolean; onClick: () => vo
     </div>
     <AreaTags area={m.area} />
     <EmaBadges flags={m} className="mt-2" />
+    {m.rw && (
+      <p className="mt-2 inline-flex items-center px-2 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-semibold leading-snug">
+        {describeRegisterEnd(m.rw, fmt).short}
+      </p>
+    )}
   </button>
 );
 

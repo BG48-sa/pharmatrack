@@ -1,6 +1,7 @@
 import React from 'react';
 import { Drug, DrugDetailData } from '../types';
 import { Building2, Pill, Activity, Calendar, Globe, FileText } from 'lucide-react';
+import { registerEndOf } from '../services/euRegister';
 
 interface DrugListProps {
   drugs: Drug[];
@@ -23,6 +24,10 @@ const toDetail = (drug: Drug): DrugDetailData => ({
   labelStatusNote: drug.labelStatusNote,
   indicationFull: drug.indicationFull,
 });
+
+// EMA's table still says authorised, the EU Union Register says ended.
+const ended = (drug: Drug): string | undefined => registerEndOf(toDetail(drug), fmtDay)?.short;
+const fmtDay = (iso: string): string => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 // Approval → label hand-over state of a recently approved product (see
 // services/labelQueue.ts): has the official prescribing information arrived?
@@ -136,6 +141,7 @@ const DrugList: React.FC<DrugListProps> = ({ drugs, onSelect }) => {
               }`}>
                 {drug.emaApprovalDate}
               </div>
+              {ended(drug) && <p className="text-[11px] font-semibold text-amber-800 leading-snug mt-1 text-center">{ended(drug)}</p>}
             </div>
           </div>
 

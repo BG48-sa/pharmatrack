@@ -7,6 +7,7 @@ import { GitCompare, X, FileText } from 'lucide-react';
 import { describeUsApproval } from '../services/usApproval';
 import { flagStageOf, flagSuffix } from '../services/emaFlags';
 import { euOutlookOf } from '../services/euOutlook';
+import { registerEndOf } from '../services/euRegister';
 
 /**
  * Side-by-side comparison of two-to-many drugs. Reads the same normalised
@@ -33,6 +34,8 @@ const fmt = (val?: string): string => {
 
 const euStatus = (d: DrugDetailData): string => {
   if (d.expectedDecision) return `Decision expected ~${fmt(d.expectedDecision)}`;
+  const ended = registerEndOf(d, fmt);
+  if (ended) return `Authorised ${fmt(d.emaApprovalDate)} · ${ended.short}`;
   if (d.emaApprovalDate && /^\d/.test(d.emaApprovalDate)) return `Authorised ${fmt(d.emaApprovalDate)}`;
   const outlook = euOutlookOf(d);
   if (outlook) return `${outlook.text}${outlook.date ? ` · ${fmt(outlook.date)}` : ''}`;

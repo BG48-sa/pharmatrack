@@ -490,3 +490,8 @@ Added 6.12.2026 after the label job failed every run from 16.11. to 4.12. unnoti
 - **New year**: when FDA opens the 2027 novel page, add `scripts/data/novel-2027.xlsx`, set
   `manual-checks.json → fda_novel_roster` to year 2027 and add `"earlier": {"2026": <rows>}` so late
   additions to the 2026 page are still noticed.
+
+### Authorised in EMA's table, ended in the Union Register (28.12.2026)
+EMA's table can say "Authorised" years after a Commission withdrawal (21 medicines on 28.12.2026). They stay in the Approved
+list; `rw` on the record (written daily by `flag_ended` in `scripts/smpc/eu_registration.py`) makes every view say it
+(`services/euRegister.ts`). Set only when the medicine's own register page shows the same EMA product number and an ended status.
