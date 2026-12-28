@@ -79,6 +79,8 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FRONTEND = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(HERE, 'smpc'))
+import eu_registration  # noqa: E402
 
 LABEL_API = 'https://api.fda.gov/drug/label.json'
 EMA_PI_URL = 'https://www.ema.europa.eu/en/documents/product-information/{slug}-epar-product-information_en.pdf'
@@ -248,7 +250,7 @@ class Queue:
     def retract(self, e, reason):
         """The ONE way out of LABEL_VERIFIED: the verification itself turned out
         to be wrong (the document it rested on belongs to another product).
-        The entry goes back to AWAITING_USPI, the disproved evidence moves from
+        The entry goes back to AWAITING_USPI (EU: AWAITING_SMPC), the disproved evidence moves from
         `label` into an audit record `retraction` (date, reason, set ID, version,
         hash, when it had been verified) and the step is written into the
         history. Gate G8 lets a verified entry fall back only with this record.
@@ -256,17 +258,18 @@ class Queue:
         check is an alert, never a regression (set_status)."""
         if e.get('status') != S_VERIFIED:
             return
+        back = S_AWAITING_SMPC if e.get('jurisdiction') == 'EMA' else S_AWAITING_USPI
         prev = e.pop('label', None) or {}
         e['retraction'] = {'date': self.today, 'reason': reason, 'verifiedSince': e.get('statusSince'),
-                           **{k: prev.get(k) for k in ('setId', 'version', 'effective', 'sha256', 'url', 'source') if prev.get(k)}}
+                           **{k: prev.get(k) for k in ('setId', 'version', 'effective', 'sha256', 'url', 'source', 'emaNumber', 'euNumber', 'retrieved') if prev.get(k)}}
         for k in ('checks', 'rejectedCandidate', 'alert'):
             e.pop(k, None)
         note = f'verification retracted: {reason}'
-        self.transitions.append((e['id'], e.get('drug'), S_VERIFIED, S_AWAITING_USPI, note))
+        self.transitions.append((e['id'], e.get('drug'), S_VERIFIED, back, note))
         self.retracted.append((e['id'], e.get('drug'), reason))
-        e['status'] = S_AWAITING_USPI
+        e['status'] = back
         e['statusSince'] = self.today
-        e.setdefault('history', []).append({'date': self.today, 'status': S_AWAITING_USPI, 'note': note})
+        e.setdefault('history', []).append({'date': self.today, 'status': back, 'note': note})
         e['history'] = e['history'][-HISTORY_CAP:]
 
     def drop(self, id_, why):
@@ -842,6 +845,9 @@ def reconcile_eu(q, fe, today, window, probe, log, feed=None):
     idx = read_json(os.path.join(fe, 'smpc-index.json'), {}) or {}
     idx_drugs = idx.get('drugs') or {}
     failed_last_run = set(idx.get('failed') or [])
+    rejected = idx.get('rejected') or {}           # PDFs the extractor refused: another authorisation's document
+    ledger = read_json(os.path.join(fe, 'label-fingerprints.json'), {}) or {}
+    twice = eu_registration.reissued(ema)
     seen = set()
 
     for m in ema.get('pipeline') or []:
@@ -873,17 +879,34 @@ def reconcile_eu(q, fe, today, window, probe, log, feed=None):
             q.set_status(e, S_AWAITING_SMPC, f'authorised {d} ({e["decisionSource"]})')
         if not e.get('summary'):
             e['summary'] = m.get('ind')
+        # Whose label is it? (smpc/eu_registration.py) A verification that rested on
+        # another authorisation's document is withdrawn on the record — also when the
+        # extractor has replaced that document in the meantime.
+        state, why = eu_registration.judge_extract(m, os.path.join(fe, 'smpc-data'), slug, ledger, twice) if slug else ('unknown', '')
+        rej = rejected.get(slug) or {}
+        if state in eu_registration.BAD:
+            q.retract(e, f'the ingested label is not the product information of {m.get("eu") or num}: {why}')
+            e.pop('label', None)
+            e['note'] = f'label text refused: {why}'
+            q.set_status(e, S_AWAITING_SMPC, e['note'])
+            continue
+        if rej.get('storedWithdrawn') and e.get('label') and (why == 'no extract' or e['label'].get('url') == rej.get('url')):
+            q.retract(e, f'the ingested label was not the product information of {m.get("eu") or num}: {rej.get("why")}')
         if m.get('indSrc') == 'smpc' and slug:
             ok, retrieved, url, sha, problems = smpc_extract_ok(fe, slug)
             if ok:
+                doc = read_json(os.path.join(fe, 'smpc-data', f'{slug}.json'), {})
                 sha = sha or (idx_drugs.get(slug) or {}).get('sha')
                 prev = e.get('label') or {}
                 if e['status'] == S_VERIFIED and prev.get('sha256') and sha and prev.get('sha256') != sha:
                     e.setdefault('history', []).append({'date': today, 'status': S_VERIFIED, 'note': f'SmPC extract revised (retrieved {retrieved})'})
                     e['history'] = e['history'][-HISTORY_CAP:]
                 e['label'] = {'url': url or EMA_PI_URL.format(slug=slug), 'retrieved': retrieved or m.get('indRet'), 'detected': prev.get('detected') or retrieved or today,
-                              'sha256': sha or prev.get('sha256'), 'source': 'EMA product information (Annex I, SmPC)', 'emaNumber': num}
-                q.set_status(e, S_VERIFIED, f'SmPC extract verified (4.1 + 4.2), retrieved {e["label"]["retrieved"]}')
+                              'sha256': sha or prev.get('sha256'),
+                              'source': f'European Commission decision annex of {doc["annexDate"]} (Annex I, SmPC)' if doc.get('annexDate') else 'EMA product information (Annex I, SmPC)', 'emaNumber': num,
+                              **({'euNumber': m['eu']} if state == 'match' else {})}   # section 8 names this authorisation
+                e.pop('note', None)
+                q.set_status(e, S_VERIFIED, f'SmPC extract verified (4.1 + 4.2{", " + m["eu"] + " in section 8" if state == "match" else ""}), retrieved {e["label"]["retrieved"]}')
                 continue
             q.set_status(e, S_AVAILABLE, 'SmPC extract incomplete: ' + ', '.join(problems))
             e['checks'] = {'smpc': problems}
@@ -891,11 +914,20 @@ def reconcile_eu(q, fe, today, window, probe, log, feed=None):
         if e['status'] == S_VERIFIED:
             e['alert'] = 'EU record lost its SmPC wording (indSrc) — the extract may have been deleted'
             continue
-        if slug in failed_last_run:
+        if rej:
+            e['note'] = f'EMA\'s PDF refused: {rej.get("why")}'
+        elif slug in failed_last_run:
             e['note'] = 'weekly label refresh could not download the product information last run'
         elif e.get('note'):
             e.pop('note', None)
         hit = feed and (feed.get(num) or feed.get('slug:' + slug)) if slug else None
+        if hit and d and (hit.get('updated') or d) < d:
+            # Listed, but last updated before this authorisation existed: the product
+            # information of an earlier one (Aumseqa, listed 5.10., authorised 21.12.2026).
+            e['note'] = f'EMA lists only a product information of {hit["updated"]}, older than the authorisation of {d}'
+            hit = None
+        if hit and rej and hit['url'] == rej.get('url') and (hit.get('updated') or '') <= (rej.get('since') or ''):
+            hit = None                    # the very document that was refused
         if feed is not None and slug:
             # EMA's document list is authoritative: listed → published (real URL +
             # EMA's date), not listed → not published yet; no HEAD request needed.

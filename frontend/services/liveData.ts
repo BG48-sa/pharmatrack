@@ -32,6 +32,9 @@ import { __setAnnouncementsData } from './announcements';
 import { __setLabelQueue } from './labelQueue';
 import { __setEuExtensions } from './euExtensions';
 import { setFdaApplications } from './drugsAtFda';
+import { setEuLabelIndex } from './euLabelSource';
+import { setUsLabelProducts } from './usStatus';
+import { restoreSymbols } from './symbolFont';
 import { storeGet, storeSet } from './storage';
 
 // Absolute URL so the native app (a different origin) reaches the live data.
@@ -41,12 +44,17 @@ const REMOTE_BASE = 'https://bg48-sa.github.io/pharmatrack/data/';
 const LOCAL_BASE = `${import.meta.env.BASE_URL}data/`;
 const TIMEOUT_MS = 5000;
 
-const localJson = async (file: string): Promise<any | null> => {
+// The service worker answers from its saved copies while the network is down or the
+// server refuses (429 / 5xx), and marks those answers (public/sw.js). They are not
+// downloads: such a file may belong to an older release than its neighbours.
+const isSavedCopy = (res: Response): boolean => res.headers.get('X-DrugRadar-Cache') === 'fallback';
+
+const localText = async (file: string): Promise<{ text: string; saved: boolean } | null> => {
   try {
     const res = await fetch(LOCAL_BASE + file);
-    if (res.ok) return await res.json();
+    if (res.ok) return { text: await res.text(), saved: isSavedCopy(res) };
   } catch {
-    /* shipped snapshot missing — services keep their empty initial state */
+    /* shipped snapshot missing — see primeBundledData */
   }
   return null;
 };
@@ -88,22 +96,32 @@ const SNAPSHOTS: Array<[string, (d: any) => void]> = [
   ['eu-extensions.json', __setEuExtensions],
 ];
 
-// Fetch all snapshots in parallel via `get` and apply each one that succeeds.
-const applySnapshots = async (get: (file: string) => Promise<any | null>): Promise<number> => {
-  const results = await Promise.all(SNAPSHOTS.map(([file]) => get(file)));
-  let updated = 0;
-  results.forEach((d, i) => { if (d) { SNAPSHOTS[i][1](d); updated++; } });
-  return updated;
-};
-
 let primed: Promise<number> | null = null;
+// Manifest of the shipped set, when its hashes prove that the files are one release.
+let shippedManifest: any | null = null;
 
 /**
  * Load the snapshots shipped with the build (public/data/) into the services.
  * Single-flight: safe to call from several places; the work runs once. Resolves
  * to the number of snapshots applied. Never throws.
+ *
+ * All or nothing: when a file is missing, or some came from the service worker's
+ * saved copies, the last verified release is used instead; without one, saved
+ * copies are applied only if one manifest names the hash of every file. Otherwise
+ * nothing is applied and the tabs say "unavailable" — an empty or mixed list would
+ * read as a regulatory statement.
  */
-export const primeBundledData = (): Promise<number> => (primed ??= applySnapshots(localJson));
+export const primeBundledData = (): Promise<number> => (primed ??= (async () => {
+  const got = await Promise.all(SNAPSHOTS.map(([file]) => localText(file)));
+  const texts: Record<string, string> = {};
+  SNAPSHOTS.forEach(([file], i) => { const g = got[i]; if (g) texts[file] = g.text; });
+  const complete = got.every(Boolean);
+  const manifest = complete ? await localText('release.json') : null;
+  if (manifest && (await matchesManifest(texts, manifest.text))) shippedManifest = JSON.parse(manifest.text);
+  if (complete && !got.some((g) => g!.saved)) return applyTexts(texts);
+  const stored = await applyStoredRelease();
+  return stored || !shippedManifest ? stored : applyTexts(texts);
+})().catch(() => 0));
 
 /**
  * Fetch all snapshots in parallel from the live site and apply each one that
@@ -272,6 +290,7 @@ export const loadLabelIndex = async (corpus: 'smpc' | 'uspi'): Promise<LabelInde
     const idx = JSON.parse(text);
     if (!idx?.drugs) return null;
     if (corpus === 'smpc') {
+      setEuLabelIndex(idx.drugs, idx.release);
       euLabelCheck = {
         generated: idx.generated,
         unchecked: Array.isArray(idx.unchecked) ? idx.unchecked : [],
@@ -280,6 +299,7 @@ export const loadLabelIndex = async (corpus: 'smpc' | 'uspi'): Promise<LabelInde
       };
     }
     if (corpus === 'uspi') {
+      setUsLabelProducts(idx.drugs);
       setFdaApplications('labels', Object.values(idx.drugs as LabelIndex['drugs']).map((d) => [d.brand, d.app]));
     }
     return { drugs: idx.drugs, generated: idx.generated, release: idx.release, verified };
@@ -292,7 +312,7 @@ const fetchText = async (file: string): Promise<string | null> => {
     const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
     const res = await fetch(REMOTE_BASE + file, { signal: ctrl.signal, cache: 'no-cache' });
     clearTimeout(timer);
-    if (!res.ok) return null;
+    if (!res.ok || isSavedCopy(res)) return null;
     const text = await res.text();
     freshHits++;
     return text;
@@ -342,18 +362,48 @@ const loadStoredRelease = async (): Promise<Record<string, string> | null> => {
     // cache exists) — so release id and freshness dates match the data shown.
     const man = await cache.match(REMOTE_BASE + 'release.json');
     if (man) texts['release.json'] = await man.text();
-    return texts;
+    // An update interrupted half-way leaves files of two releases: that is no release.
+    return man && (await matchesManifest(texts, texts['release.json'])) ? texts : null;
   } catch { return null; }
 };
 
 const applyTexts = (texts: Record<string, string>): number => {
   const parsed: Record<string, any> = {};
   for (const [file] of SNAPSHOTS) {
-    try { parsed[file] = JSON.parse(texts[file]); } catch { return 0; } // never apply a half-parsed set
+    try { parsed[file] = restoreSymbols(JSON.parse(texts[file])); } catch { return 0; } // never apply a half-parsed set
   }
   SNAPSHOTS.forEach(([file, apply]) => apply(parsed[file]));
   return SNAPSHOTS.length;
 };
+
+/** Every snapshot in `texts` has the hash this manifest names — they are one release. */
+const matchesManifest = async (texts: Record<string, string>, manifestText: string): Promise<boolean> => {
+  try {
+    const want = JSON.parse(manifestText).files || {};
+    for (const [file] of SNAPSHOTS) if (!want[file] || (await sha256(texts[file])) !== want[file]) return false;
+    return true;
+  } catch { return false; }
+};
+
+/** Apply the last verified release from the release cache, with its own identity and
+ *  dates — unless the shipped set is the newer one (a new build whose first live
+ *  refresh failed). Resolves to the number of snapshots applied. */
+const applyStoredRelease = async (): Promise<number> => {
+  const stored = await loadStoredRelease();
+  const manifest = stored ? JSON.parse(stored['release.json']) : null;
+  const useStored = !!manifest && String(manifest.id || '') > String(shippedManifest?.id || '');
+  const updated = useStored ? applyTexts(stored!) : 0;
+  const shown = updated ? manifest : shippedManifest;
+  if (shown) {
+    releaseInfo = { id: String(shown.id || ''), generated: String(shown.generated || '') };
+    releaseManifest = shown;
+  }
+  return updated;
+};
+
+let liveFailed = false;
+/** The last refresh could not load the live release: the app shows saved or shipped data. */
+export const liveRefreshFailed = (): boolean => liveFailed;
 
 export const refreshLiveData = async (): Promise<number> => {
   // The shipped copies must be in place first, so a slow local read can never
@@ -362,6 +412,7 @@ export const refreshLiveData = async (): Promise<number> => {
   freshHits = 0;
   let updated = 0;
   const release = await fetchVerifiedRelease();
+  liveFailed = !release;
   if (release) {
     updated = applyTexts(release.texts);
     if (updated) {
@@ -378,17 +429,7 @@ export const refreshLiveData = async (): Promise<number> => {
     // The cached release is applied AND reported (updated > 0), so every view
     // recomputes over it — but freshHits stays 0: it does not move the "last
     // synced" time and is never presented as a fresh download.
-    const stored = await loadStoredRelease();
-    if (stored) {
-      updated = applyTexts(stored);
-      if (updated && stored['release.json']) {
-        try {
-          const m = JSON.parse(stored['release.json']);
-          releaseInfo = { id: String(m.id || ''), generated: String(m.generated || '') };
-          releaseManifest = m;
-        } catch { /* keep the persisted identity */ }
-      }
-    }
+    updated = await applyStoredRelease();
     freshHits = 0;
   }
   done = true;

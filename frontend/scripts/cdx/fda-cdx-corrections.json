@@ -1,0 +1,59 @@
+{
+ "_about": "Documented corrections to FDA's companion-diagnostics table, keyed by the FULL submission number. fda-cdx-raw.json stays a verbatim copy; build-cdx-data.py applies an entry only while FDA's cell still reads exactly as in `from` (when FDA corrects its page the entry is skipped and named in the build output — delete it then). `from`/`to` use the field names of fda-cdx.json; the raw value and the source travel with the row as `fix`. Only facts read in an FDA document belong here.",
+ "P170019/S062": {
+  "device": "FoundationOne CDx",
+  "from": { "sample": "Plasma" },
+  "to": { "sample": "Tissue" },
+  "why": "FoundationOne CDx tests DNA from formalin-fixed, paraffin-embedded tumour tissue. FDA's approval order of the same day (P170019/S060, 27 May 2026) lists Itovebi among its tissue indications; the plasma test is FoundationOne Liquid CDx (P190032/S023).",
+  "src": "https://www.accessdata.fda.gov/cdrh_docs/pdf17/P170019S060A.pdf",
+  "checked": "2026-12-28"
+ },
+ "P190031/S016": {
+  "device": "VENTANA HER2 Dual ISH DNA Probe Cocktail",
+  "from": {
+   "sample": "",
+   "det": "HER-2 protein overexpression",
+   "drug": "Ziihera (zanidatamab-hrii) BLA 761416"
+  },
+  "to": {
+   "sample": "Tissue",
+   "det": "HER-2/neu (ERBB2) gene amplification",
+   "drug": "Ziihera (zanidatamab-hrii) BLA 761416 in combination with fluoropyrimidine- and platinum-containing chemotherapy and tislelizumab-jsgr"
+  },
+  "why": "FDA's approval order: the test determines HER2 gene amplification by in situ hybridisation in tumour tissue, for Ziihera with chemotherapy and tislelizumab-jsgr. Protein overexpression is measured by the separate IHC test, PATHWAY 4B5 (P990081/S060).",
+  "src": "https://www.accessdata.fda.gov/cdrh_docs/pdf19/P190031S016A.pdf",
+  "checked": "2026-12-28"
+ },
+ "P990081/S060": {
+  "device": "PATHWAY anti-Her2/neu (4B5) Rabbit Monoclonal Primary Antibody",
+  "from": { "sample": "" },
+  "to": { "sample": "Tissue" },
+  "why": "The approval order names formalin-fixed, paraffin-embedded tumour tissue.",
+  "src": "https://www.accessdata.fda.gov/cdrh_docs/pdf/P990081S060A.pdf",
+  "checked": "2026-12-28"
+ },
+ "P210001": {
+  "device": "Ventana MMR RxDx Panel",
+  "from": { "sample": "" },
+  "to": { "sample": "Tissue" },
+  "why": "The approval order names formalin-fixed, paraffin-embedded tissue specimens.",
+  "src": "https://www.accessdata.fda.gov/cdrh_docs/pdf21/P210001A.pdf",
+  "checked": "2026-12-28"
+ },
+ "P210001/S001": {
+  "device": "Ventana MMR RxDx Panel",
+  "from": { "sample": "" },
+  "to": { "sample": "Tissue" },
+  "why": "The test's original approval order (P210001) names formalin-fixed, paraffin-embedded tissue specimens.",
+  "src": "https://www.accessdata.fda.gov/cdrh_docs/pdf21/P210001A.pdf",
+  "checked": "2026-12-28"
+ },
+ "DEN130012 / K124065": {
+  "device": "FerriScan",
+  "from": { "sample": "Tissue" },
+  "to": { "sample": "No specimen (MRI scan)" },
+  "why": "FerriScan is an MRI analysis that measures liver iron in the patient; no tissue sample is tested.",
+  "src": "https://www.accessdata.fda.gov/cdrh_docs/pdf13/DEN130012.pdf",
+  "checked": "2026-12-28"
+ }
+}

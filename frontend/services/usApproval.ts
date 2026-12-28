@@ -1,5 +1,6 @@
-import { cgtRecords } from './fdaService';
+import { cgtRecords, recentUsApprovals } from './fdaService';
 import { allNovelApprovals } from './novelApprovals';
+import { describeUsStatus, usNorm, UsStatus, UsStatusInput } from './usStatus';
 
 /**
  * EU → US reverse lookup — the mirror image of fdaService.lookupEma.
@@ -17,7 +18,8 @@ import { allNovelApprovals } from './novelApprovals';
  *      substance match, because the US product may trade under another name
  *      (Libmeldy is Lenmeldy in the US) or be a different product altogether.
  * Anything else is 'N/A'. The snapshots do not cover older CDER approvals, so an
- * absence here says nothing about FDA status — the UI says what is covered.
+ * absence here says nothing about FDA status. What the reader sees is decided when
+ * it is shown (describeUsApproval), where the US label index is consulted as well.
  */
 
 const norm = (t: string): string =>
@@ -70,27 +72,13 @@ export const usApprovalFor = (brand: string, inn?: string): string => {
   return hit.byName ? hit.d : `Same substance in US (${hit.n}, ${hit.d})`;
 };
 
-export type UsApprovalState = 'approved' | 'substance' | 'none';
-
-/**
- * Wording for the US (FDA) side, shared by the detail header, the access-status
- * ladder and the compare cards so the three never disagree. `fmt` formats an
- * ISO date the way the caller displays dates.
- */
-export const describeUsApproval = (
-  value: string | undefined,
-  fmt: (iso: string) => string,
-): { state: UsApprovalState; text: string; date?: string } => {
-  const v = value || '';
-  if (/^\d{4}-\d{2}/.test(v)) {
-    const f = fmt(v);
-    if (f) return { state: 'approved', text: `Approved ${f}`, date: f };
-  }
-  const m = v.match(/^Same substance in US \((.+), (\d{4}-\d{2}(?:-\d{2})?)\)$/);
-  if (m) return { state: 'substance', text: `Same substance approved in the US as ${m[1]}, ${fmt(m[2]) || m[2]}` };
-  return { state: 'none', text: 'No FDA record in app data' };
-};
-
-/** Why an FDA record can be missing here (shown under a 'none' row). */
-export const US_COVERAGE_NOTE =
-  'The app’s FDA data covers CBER cell & gene therapies and CDER’s recent novel approvals; for other products, check Drugs@FDA.';
+/** describeUsStatus() over the app's own snapshots; see usStatus.ts. `fmt` formats an
+ *  ISO date the way the caller displays dates. */
+export const describeUsApproval = (d: UsStatusInput, fmt: (iso: string) => string): UsStatus =>
+  describeUsStatus(d, fmt, {
+    first: (brand) => {
+      const hits = snapshotRecords().filter((r) => usNorm(r.n) === usNorm(brand));
+      return hits.length ? earliest(hits) : undefined;
+    },
+    recent: recentUsApprovals,
+  });

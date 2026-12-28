@@ -2,13 +2,22 @@
   "generated": "2026-12-28",
   "items": [
     {
+      "title": "CBER Statement on FDA Approval of Zenddmya for Relapsed or Refractory Multiple Myeloma",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQWklCOTNxdVc2S0pzcW1qVGRPY2hVLWI3cGFMblZEenBtbmxBdUtHZU5pcVZpUy15XzkxRVFoVUFEcnRsbnRwMnE0UDEzU3NVRU1uanBEbDFzV3ZscGpfaXZkYTBLVlhZYU45VzFwbGNfdHgxWFdqQnp5ZkdhSDRENUV3Nk94b0hEemhKMDBMZl9ZZlBNVTNxZUdoTS11YTJMbEYySTMyMndWRVkzdUFnSVNpTWVWa204NlVSMk5XZTdDUlNqQlRlUjZOTVFvbFVzekpHZXR2dnE?oc=5",
+      "date": "2026-12-22",
+      "source": "FDA",
+      "names": [
+        "anitocabtagene",
+        "zenddmya"
+      ]
+    },
+    {
       "title": "FDA Approves Zenddmya (anitocabtagene autoleucel) CAR T-Cell Therapy for Relapsed or Refractory Multiple Myeloma",
       "url": "https://www.drugs.com/newdrugs/fda-approves-zenddmya-anitocabtagene-autoleucel-car-t-cell-therapy-relapsed-refractory-multiple-6969.html",
       "date": "2026-12-22",
       "source": "Drugs.com",
       "names": [
         "anitocabtagene",
-        "autoleucel",
         "zenddmya"
       ]
     },
@@ -55,11 +64,12 @@
       "date": "2026-12-17",
       "source": "FDA",
       "names": [
-        "erzofri",
-        "paliperidone"
+        "cagrilintide",
+        "glemway",
+        "semaglutide"
       ],
-      "namesFrom": "Drugs.com",
-      "nameLabel": "Erzofri (paliperidone palmitate)"
+      "nameLabel": "Glemway (semaglutide and cagrilintide)",
+      "namesFrom": "FDA page"
     },
     {
       "title": "FDA Approves Glemway (semaglutide and cagrilintide) Dual GLP-1 and Amylin Peptide Combination Treatment for Weight Loss",
@@ -143,7 +153,12 @@
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOeTJQdlZKemdQd01hVno5YnpGTXdLUVpYaGtiYVRrNFdBN3dIcE80aTdRZmFvall3Vmk5U05oNzA4eVJNTkFpblRLSndaRGpoY21ocmxBakNrT050YmpiVXpseG82NnljU09JSk9ILW8tV2IzYmJ6ODZMcXM0YnpzRHdlSjRzZmZNY1VBMU5CVFJmNU9jeGlFWnFzWFMtbVJlQkQ4N2l4cjlyWDROeDllczlR?oc=5",
       "date": "2026-12-11",
       "source": "FDA",
-      "names": []
+      "names": [
+        "foundayo",
+        "orforglipron"
+      ],
+      "nameLabel": "Foundayo (orforglipron)",
+      "namesFrom": "FDA page"
     },
     {
       "title": "FDA Approves First Treatment for Primary Pyruvate Dehydrogenase Complex Deficiency",
@@ -251,19 +266,6 @@
         "golimumab-akft",
         "gomosdi",
         "simponi"
-      ]
-    },
-    {
-      "title": "FDA Approves Gomosdi Vici (golimumab-akft), a Biosimilar to Simponi Aria",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-gomosdi-vici-golimumab-akft-biosimilar-simponi-aria-6958.html",
-      "date": "2026-12-04",
-      "source": "Drugs.com",
-      "names": [
-        "golimumab",
-        "golimumab-akft",
-        "gomosdi",
-        "simponi",
-        "vici"
       ]
     }
   ]

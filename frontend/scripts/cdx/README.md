@@ -48,3 +48,18 @@ python3 scripts/build-cdx-data.py
 
 which writes `frontend/fda-cdx.json` (published at /data/fda-cdx.json by
 `scripts/copy-data.mjs` and searched by `services/companionDx.ts`).
+
+## When FDA's table is wrong
+
+The raw extract stays verbatim. `fda-cdx-corrections.json` holds one documented
+correction per full submission number: FDA's value (`from`), the right value
+(`to`), the reason and the FDA document that proves it. The row carries both in
+`fix`, and the app shows them. An entry applies only while FDA's cell still reads
+as recorded; the build names entries that no longer apply — delete those.
+
+The build stops when a row's sample does not fit the device, or its biomarker
+detail is not what the method measures (ISH counts genes, IHC stains protein,
+PCR and sequencing read DNA/RNA). Read the approval order then:
+`https://www.accessdata.fda.gov/cdrh_docs/pdf<YY>/<number>A.pdf` (PMA numbers
+before 2000: `/pdf/`; unlike fda.gov, this host answers curl), or openFDA's
+`device/pma` record (`ao_statement`).

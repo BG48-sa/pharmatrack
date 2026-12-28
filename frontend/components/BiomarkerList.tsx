@@ -18,6 +18,7 @@ import {
   cdxMeta,
   cdxAuthCount,
   cdxDate,
+  cdxFixNote,
   CdxAuth,
   CdxHit,
   CdxGroupRow,
@@ -95,6 +96,14 @@ const AuthRow: React.FC<{ a: CdxAuth }> = ({ a }) => {
         ))}
         {simple && a.apps.length > 0 && <span> · {a.apps.join(', ')}</span>}
       </p>
+      {a.fix && (
+        <p className="text-[11px] text-amber-800 mt-0.5 leading-snug">
+          Corrected from an FDA document. FDA's list says: {cdxFixNote(a)}. {a.fix.why}{' '}
+          <a href={a.fix.src} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 inline-flex items-center gap-1">
+            FDA document <ExternalLink size={10} />
+          </a>
+        </p>
+      )}
       {a.grp && (
         <p className="text-[11px] text-blue-700 mt-0.5">
           Group labelling — also authorised for the whole drug class (see the group-labelling table below).

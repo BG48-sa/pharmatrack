@@ -34,8 +34,8 @@ const Pills: React.FC<{ facets: Facet[] }> = ({ facets }) => {
 // show the first few and let the reader expand the rest.
 const SHOW_FIRST = 6;
 
-/** `notApproved`: the text is a proposed or refused indication, not label text. */
-const IndicationFacets: React.FC<{ indication?: string; notApproved?: boolean }> = ({ indication, notApproved }) => {
+/** `notApproved`: the text is a proposed or refused indication, not label text. `summary`: DrugRadar's summary, no label yet. */
+const IndicationFacets: React.FC<{ indication?: string; notApproved?: boolean; summary?: boolean }> = ({ indication, notApproved, summary }) => {
   const [expanded, setExpanded] = useState(false);
   const groups = parseIndicationGroups(indication);
   if (groups.length === 0) return null;
@@ -52,7 +52,7 @@ const IndicationFacets: React.FC<{ indication?: string; notApproved?: boolean }>
       {/* Visible, not microcopy: every badge is machine-read from the label text. */}
       <p className="inline-flex items-center gap-1 mb-2.5 px-2 py-1 rounded-md border border-amber-200 bg-amber-50 text-[11px] font-semibold text-amber-800 leading-snug">
         <AlertTriangle size={12} className="shrink-0" aria-hidden="true" />
-        {notApproved ? 'Parsed from the proposed indication — not approved label text' : 'Parsed from the label text — verify against the SmPC / FDA label'}
+        {notApproved ? 'Parsed from the proposed indication — not approved label text' : summary ? 'Parsed from DrugRadar’s summary — not label text' : 'Parsed from the label text — verify against the SmPC / FDA label'}
       </p>
       <div className="space-y-2.5">
         {shown.map((g, i) => (
@@ -87,7 +87,7 @@ const IndicationFacets: React.FC<{ indication?: string; notApproved?: boolean }>
         )}
       </div>
       <p className="text-[10px] text-slate-400 mt-2 leading-snug">
-        Keywords found in the {notApproved ? 'proposed' : 'approved'} indication text, grouped by passage — a reading aid, not a summary.
+        Keywords found in the {notApproved ? 'proposed indication text' : summary ? 'summarised indication' : 'approved indication text'}, grouped by passage — a reading aid, not a summary.
         Negations and thresholds are kept as written; a passage that may hold more than one indication shows
         no badges. Anything not listed here may still restrict eligibility — read the full indication below.
       </p>

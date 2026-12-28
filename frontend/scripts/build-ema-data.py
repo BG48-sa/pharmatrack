@@ -30,7 +30,8 @@ Usage:
   curl -sL -A "Mozilla/5.0" -o /tmp/ema.xlsx <url-above>
   curl -sL -A "Mozilla/5.0" -o /tmp/newproc.htm \
     https://ec.europa.eu/health/documents/community-register/html/reg_last.htm
-  python3 scripts/build-ema-data.py /tmp/ema.xlsx ema-medicines.json /tmp/newproc.htm
+  python3 scripts/build-ema-data.py /tmp/ema.xlsx ema-medicines.json /tmp/newproc.htm \
+    /tmp/reg_hum_act.htm /tmp/reg_hum_nact.htm      # optional: the register's complete lists (`eu`)
 
 The third argument (or env EU_REGISTER) is optional: the EU Union Register page
 "Adopted Commission Decisions of the last six months". EMA's report can lag the
@@ -44,6 +45,9 @@ import hashlib, html, json, os, re, sys, datetime
 import openpyxl
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from agephrases import age_thresholds, age_phrases
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "smpc"))
+import eu_registration
+from scrambled import clean_text, scrambled_sections
 
 SMPC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "smpc-data")
 
@@ -60,11 +64,11 @@ def smpc_indication(slug):
         return None
     sec = (doc.get("sections") or {}).get("4.1") or {}
     text = (sec.get("text") or "").strip() if isinstance(sec, dict) else ""
-    if not text or sec.get("missing"):
+    if not text or sec.get("missing") or "4.1" in scrambled_sections(doc.get("sections")):
         return None
     return text, doc.get("retrieved")
 
-PARSER_VERSION = "ema-2026.12.21"   # bump when the mapping below changes
+PARSER_VERSION = "ema-2026.12.28"   # bump when the mapping below changes
 EMA_XLSX_URL = "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx"
 # reg_last.htm is the page itself (HTTPS); the older newproc.htm address only
 # redirects there over plain http://, so it is no longer used.
@@ -157,8 +161,9 @@ def is_device_combo(name):
 def detext(v):
     # EMA spreadsheet cells carry HTML remnants (&nbsp;, &lt;, &gt;, …). Decode
     # them and turn the non-breaking spaces they leave behind into plain spaces,
-    # so the app never renders a literal "&nbsp;".
-    return html.unescape(str(v or "")).replace("\xa0", " ")
+    # so the app never renders a literal "&nbsp;". Stray Windows-1252 bytes and
+    # control characters go too (gate G10 stops a release that carries them scrambled).
+    return clean_text(html.unescape(str(v or ""))).replace("\xa0", " ")
 
 
 def clean(v):
@@ -345,6 +350,9 @@ def load_register(path):
     return reg
 
 
+# The register's two complete lists (optional 4th/5th argument): the EU registration
+# number of every medicine (`eu`), against which its label is checked.
+REG_ACTIVE, REG_INACTIVE = (sys.argv[4:6] + ["", ""])[:2]
 register = load_register(REGISTER)
 register_hits = []
 
@@ -380,6 +388,7 @@ try:
 except (OSError, ValueError):
     OPINIONS = {}
 dates_recovered, not_placed = [], []
+table_ind = {}     # EMA product number -> wording of EMA's own table
 
 for i, row in enumerate(rows):
     if i <= 8:
@@ -444,6 +453,7 @@ for i, row in enumerate(rows):
     # its retrieval date, and — when EMA's table states other age limits — the
     # table's phrases, so the detail sheet can say that the two sources differ.
     hit = smpc_indication(slug_now)
+    table_ind[base["num"]] = base["ind"]
     if hit:
         text41, retrieved = hit
         table_text = base["ind"] or ""
@@ -542,6 +552,38 @@ for i, row in enumerate(rows):
     else:
         not_placed.append(f"{base['n']} ({base['num']}, {status or 'no status'})")
 
+# EU registration number of each authorisation, and refusal of label texts that
+# belong to another one (smpc/eu_registration.py; Aumseqa, 28.12.2026).
+def _json(name):
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(OUT)), name), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+_before = _json(os.path.basename(OUT))
+_active, _inactive = eu_registration.load_list(REG_ACTIVE), eu_registration.load_list(REG_INACTIVE)
+if len(_active) < 1000 or len(_inactive) < 300:     # outage page or truncated download: keep the known numbers
+    _active, _inactive = [], []
+numbered = eu_registration.assign(authorised, gone, _active, _inactive, register,
+                                  {r.get("num"): r["eu"] for k in ("authorised", "gone") for r in _before.get(k) or [] if r.get("eu")})
+_twice, _ledger = eu_registration.reissued({"authorised": authorised, "gone": gone}), _json("label-fingerprints.json")
+wrong_label = []
+for m in authorised:
+    slug = re.sub(r"-previously-.*$", "", m["url"].split("/EPAR/")[-1]).lower()
+    if m.get("indSrc") != "smpc":
+        continue
+    state, why = eu_registration.judge_extract(m, SMPC_DIR, slug, _ledger, _twice)
+    if state in eu_registration.BAD:
+        # Not this authorisation's text: the opinion's wording, else the table's.
+        opinion = OPINIONS.get(m["num"]) or {}
+        m.pop("indT", None), m.pop("indRet", None), m.pop("indSrc")
+        m["ind"] = trunc(opinion["ind"], 12000) if opinion.get("ind") else table_ind.get(m["num"], "")
+        if opinion.get("ind"):
+            m.update(indSrc="opinion", indRet=opinion.get("retrieved"))
+        wrong_label.append(f"{m['n']} ({why})")
+
 authorised.sort(key=lambda r: r["d"], reverse=True)
 pipeline.sort(key=lambda r: r["op"], reverse=True)
 gone.sort(key=lambda r: r["e"] or "", reverse=True)
@@ -624,6 +666,10 @@ print(
        (" (register not available — pending list unverified)" if not register else
         " (register unavailable today — decisions of the last good download)" if register_from_cache else ""))
 )
+print(f"EU registration numbers: {numbered} of {len(authorised)} authorised medicines"
+      + ("" if _active else " (register lists not available — numbers of earlier builds)"))
+if wrong_label:
+    print("WARN: label text refused, not this authorisation's document: " + "; ".join(wrong_label))
 if dates_recovered:
     print("opinion date missing in EMA's table, taken from the opinion page: " + "; ".join(dates_recovered))
 if not_placed:

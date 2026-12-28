@@ -27,12 +27,16 @@
 //     reports as a warning after 30 days. When EMA's list carries NO document of
 //     any type for the medicine (number or name), EMA has published nothing yet:
 //     reported, never a problem (6.12.2026: Onswik, 106 d, turned every run red)
+//   • a medicine without a label because EMA's PDF belongs to another authorisation
+//     and the Commission's annex could not be used either, for more than MAX_DAYS
 //   • an incomplete refresh that left a REAL gap: the run was cut short (EMA
 //     blocking, time budget, download limit), a label EMA's list had marked as
 //     changed was not fetched, a label stayed unchecked two runs in a row, or
 //     EMA refused more than SAMPLE_FAIL_SHARE of the rotating cross-check sample
 //   • the EMA document list itself unavailable (drift not measurable)
-// NOT a problem, only reported: refused cross-check HEADs for labels EMA's list
+// NOT a problem, only reported: a label whose latest PDF at EMA was looked at and
+// refused (emaRefused in the extract: another authorisation's document, or
+// scrambled) — a later PDF counts as "behind" again until it has been looked at; refused cross-check HEADs for labels EMA's list
 // says are unchanged (on 5., 12. and 19.10.2026 the run was red for nothing
 // else), and a changed label whose download failed once — its old extract is
 // kept, it shows as "behind" and escalates after MAX_DAYS.
@@ -66,7 +70,7 @@ const downloadFailed = index.downloadFailed || [];
 const files = new Set(readdirSync(join(root, 'smpc-data')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)));
 const feed = loadFeed(CACHE, [...meds.values()]);
 
-const behind = [], missing = [], stale = [], notListed = [];
+const behind = [], missing = [], stale = [], notListed = [], refusedPdf = [];
 for (const [slug, m] of meds) {
   if (!files.has(slug)) {
     const age = m.d ? daysSince(m.d) : null;
@@ -75,7 +79,9 @@ for (const [slug, m] of meds) {
     const listed = known && feed ? feed.lookup(m) : null;        // EMA's document list already names a PI PDF for it?
     const listedDays = listed ? daysSince(listed.updated) : null;
     let problem, why;
-    if (!known) { problem = age !== null && age > MAX_DAYS; why = 'not attempted by the refresh'; }
+    const refused = index.rejected?.[slug];                      // EMA serves another authorisation's PDF (registration.mjs)
+    if (refused && refused.since) { problem = daysSince(refused.since) > MAX_DAYS; why = `EMA's PDF refused since ${refused.since} (${refused.why}) and no matching Commission annex`; }
+    else if (!known) { problem = age !== null && age > MAX_DAYS; why = 'not attempted by the refresh'; }
     else if (listed) { problem = listedDays !== null && listedDays > LISTED_GRACE_DAYS; why = `EMA lists the PI since ${day(listed.updated)}, ingest failed (${reason}) — ours to fix`; }
     else {
       const pub = feed ? feed.published(m) : null;
@@ -86,10 +92,14 @@ for (const [slug, m] of meds) {
     missing.push({ slug, brand: m.n, authorised: m.d || null, days: age, known, reason, emaListed: listed ? day(listed.updated) : null, problem, why });
     continue;
   }
+  let prev; try { prev = JSON.parse(readFileSync(join(root, 'smpc-data', `${slug}.json`), 'utf8')); } catch { prev = null; }
+  if (prev?.emaRefused) {
+    const ours = prev.annexDate || day(prev.emaUpdated || prev.sourceModified || prev.retrieved);
+    refusedPdf.push({ slug, brand: m.n, why: prev.emaRefusedWhy || '?', ours, annex: !!prev.annexDate, refused: day(prev.emaRefused), olderThanEma: prev.emaRefusedWhy === 'scrambled' && day(prev.emaRefused) > ours });
+  }
   if (!feed) continue;
   const hit = feed.lookup(m);
   if (!hit) { notListed.push(slug); continue; }
-  let prev; try { prev = JSON.parse(readFileSync(join(root, 'smpc-data', `${slug}.json`), 'utf8')); } catch { prev = null; }
   if (prev && feedNewer(hit.updated, prev)) {
     const days = daysSince(hit.updated);
     const lastRun = downloadFailed.includes(slug) || failedWhy[slug] === 'fetch' ? 'download failed last run, old extract kept'
@@ -121,7 +131,7 @@ const problems =
 const report = {
   date: new Date().toISOString().slice(0, 10), emaList: feed?.timestamp || null, maxDays: MAX_DAYS, listedGraceDays: LISTED_GRACE_DAYS, failedMaxDays: FAILED_MAX_DAYS,
   authorised: meds.size, extracts: files.size, problems,
-  incomplete: inc, incompleteProblem, incompleteWhy, downloadFailed, behind, missing, stale, notListed,
+  incomplete: inc, incompleteProblem, incompleteWhy, downloadFailed, behind, missing, stale, notListed, refusedPdf,
 };
 
 const md = [];
@@ -143,6 +153,10 @@ if (behind.length) {
 if (missing.length) {
   md.push('', '| without a label | authorised | days | status |', '|---|---|---|---|');
   for (const x of [...missing].sort((a, b) => (b.days ?? -1) - (a.days ?? -1)).slice(0, 40)) md.push(`| ${x.brand} (${x.slug}) | ${x.authorised || '?'} | ${x.days ?? '?'} | ${x.why}${x.problem ? ' ⚠' : ''} |`);
+}
+if (refusedPdf.length) {
+  md.push('', "EMA's current PDF looked at and refused (known, no problem):", '', '| label | shown instead | EMA PDF refused | reason |', '|---|---|---|---|');
+  for (const x of refusedPdf) md.push(`| ${x.brand} (${x.slug}) | ${x.annex ? 'Commission annex' : 'earlier EMA edition'} of ${x.ours} | ${x.refused} | ${x.why}${x.olderThanEma ? " — ⚠ the text shown is older than EMA's edition" : ''} |`);
 }
 if (stale.length) md.push('', `⚠ No longer authorised: ${stale.join(', ')}`);
 const text = md.join('\n') + '\n';

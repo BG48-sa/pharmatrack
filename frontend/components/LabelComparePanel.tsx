@@ -2,8 +2,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useScrollLock } from '../services/scrollLock';
 import { X, FileText, ExternalLink, ChevronDown, Loader2, Highlighter } from 'lucide-react';
 import { loadLabelFile } from '../services/labelFiles';
+import { describeEuAnnex, isEuAnnex as isAnnex } from '../services/euLabelSource';
+import { isOtherPresentation } from '../services/usStatus';
+import { UNREADABLE } from '../services/symbolFont';
 import { getEuLabelCheck } from '../services/liveData';
-import { diffSections, DiffUnit, SectionDiff, singleNone } from '../services/labelDiff';
+import { diffSections, DiffUnit, hideNavRefs, labelBlocks, markNavRefs, SectionDiff, singleNone, subsectionNumbers, tableName, tableSentences } from '../services/labelDiff';
 import { noteLabelCompare } from '../services/appReview';
 
 /**
@@ -18,7 +21,7 @@ type Src = 'eu' | 'us';
 export interface LabelColumn { slug: string; source: Src }
 interface SectionData { title?: string; text?: string; tables?: string[]; missing?: boolean }
 interface LabelDoc {
-  slug: string; brand: string; inn: string; usBrand?: string; url?: string; dailymed?: string; sections: Record<string, SectionData>;
+  slug: string; brand: string; inn: string; usBrand?: string; url?: string; source?: string; annexDate?: string; decision?: string; emaRefused?: string; emaRefusedWhy?: string; dailymed?: string; sections: Record<string, SectionData>;
   // US labels only: which product openFDA supplied. 'brand' = the same product
   // name exists in the US; 'substance' = a different US product with the same
   // active substance (originator or another brand) — never presented as the same medicine.
@@ -70,36 +73,64 @@ const COLLAPSED_PX = 260;
 // Loads a label file bound to the applied data release (see loadLabelFile).
 const loadDoc = async (col: LabelColumn, integrity?: LabelIntegrity): Promise<LabelDoc | null> => {
   const doc = await loadLabelFile<LabelDoc>(dir(col.source), col.slug, integrity?.expectedSha(col.slug, col.source), integrity?.releaseId);
-  const none = doc?.sections?.contraindications;
+  if (!doc?.sections || col.source !== 'us') return doc;
   // A copy: the loaded file stays exactly as verified against its checksum.
-  return doc && none?.text ? { ...doc, sections: { ...doc.sections, contraindications: { ...none, text: singleNone(none.text) } } } : doc;
+  const known = subsectionNumbers(Object.values(doc.sections).map((s) => s.text || ''));
+  const sections = Object.fromEntries(Object.entries(doc.sections).map(([key, s]) =>
+    [key, s.text ? { ...s, text: markNavRefs(key === 'contraindications' ? singleNone(s.text) : s.text, known) } : s]));
+  return { ...doc, sections };
 };
 
-// A table line is one with ≥2 multi-space runs (aligned columns from pdftotext,
-// EU side); such runs render monospace so alignment survives.
-const isTabularLine = (l: string): boolean => (l.match(/ {2,}/g) || []).length >= 2;
+/** The official document of a column, linked beside the tables taken from it. */
+interface Official { url?: string; label: string }
 
-const renderText = (raw: string): React.ReactNode[] => {
-  // U+F0B7 is a Symbol-font bullet from the source PDFs with no glyph in normal
-  // fonts (renders as a tofu box) — map it to a real bullet.
-  const text = raw.replace(//g, '•');
-  const segs: { table: boolean; lines: string[] }[] = [];
-  for (const line of text.split('\n')) {
-    const table = isTabularLine(line);
-    const last = segs[segs.length - 1];
-    if (last && last.table === table) last.lines.push(line);
-    else segs.push({ table, lines: [line] });
+// Cells carry their footnotes in the text: without a limit one row runs to 4,000 px.
+const CELL_WIDTH = '[&_table]:!min-w-0 [&_table]:!w-max [&_td]:max-w-56 [&_th]:max-w-56';
+
+/** One table, unbroken: US tables as their own HTML, EU tables as the aligned text of the
+ *  PDF in monospace (long footnotes wrapped). Both scroll sideways. */
+const TableBox: React.FC<{ block: { text: string; html?: string }; official?: Official; compared?: boolean }> = ({ block, official, compared }) => {
+  const parts: { note: boolean; text: string }[] = [];
+  if (!block.html) for (const l of block.text.split('\n')) {
+    const note = l.length > 150, last = parts[parts.length - 1];
+    if (last && !note && !last.note) last.text += `\n${l}`;
+    else parts.push({ note, text: note ? l.trim().replace(/ {2,}/g, ' ') : l });
   }
-  return segs.map((seg, i) => {
-    // Only a BLOCK of ≥2 aligned lines is a real table; a lone "tabular" line is
-    // just narrative with stray indentation gaps — render it as prose with the
-    // extra spacing collapsed so it reads normally.
-    if (seg.table && seg.lines.length >= 2) {
-      return <pre key={i} className="overflow-x-auto whitespace-pre font-mono text-[11px] leading-relaxed text-slate-700 my-1 bg-slate-50 rounded-md px-2 py-1.5">{seg.lines.join('\n')}</pre>;
-    }
-    const prose = seg.lines.map((l) => l.replace(/ {2,}/g, ' ')).join('\n');
-    return <p key={i} className="whitespace-pre-wrap text-[12px] leading-relaxed text-slate-700 my-1">{prose}</p>;
-  });
+  return (
+    <div className="my-1.5">
+      {block.html
+        ? <div tabIndex={0} role="group" aria-label={tableName(block)} className={`uspi-table overflow-x-auto ${CELL_WIDTH}`} dangerouslySetInnerHTML={{ __html: block.html }} />
+        : (
+          <div tabIndex={0} role="group" aria-label={tableName(block)} className="overflow-x-auto font-mono text-[11px] leading-relaxed text-slate-700 bg-slate-50 rounded-md px-2 py-1.5">
+            {parts.map((p, i) => <pre key={i} className={p.note ? 'whitespace-pre-wrap font-mono' : 'whitespace-pre font-mono'}>{p.text}</pre>)}
+          </div>
+        )}
+      {(!block.html || compared === false) && (
+        <p className="text-[10px] text-slate-500 leading-snug mt-0.5">
+          {compared === false ? 'Table not compared. ' : ''}
+          {block.html ? '' : 'Table text taken from the PDF — cells and footnotes can be shifted. '}
+          {official?.url && <a href={official.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-sky-600 underline">Read it in the {official.label}</a>}
+        </p>
+      )}
+    </div>
+  );
+};
+
+const renderText = (section: SectionData, official?: Official): React.ReactNode[] => {
+  const { blocks, rest } = labelBlocks(section.text || '', section.tables);
+  const out: React.ReactNode[] = [];
+  let prose: string[] = [];
+  const flush = () => {
+    if (prose.some((l) => l.trim())) out.push(<p key={out.length} className="whitespace-pre-wrap text-[12px] leading-relaxed text-slate-700 my-1">{prose.join('\n').trim()}</p>);
+    prose = [];
+  };
+  for (const b of blocks) {
+    if (b.table) { flush(); out.push(<TableBox key={out.length} block={b} official={official} />); }
+    // A lone "tabular" line is narrative with stray gaps: extra spacing collapsed.
+    else prose.push(hideNavRefs(b.text).replace(/ {2,}/g, ' '));
+  }
+  flush();
+  return [...out, ...rest.map((html, i) => <TableBox key={`rest${i}`} block={{ text: '', html }} official={official} />)];
 };
 
 // --- Difference highlighting -------------------------------------------------
@@ -137,7 +168,7 @@ const differencesOnly = (units: DiffUnit[]): DiffUnit[] => {
   let heading: DiffUnit | null = null, skipped = false;
   for (const u of units) {
     if (u.k === 'heading') { heading = u; continue; }
-    if (u.k === 'unique' || u.k === 'changed') {
+    if (u.k === 'unique' || u.k === 'changed' || u.k === 'table') {
       if (heading) { out.push(heading); heading = null; }
       else if (skipped && out.length) out.push({ text: '…', k: 'same', line: u.line - 0.5 });
       out.push(u);
@@ -148,15 +179,20 @@ const differencesOnly = (units: DiffUnit[]): DiffUnit[] => {
 };
 
 /** The diffed version of renderText: units re-joined per source line, tables as blocks. */
-const renderDiff = (units: DiffUnit[], side: number, onlyDiff: boolean): React.ReactNode[] => {
+const renderDiff = (units: DiffUnit[], side: number, onlyDiff: boolean, official?: Official): React.ReactNode[] => {
   const shown = onlyDiff ? differencesOnly(units) : units;
   if (onlyDiff && !shown.length) return [<p key="none" className="text-[12px] italic text-slate-400 my-1">No differences found in this section.</p>];
   const lines = new Map<number, DiffUnit[]>();
   for (const u of shown) { const l = lines.get(u.line); if (l) l.push(u); else lines.set(u.line, [u]); }
   return [...lines.entries()].map(([line, us]) => {
     if (us[0].table) {
-      const cls = us[0].k === 'unique' ? `border-l-4 ${side === 0 ? 'border-rose-300' : 'border-emerald-400'}` : us[0].k === 'changed' ? 'border-l-4 border-amber-300' : '';
-      return <pre key={line} className={`overflow-x-auto whitespace-pre font-mono text-[11px] leading-relaxed text-slate-700 my-1 bg-slate-50 rounded-md px-2 py-1.5 ${cls}`}>{us[0].text}</pre>;
+      if (onlyDiff) return (
+        <div key={line} className="text-[11px] text-slate-500 my-1">
+          <p>{tableName(us[0]).slice(0, 120)} — not compared; switch off “Differences only” to read it.{us[0].html ? '' : tableSentences(us[0].text).length ? ' Sentences found in it:' : ''}</p>
+          {!us[0].html && tableSentences(us[0].text).map((t, i) => <p key={i} className="text-[12px] text-slate-700 mt-0.5">{t}</p>)}
+        </div>
+      );
+      return <TableBox key={line} block={us[0]} official={official} compared={us[0].k === 'same'} />;
     }
     return (
       <p key={line} className={`whitespace-pre-wrap text-[12px] leading-relaxed text-slate-700 my-1${us[0].text === '…' ? ' text-slate-300 select-none' : ''}`}>
@@ -176,7 +212,7 @@ const DiffLegend: React.FC<{ names: string[] }> = ({ names }) => (
   </div>
 );
 
-const SectionCell: React.FC<{ section?: SectionData; absent?: boolean; expanded: boolean; sectionKey?: string | null; units?: DiffUnit[]; side?: number; onlyDiff?: boolean }> = ({ section, absent, expanded, sectionKey, units, side = 0, onlyDiff = false }) => {
+const SectionCell: React.FC<{ section?: SectionData; absent?: boolean; expanded: boolean; sectionKey?: string | null; units?: DiffUnit[]; side?: number; onlyDiff?: boolean; official?: Official }> = ({ section, absent, expanded, sectionKey, units, side = 0, onlyDiff = false, official }) => {
   if (absent) return <p className="text-[11px] italic text-slate-300">Not a section of this label.</p>;
   if (!section || section.missing || (!section.text && !section.tables?.length)) {
     // An empty extract is NOT evidence that the official label lacks the
@@ -188,9 +224,9 @@ const SectionCell: React.FC<{ section?: SectionData; absent?: boolean; expanded:
   }
   return (
     <div className="relative min-w-0" style={expanded ? undefined : { maxHeight: COLLAPSED_PX, overflow: 'hidden' }}>
-      {section.text ? (units ? renderDiff(units, side, onlyDiff) : renderText(section.text)) : null}
-      {!(units && onlyDiff) && section.tables?.map((html, i) => (
-        <div key={i} className="uspi-table overflow-x-auto my-1.5" dangerouslySetInnerHTML={{ __html: html }} />
+      {units ? renderDiff(units, side, onlyDiff, official) : renderText(section, official)}
+      {units && !onlyDiff && labelBlocks(section.text || '', section.tables).rest.map((html, i) => (
+        <TableBox key={`rest${i}`} block={{ text: '', html }} official={official} compared={false} />
       ))}
       {!expanded && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white to-transparent" />}
     </div>
@@ -240,6 +276,9 @@ const LabelComparePanel: React.FC<Props> = ({ columns, onClose, available, corpu
   const sameMolecule = cols.length === 2 && cols[0].slug === cols[1].slug;
   const crossJurisdiction = sameMolecule && cols[0].source !== cols[1].source;
   // US columns whose label belongs to a different product (same active substance).
+  // "Xigduo" beside "XIGDUO XR": the added name part can mean another formulation.
+  const relatedUs = (docs || []).map((d, i) => d && cols[i].source === 'us' && d.match === 'brand' && d.usBrand
+    && docs!.some((e, j) => e && cols[j].source === 'eu' && cols[j].slug === cols[i].slug && isOtherPresentation(e.brand, d.usBrand!, d.usGeneric)) ? d.usBrand : null).find(Boolean);
   const substituteUs = (docs || []).map((d, i) => (d && cols[i].source === 'us' && d.match === 'substance' ? d : null));
   const anySubstitute = substituteUs.some(Boolean);
   // The EU name of the medicine in column i: from the EU document of the same
@@ -262,7 +301,7 @@ const LabelComparePanel: React.FC<Props> = ({ columns, onClose, available, corpu
       const ka = row.keys[cols[0].source], kb = row.keys[cols[1].source];
       const sa = ka ? docs[0]!.sections[ka] : undefined, sb = kb ? docs[1]!.sections[kb] : undefined;
       const ta = sa && !sa.missing ? sa.text || '' : '', tb = sb && !sb.missing ? sb.text || '' : '';
-      out[row.label] = diffSections(ta, tb);
+      out[row.label] = diffSections(ta, tb, undefined, sa?.tables, sb?.tables);
     }
     return out;
     // rows derives from cols; docs change with cols.
@@ -273,6 +312,9 @@ const LabelComparePanel: React.FC<Props> = ({ columns, onClose, available, corpu
     if (canDiff && docs && Object.values(diffs).some(Boolean)) void noteLabelCompare();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canDiff, docs]);
+  const officialOf = (i: number): Official => (cols[i].source === 'us'
+    ? { url: docs?.[i]?.dailymed || 'https://www.accessdata.fda.gov/scripts/cder/daf/', label: docs?.[i]?.dailymed ? 'full US label (DailyMed)' : 'official label (Drugs@FDA)' }
+    : { url: docs?.[i]?.url, label: isAnnex(docs?.[i]) ? 'European Commission decision annex (PDF)' : 'official SmPC (EMA, PDF)' });
   const colName = (i: number): string => {
     const d = docs?.[i];
     const brand = cols[i].source === 'us' ? d?.usBrand || d?.brand : d?.brand;
@@ -298,6 +340,8 @@ const LabelComparePanel: React.FC<Props> = ({ columns, onClose, available, corpu
                 {crossJurisdiction
                   ? anySubstitute
                     ? 'Same active substance, different US product — EU SmPC vs US Prescribing Information'
+                    : relatedUs
+                    ? `Related US product (${relatedUs}), possibly another formulation — EU SmPC vs US Prescribing Information`
                     : 'Same product — EU SmPC vs US Prescribing Information'
                   : 'Key label sections, side by side'}
               </p>
@@ -386,15 +430,24 @@ const LabelComparePanel: React.FC<Props> = ({ columns, onClose, available, corpu
                           : `SmPC text retrieved ${fmtCorpusDate(d!.retrieved || '')}`}
                       </div>
                     )}
+                    {cols[i].source === 'eu' && isAnnex(d) && (() => {
+                      const a = describeEuAnnex(d)!;
+                      return (
+                        <div className={`text-[10px] leading-snug mt-0.5 ${a.newer ? 'text-amber-700' : 'text-slate-500'}`}>
+                          {a.text}{' '}
+                          {a.newer && <a href={`https://www.ema.europa.eu/en/medicines/human/EPAR/${d!.slug}`} target="_blank" rel="noopener noreferrer" className="font-semibold underline">EMA page</a>}
+                        </div>
+                      );
+                    })()}
                     {cols[i].source === 'eu' && (() => {
                       // The last weekly label check could not re-verify this one
                       // against EMA: say so, the text shown is the last verified one.
                       const chk = getEuLabelCheck();
                       if (chk?.downloadFailed.includes(cols[i].slug)) return (
-                        <div className="text-[10px] font-semibold text-amber-700 leading-snug mt-0.5">EMA has published a newer version; its download failed in the last weekly run — this is the previous verified text</div>
+                        <div className="text-[10px] font-semibold text-amber-700 leading-snug mt-0.5">EMA has published a newer version; its download failed in the last weekly run — this is the previous version</div>
                       );
                       if (chk?.unchecked.includes(cols[i].slug)) return (
-                        <div className="text-[10px] text-amber-700 leading-snug mt-0.5">not re-checked against EMA in the last weekly run (EMA rate limit) — last verified text shown</div>
+                        <div className="text-[10px] text-amber-700 leading-snug mt-0.5">could not be checked for changes in the last weekly run (EMA limits requests) — text as retrieved on the date above</div>
                       );
                       return null;
                     })()}
@@ -404,8 +457,8 @@ const LabelComparePanel: React.FC<Props> = ({ columns, onClose, available, corpu
                       </div>
                     )}
                     {d!.verified === true && (
-                      <div className="text-[10px] text-emerald-700 mt-0.5" title="The file's SHA-256 matches the index of the data release the app has applied">
-                        file integrity verified · data release {integrity?.releaseDate ? fmtCorpusDate(integrity.releaseDate.slice(0, 10)) : integrity?.releaseId || ''}
+                      <div className="text-[10px] text-emerald-700 mt-0.5" title="The file's SHA-256 matches the index of the data release the app has applied. This proves that the file is intact, not that its content is current or complete.">
+                        file unaltered since data release {integrity?.releaseDate ? fmtCorpusDate(integrity.releaseDate.slice(0, 10)) : integrity?.releaseId || ''}
                       </div>
                     )}
                     {d!.verified === false && (
@@ -446,6 +499,7 @@ const LabelComparePanel: React.FC<Props> = ({ columns, onClose, available, corpu
                         {diffs[row.label]!.stats.uniqueA + diffs[row.label]!.stats.uniqueB + diffs[row.label]!.stats.changed === 0
                           ? 'no differences found'
                           : `${diffs[row.label]!.stats.uniqueA} only ${cols[0].source.toUpperCase()} · ${diffs[row.label]!.stats.uniqueB} only ${cols[1].source.toUpperCase()} · ${diffs[row.label]!.stats.changed} differ`}
+                        {diffs[row.label]!.stats.tables > 0 && ` · ${diffs[row.label]!.stats.tables} table${diffs[row.label]!.stats.tables === 1 ? '' : 's'} not compared`}
                       </div>
                     )}
                     {highlight && canDiff && diffs[row.label] === null && row.keys[cols[0].source] && row.keys[cols[1].source] && (
@@ -460,7 +514,7 @@ const LabelComparePanel: React.FC<Props> = ({ columns, onClose, available, corpu
                     const key = row.keys[cols[i].source];
                     const diff = highlight ? diffs[row.label] : null;
                     const units = diff ? (i === 0 ? diff.a : diff.b) : undefined;
-                    return <SectionCell key={i} absent={key === null} sectionKey={key} section={key ? d!.sections[key] : undefined} expanded={!!expanded[row.label] || (onlyDiff && !!units)} units={units} side={i} onlyDiff={onlyDiff} />;
+                    return <SectionCell key={i} absent={key === null} sectionKey={key} section={key ? d!.sections[key] : undefined} expanded={!!expanded[row.label] || (onlyDiff && !!units)} units={units} side={i} onlyDiff={onlyDiff} official={officialOf(i)} />;
                   })}
                 </div>
               ))}
@@ -469,19 +523,22 @@ const LabelComparePanel: React.FC<Props> = ({ columns, onClose, available, corpu
                 <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold pt-0.5">Source</div>
                 {docs!.map((d, i) => (
                   <a key={i} href={cols[i].source === 'us' ? (d!.dailymed || 'https://www.accessdata.fda.gov/scripts/cder/daf/') : (d!.url || '#')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-[11px] font-semibold text-sky-600 active:text-sky-800 h-fit">
-                    {cols[i].source === 'us' ? 'Full US label (DailyMed)' : 'Live SmPC (EMA)'} <ExternalLink size={11} className="ml-1 shrink-0" />
+                    {cols[i].source === 'us' ? 'Full US label (DailyMed)' : isAnnex(d) ? 'European Commission annex (SmPC, PDF)' : 'Live SmPC (EMA)'} <ExternalLink size={11} className="ml-1 shrink-0" />
                   </a>
                 ))}
               </div>
               </div>
               </div>
 
+              {docs!.some((d) => Object.values(d!.sections).some((s) => s.text?.includes(UNREADABLE))) && (
+                <p className="text-[11px] text-amber-700 mt-4 leading-snug">{UNREADABLE} = a character of the official PDF that could not be read. See the linked official document.</p>
+              )}
               <p className="text-[10px] text-slate-400 mt-5 leading-snug">
                 {crossJurisdiction
                   ? 'The EU SmPC and the US Prescribing Information are separate legal documents: approved indications, boxed/black-box warnings, dosing and populations differ, and each applies ONLY in its own jurisdiction — they are not interchangeable. '
                   : ''}
-                {highlight && canDiff ? 'Highlighted differences are a deterministic sentence-by-sentence comparison of the extracted texts (word overlap), not a clinical judgement: a rephrased statement can show as "only in" one label, and matching is approximate. ' : ''}
-                Section text is extracted from the official source documents (EMA product-information / openFDA drug labels) and may be abbreviated; long sections are truncated with the full text one tap away via the links above. Labels are revised frequently; the live linked document is the only authoritative version. US text is the label currently in use as listed on DailyMed/openFDA, which the FDA notes can differ from the last FDA-approved labeling in Drugs@FDA. For informational use by a healthcare professional only — not medical advice and not a basis for any prescribing, dosing, or treatment decision. Verify against the current label before use.
+                {highlight && canDiff ? 'Highlighted differences are a deterministic sentence-by-sentence comparison of the extracted texts (word overlap), not a clinical judgement; tables are shown but not compared: a rephrased statement can show as "only in" one label, and matching is approximate. ' : ''}
+                Section text is extracted from the official source documents (EMA product-information{docs!.some(isAnnex) ? ', European Commission decision annex' : ''} / openFDA drug labels) and may be abbreviated; long sections are truncated with the full text one tap away via the links above. Labels are revised frequently; the live linked document is the only authoritative version. US text is the label currently in use as listed on DailyMed/openFDA, which the FDA notes can differ from the last FDA-approved labeling in Drugs@FDA. For informational use by a healthcare professional only — not medical advice and not a basis for any prescribing, dosing, or treatment decision. Verify against the current label before use.
               </p>
             </>
           )}

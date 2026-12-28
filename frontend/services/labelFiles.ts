@@ -3,6 +3,8 @@
 // loads label files, and liveData.ts imports fdaService — importing liveData
 // from there would close an import cycle.
 
+import { restoreSymbols } from './symbolFont';
+
 const REMOTE_BASE = 'https://bg48-sa.github.io/pharmatrack/data/';
 
 export const sha256 = async (text: string): Promise<string> => {
@@ -27,7 +29,7 @@ export const loadLabelFile = async <T extends object>(corpus: 'smpc' | 'uspi', s
       const r = await fetch(url, expectedSha ? { cache: 'no-cache' } : undefined);
       if (!r.ok) continue;
       const text = await r.text();
-      const doc = JSON.parse(text) as T;
+      const doc = restoreSymbols(JSON.parse(text) as T); // for display; the hash below is that of the stored text
       if (!expectedSha) return doc;
       if ((await sha256(text)) === expectedSha) return { ...doc, verified: true };
       fallback = fallback || { ...doc, verified: false };

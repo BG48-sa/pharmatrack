@@ -37,6 +37,9 @@ import time
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "smpc"))
+from scrambled import clean_text  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAUSE_S = float(os.environ.get("OPINION_PAUSE_S", "20"))
 MAX_FETCH = int(os.environ.get("OPINION_MAX_FETCH", "30"))
@@ -56,7 +59,7 @@ def page_text(raw):
     body = re.sub(r"(?i)<li\b[^>]*>", " • ", body)
     body = re.sub(r"(?i)<su([bp])\b[^>]*>(.*?)</su\1>", r"\2", body)
     body = re.sub(r"<[^>]+>", " ", body)
-    return re.sub(r"\s+", " ", html.unescape(body).replace("​", "")).strip()
+    return re.sub(r"\s+", " ", clean_text(html.unescape(body)).replace("​", "")).strip()
 
 
 def parse_page(raw):

@@ -40,6 +40,9 @@ export const setUsLabelIndex = (drugs: Record<string, unknown>, release?: string
   cache.clear();
 };
 
+/** Whether the pipeline holds a checked US label of this product. */
+export const hasUsLabel = (brandName?: string): boolean => byBrand.has(norm(brandName));
+
 /** The checked US label of the product with this brand name, or null. */
 export const curatedUsLabel = (brandName?: string): Promise<CuratedUsLabel | null> => {
   const slug = byBrand.get(norm(brandName));

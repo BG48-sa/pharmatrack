@@ -87,6 +87,11 @@ export const usLabelNote = (e: LabelQueueEntry, status: LabelStatus): string => 
   return `Newly approved — FDA has not yet published the full prescribing information in openFDA (DrugRadar checks nightly, last ${fmt(e.lastChecked)}). ${shown}`;
 };
 
+/** A product so new that the nightly queue does not list it yet (CBER approvals are entered by hand). */
+export const UNTRACKED_PENDING_DAYS = 60;
+export const untrackedPendingNote = (hasSummary: boolean): string =>
+  `Newly approved — the official FDA prescribing information is not in DrugRadar's data yet. ${hasSummary ? 'The indication shown is a summary.' : 'No indication text is available yet.'}`;
+
 /** One-sentence explanation of an EU hand-over state, for the detail sheet and PDF. */
 export const euLabelNote = (e: LabelQueueEntry, status: LabelStatus): string => {
   const lb = e.label || {};

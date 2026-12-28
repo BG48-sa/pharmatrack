@@ -15,7 +15,9 @@ import type { DrugDetailData, EmaFlags } from '../types';
 import { targetsOf } from './targetAgents';
 import { fdaLinkFor } from './drugsAtFda';
 import { changedParagraphs, describeExtension, extensionListDate, extensionsFor, spelledOut } from './euExtensions';
-import { describeUsApproval, US_COVERAGE_NOTE } from './usApproval';
+import { describeUsApproval } from './usApproval';
+import { flagStageOf, flagSuffix } from './emaFlags';
+import { euAnnexFor } from './euLabelSource';
 import { euOutlookOf } from './euOutlook';
 
 const fmtDate = (val?: string): string => {
@@ -40,6 +42,11 @@ const FLAG_LABELS: Array<[keyof EmaFlags, string]> = [
 
 // The built-in PDF fonts only cover Latin-1; map the typographic characters the
 // data uses and drop anything else rather than print garbage.
+const SPELLED: Record<string, string> = {
+  'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'epsilon', 'κ': 'kappa', 'λ': 'lambda', 'μ': 'µ', 'τ': 'tau',
+  'φ': 'phi', 'ω': 'omega', 'Δ': 'delta ', '∆': 'delta ', '√': 'square root of ', '∞': 'infinity',
+  '⁶': '^6', '⁹': '^9', '†': '+', '‡': '++', '∗': '*', '▪': '·', '●': '·',
+};
 const latin1 = (s: string): string =>
   s
     .replace(/[\u2010-\u2015\u2212]/g, '-')
@@ -52,6 +59,8 @@ const latin1 = (s: string): string =>
     .replace(/\u2248/g, '~')
     .replace(/\u2192/g, '->')
     .replace(/\u2122/g, '(TM)')
+    // Clinical signs without a Latin-1 form are spelled out, never dropped (PPARγ is not PPAR).
+    .replace(/[\u0370-\u03FF\u2206\u221A\u221E\u2070-\u2079\u2020\u2021\u2217\u25AA\u25CF]/g, (c) => SPELLED[c] ?? '[?]')
     .replace(/[\u2000-\u200A\u202F\u205F]/g, ' ')
     .normalize('NFC')
     .replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g, (c) => c.normalize('NFD').replace(/[^\x20-\x7E]/g, ''));
@@ -67,6 +76,7 @@ export const preloadPdfLibrary = (): void => {
 /** Build the PDF for one medicine. */
 export const buildDrugPdf = async (d: DrugDetailData): Promise<{ bytes: ArrayBuffer; filename: string }> => {
   const { jsPDF } = await import('jspdf');
+  const annex = await euAnnexFor(d);
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
 
   const W = 210;
@@ -194,7 +204,7 @@ export const buildDrugPdf = async (d: DrugDetailData): Promise<{ bytes: ArrayBuf
       y += 5.8;
     }
   }
-  const tags = [d.badge, ...(d.emaFlags ? FLAG_LABELS.filter(([k]) => d.emaFlags?.[k]).map(([, l]) => l) : [])].filter(Boolean) as string[];
+  const tags = [d.badge, ...(d.emaFlags ? FLAG_LABELS.filter(([k]) => d.emaFlags?.[k]).map(([k, l]) => l + flagSuffix(k, flagStageOf(d))) : [])].filter(Boolean) as string[];
   if (tags.length) {
     y += 1;
     para(tags.join('  ·  '), 9.5, '#4338ca', 'bold');
@@ -221,8 +231,8 @@ export const buildDrugPdf = async (d: DrugDetailData): Promise<{ bytes: ArrayBuf
 
   // ── Approvals ────────────────────────────────────────────────────────────
   heading('Approvals');
-  const us = describeUsApproval(d.approvalDate, fmtDate);
-  fact('FDA (US)', us.state === 'approved' ? `Approved ${us.date}` : us.text, us.state === 'none' ? US_COVERAGE_NOTE : undefined);
+  const us = describeUsApproval(d, fmtDate);
+  fact('FDA (US)', us.text, us.note);
   const hasEma = !!d.emaApprovalDate && /^\d/.test(d.emaApprovalDate);
   const outlook = euOutlookOf(d);
   const emaNotes = [
@@ -254,6 +264,7 @@ export const buildDrugPdf = async (d: DrugDetailData): Promise<{ bytes: ArrayBuf
       y += 1.5;
     }
     if (d.indicationNote) para(d.indicationNote, 8.5, '#64748b');
+    if (annex) para(annex.text, 8.5, annex.newer ? '#b45309' : '#64748b');
     if (d.indicationAbbreviated) para(d.indicationAbbreviated, 8.5, '#b45309');
     if (d.indicationConflict) para(d.indicationConflict, 8.5, '#b45309');
     if (d.indicationSource === 'summary') {
@@ -292,7 +303,8 @@ export const buildDrugPdf = async (d: DrugDetailData): Promise<{ bytes: ArrayBuf
     y += 11;
   };
   if (d.emaUrl) link('EMA medicine page (EPAR, product information)', d.emaUrl);
-  const fda = fdaLinkFor(d.brandName, d.applicationNumber);
+  if (annex?.url) link('European Commission decision annex (SmPC used here)', annex.url);
+  const fda = fdaLinkFor(d.brandName, d.applicationNumber || us.app);
   link(fda.label.replace(/^View (on )?/, '').replace('\u2019', "'"), fda.url);
 
   // ── Footer on every page ─────────────────────────────────────────────────

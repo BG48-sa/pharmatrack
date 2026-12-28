@@ -1,9 +1,10 @@
 import { substanceKey } from './euOutlook';
 import { Drug, DrugDataResponse, Source } from '../types';
 import { allNovelApprovals } from './novelApprovals';
-import { usLabelEntry, usLabelNote } from './labelQueue';
-import { curatedUsLabel } from './usLabels';
+import { UNTRACKED_PENDING_DAYS, untrackedPendingNote, usLabelEntry, usLabelNote } from './labelQueue';
+import { curatedUsLabel, hasUsLabel } from './usLabels';
 import { setFdaApplications } from './drugsAtFda';
+import { usNorm } from './usStatus';
 
 /**
  * openFDA + EMA data service.
@@ -374,7 +375,16 @@ const longIndication = (raw: string): string => {
 const applyLabelQueueTo = (d: Drug, app?: string): Drug => {
   if (app) d.applicationNumber = app;
   const e = usLabelEntry(app, d.brandName);
-  if (!e) return d;
+  if (!e) {
+    // Zenddmya, 21.12.2026: on CBER's list, but not in the nightly queue yet — without
+    // this the card showed a summary and said nothing about the missing label.
+    const age = Date.now() - Date.parse(d.fdaApprovalDate);
+    if ((!d.indication || d.indicationSource === 'summary') && age <= UNTRACKED_PENDING_DAYS * 864e5 && !hasUsLabel(d.brandName)) {
+      d.labelStatus = 'pending';
+      d.labelStatusNote = untrackedPendingNote(!!d.indication);
+    }
+    return d;
+  }
   if (e.status === 'LABEL_VERIFIED' && e.label?.indications) {
     if (!d.indication || d.indicationSource === 'summary') {
       d.indication = cleanIndication(e.label.indications) || e.label.indications;
@@ -407,6 +417,7 @@ const applyCuratedUsLabels = async (drugs: Drug[]): Promise<void> => {
     d.indication = cleanIndication(c.indications);
     d.indicationFull = longIndication(c.indications);
     d.indicationSource = 'label';
+    if (!usLabelEntry(d.applicationNumber, d.brandName)) { delete d.labelStatus; delete d.labelStatusNote; }
     if (c.labeler && REPACKAGER.test(d.company || '')) d.company = titleCase(c.labeler);
   }));
 };
@@ -560,6 +571,11 @@ export const __setUsRecentData = (d: { items?: UsRecentItem[] }): void => {
   usRecent = d?.items || [];
   setFdaApplications('recent', usRecent.flatMap((r) => (r.products || []).map((p): [string | undefined, string | undefined] => [p.brand_name, r.application_number])));
 };
+/** Original approvals of the last year under this product name, one per application. */
+export const recentUsApprovals = (brand: string): Array<{ d: string; app?: string }> =>
+  usRecent
+    .filter((r) => r.orig?.length === 8 && (r.products || []).some((p) => usNorm(p.brand_name) === usNorm(brand)))
+    .map((r) => ({ d: r.orig.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'), app: r.application_number }));
 
 const RECENT_LIMIT = 30;
 

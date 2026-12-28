@@ -6,8 +6,8 @@ const CACHE_NAME = 'pharmatrack-cache-v6';
 const BUILD_STAMP = 'dev';
 
 // App shell — cached on install so the UI loads offline. Hashed build assets
-// (JS/CSS) are cached at runtime by the same-origin handler below, since their
-// filenames change every build and can't be hardcoded here.
+// (JS/CSS) change their names every build and can't be hardcoded here: install reads
+// them from index.html (cacheAssets), later chunks are cached when first used.
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon.png'];
 
 // Data snapshots ship as static files (they are NOT inlined in the JS bundle),
@@ -25,26 +25,58 @@ const DATA_SNAPSHOTS = [
   './data/fda-cdx.json',
   './data/announcements.json',
   './data/us-recent.json',
+  './data/eu-extensions.json',
   './data/pending-labels.json',
   './data/smpc-index.json',
   './data/uspi-index.json',
+  './data/release.json', // names the hashes of one release: proves that cached files belong together
 ];
+
+// bg48-sa.github.io hosts several apps, and Cache Storage belongs to the whole
+// ORIGIN: only this app's own obsolete shell caches may be deleted. Never the
+// caches of the other apps, nor 'dr-verified-release' — the page's last complete,
+// hash-checked data release (services/liveData.ts), which every deploy used to
+// wipe just when it could be needed.
+const isObsoleteShell = (name) => name.startsWith('pharmatrack-cache-') && name !== CACHE_NAME;
+
+// Only this app's shell cache; caches.match() would search every cache of the origin.
+const fromShell = (request) => caches.open(CACHE_NAME).then((cache) => cache.match(request));
+
+// "Try later" answers. A 404 is an answer (a retired label), not an outage.
+const isOutage = (res) => res.status === 429 || res.status >= 500;
+
+// A saved data file is marked, so the app can tell it from a download: it is not
+// a sync, and files of different releases are never combined (liveData.ts).
+const savedData = async (request) => {
+  const cached = await fromShell(request);
+  if (!cached) return undefined;
+  const headers = new Headers(cached.headers);
+  headers.set('X-DrugRadar-Cache', 'fallback');
+  return new Response(await cached.blob(), { status: 200, headers });
+};
+
+// The JS/CSS that the cached index.html names. The first visit loads them before this
+// worker is in control, so without this an outage on the second visit showed a blank page.
+const cacheAssets = async (cache) => {
+  const html = await (await cache.match('./index.html')).text();
+  await cache.addAll([...new Set(html.match(/[^"'\s]*assets\/[^"'\s]+\.(?:js|css)/g) || [])]);
+};
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll([...APP_SHELL, ...DATA_SNAPSHOTS]))
+      .then((cache) => cache.addAll([...APP_SHELL, ...DATA_SNAPSHOTS].map((u) => new Request(u, { cache: 'no-cache' }))).then(() => cacheAssets(cache)))
       .then(() => self.skipWaiting())
   );
 });
 
-// Clean up old cache versions on activate.
+// Clean up this app's old shell caches on activate.
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((names) => Promise.all(names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))))
+      .then((names) => Promise.all(names.filter(isObsoleteShell).map((n) => caches.delete(n))))
       .then(() => self.clients.claim())
   );
 });
@@ -61,19 +93,19 @@ self.addEventListener('fetch', (event) => {
   if (url.hostname === 'gc.zgo.at' || url.hostname.endsWith('.goatcounter.com')) return;
 
   // Runtime data snapshots (/data/*.json): always network-first so the app never
-  // shows a snapshot older than what's published. Falls back to cache (then the
-  // app's bundled data) when offline.
+  // shows a snapshot older than what's published. Offline, or while the server
+  // refuses (429 / 5xx), the saved copy is served, marked as such.
   if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
     event.respondWith(
       fetch(request, { cache: 'no-cache' }) /* revalidate with the server; never trust the 10-min HTTP cache for data */
-        .then((res) => {
-          if (res && res.ok) {
+        .then(async (res) => {
+          if (res.ok) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
-          return res;
+          return (isOutage(res) && (await savedData(request))) || res;
         })
-        .catch(() => caches.match(request))
+        .catch(async () => (await savedData(request)) || Response.error())
     );
     return;
   }
@@ -94,11 +126,14 @@ self.addEventListener('fetch', (event) => {
       // own 10-minute HTTP cache of index.html can't hand back the previous build.
       event.respondWith(
         fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
-          .then((res) => {
-            if (res && res.ok) caches.open(CACHE_NAME).then((cache) => cache.put(request, res.clone()));
-            return res;
+          .then(async (res) => {
+            if (res.ok) {
+              const copy = res.clone(); // before the page starts reading the body
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            }
+            return (isOutage(res) && (await fromShell(request))) || res;
           })
-          .catch(() => caches.match(request).then((r) => r || caches.match('./index.html')))
+          .catch(async () => (await fromShell(request)) || (await fromShell('./index.html')) || Response.error())
       );
       return;
     }
@@ -129,7 +164,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(request))
+        .catch(async () => (await fromShell(request)) || Response.error())
     );
   }
 });

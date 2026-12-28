@@ -112,6 +112,9 @@ const nameKey = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
  */
 export function feedNewer(updated, prev) {
   if (!updated || !prev) return false;
+  if (prev.emaRefused && updated <= prev.emaRefused) return false;   // looked at and refused (emaRefusedWhy)
+  // A Commission annex stands in for EMA's PDF: whatever EMA publishes after the decision replaces it.
+  if (prev.annexDate) return day(updated) > prev.annexDate;
   if (prev.emaUpdated) return updated > prev.emaUpdated;
   const base = [nextDay(day(prev.sourceModified)), day(prev.retrieved)].sort().pop();
   return day(updated) > base;

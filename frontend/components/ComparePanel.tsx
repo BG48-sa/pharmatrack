@@ -5,6 +5,7 @@ import { parseIndication } from '../services/indicationParser';
 import { drugKey } from '../services/notes';
 import { GitCompare, X, FileText } from 'lucide-react';
 import { describeUsApproval } from '../services/usApproval';
+import { flagStageOf, flagSuffix } from '../services/emaFlags';
 import { euOutlookOf } from '../services/euOutlook';
 
 /**
@@ -39,18 +40,19 @@ const euStatus = (d: DrugDetailData): string => {
   return '—';
 };
 
-const usStatus = (d: DrugDetailData): string => describeUsApproval(d.approvalDate, fmt).text;
+const usStatus = (d: DrugDetailData): string => describeUsApproval(d, fmt).text;
 
 const flagLabels = (d: DrugDetailData): string => {
   const f = d.emaFlags;
   if (!f) return '—';
+  const stage = flagStageOf(d);
   const on: string[] = [];
   if (f.atmp) on.push('ATMP');
   if (f.orphan) on.push('Orphan');
   if (f.prime) on.push('PRIME');
   if (f.acc) on.push('Accelerated');
-  if (f.cond) on.push('Conditional');
-  if (f.exc) on.push('Except. circ.');
+  if (f.cond) on.push(`Conditional${flagSuffix('cond', stage)}`);
+  if (f.exc) on.push(`Except. circ.${flagSuffix('exc', stage)}`);
   if (f.bio) on.push('Biosimilar');
   if (f.gen) on.push('Generic');
   return on.length ? on.join(', ') : '—';

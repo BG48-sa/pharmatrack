@@ -1,13 +1,10 @@
 import React from 'react';
 import { EmaFlags } from '../types';
+import { FlagStage, flagSuffix, flagTitle } from '../services/emaFlags';
 
 // Compact regulatory-status pills, ordered by how much an EMA committee member
 // cares: ATMP (advanced therapy) first, then orphan / PRIME, then the MA-type
 // qualifiers. Only truthy flags render.
-const TITLES: Partial<Record<keyof EmaFlags, string>> = {
-  cond: 'Conditional marketing authorisation as granted (EMA data). Conversion to a full authorisation is shown in the detail sheet where known.',
-  atmp: 'Advanced therapy medicinal product — assessed by the Committee for Advanced Therapies (CAT), whose draft opinion the CHMP adopts.',
-};
 const DEFS: Array<{ key: keyof EmaFlags; label: string; cls: string }> = [
   { key: 'atmp', label: 'ATMP', cls: 'bg-violet-100 text-violet-800 border-violet-200' },
   { key: 'orphan', label: 'Orphan', cls: 'bg-amber-100 text-amber-800 border-amber-200' },
@@ -26,9 +23,11 @@ const DEFS: Array<{ key: keyof EmaFlags; label: string; cls: string }> = [
 // render as plain, non-interactive pills.
 const EmaBadges: React.FC<{
   flags: EmaFlags;
+  /** Regulatory stage: an authorisation type is only 'granted' once the Commission has decided. */
+  stage?: FlagStage;
   className?: string;
   onSelect?: (glossaryId: string) => void;
-}> = ({ flags, className, onSelect }) => {
+}> = ({ flags, stage = 'granted', className, onSelect }) => {
   const active = DEFS.filter((d) => flags[d.key]);
   if (active.length === 0) return null;
   const base = 'inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border';
@@ -42,13 +41,13 @@ const EmaBadges: React.FC<{
             onClick={() => onSelect(d.key)}
             className={`${base} ${d.cls} active:opacity-70`}
             aria-label={`What is ${d.label}?`}
-            title={TITLES[d.key]}
+            title={flagTitle(d.key, stage)}
           >
-            {d.label}
+            {d.label}{flagSuffix(d.key, stage)}
           </button>
         ) : (
-          <span key={d.key} className={`${base} ${d.cls}`} title={TITLES[d.key]}>
-            {d.label}
+          <span key={d.key} className={`${base} ${d.cls}`} title={flagTitle(d.key, stage)}>
+            {d.label}{flagSuffix(d.key, stage)}
           </span>
         )
       )}

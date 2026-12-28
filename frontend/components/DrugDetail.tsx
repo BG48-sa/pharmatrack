@@ -13,7 +13,9 @@ import {
   Sparkles, Hourglass, Stethoscope, GitCompare, Check, Share, FileText, FileDown, Loader2, Crosshair,
 } from 'lucide-react';
 import { describeUsApproval } from '../services/usApproval';
+import { flagStageOf } from '../services/emaFlags';
 import { euOutlookOf } from '../services/euOutlook';
+import { EuAnnexInfo, euAnnexFor } from '../services/euLabelSource';
 import { fdaLinkFor } from '../services/drugsAtFda';
 import { targetsOf } from '../services/targetAgents';
 import { preloadPdfLibrary, saveDrugPdf } from '../services/drugPdf';
@@ -71,8 +73,8 @@ const shareText = (d: DrugDetailData): string => {
   if (d.badge) lines.push(`Type: ${d.badge}`);
   const mech = targetsOf(d.genericName);
   if (mech.length && !d.drugClass?.startsWith('Acts on')) lines.push(`Mechanism: acts on ${mech.join(', ')}`);
-  if (d.approvalDate && /^\d/.test(d.approvalDate)) lines.push(`FDA approval: ${d.approvalDate}`);
-  else if (/^Same substance in US/.test(d.approvalDate || '')) lines.push(`US: ${d.approvalDate}`);
+  const us = describeUsApproval(d, (iso) => iso);
+  if (us.state !== 'none') lines.push(`US (FDA): ${us.text}${us.state === 'substance' ? ' — not this product' : us.state === 'related' ? ' — may be another formulation' : ''}`);
   if (d.company) lines.push(`Company: ${d.company}`);
   if (d.indication) lines.push(`${d.indicationLabel || 'Indication'}: ${d.indication}`);
   if (d.indicationAbbreviated) lines.push(d.indicationAbbreviated);
@@ -109,8 +111,16 @@ export const DrugDetailContent: React.FC<{
   const trialQuery = data.genericName && data.genericName !== '—' ? data.genericName : data.brandName;
   const hasEma = !!data.emaApprovalDate && /^\d/.test(data.emaApprovalDate);
   const outlook = euOutlookOf(data);
-  const usInfo = describeUsApproval(data.approvalDate, formatPretty);
-  const fdaLink = fdaLinkFor(data.brandName, data.applicationNumber);
+  // EU wording taken from a Commission decision annex instead of EMA's PDF: says so.
+  const [annex, setAnnex] = useState<EuAnnexInfo | null>(null);
+  useEffect(() => {
+    let on = true;
+    setAnnex(null);
+    euAnnexFor({ emaUrl: data.emaUrl, indicationNote: data.indicationNote }).then((a) => { if (on) setAnnex(a); }).catch(() => undefined);
+    return () => { on = false; };
+  }, [data.emaUrl, data.indicationNote]);
+  const usInfo = describeUsApproval(data, formatPretty);
+  const fdaLink = fdaLinkFor(data.brandName, data.applicationNumber || usInfo.app);
   const badgeId = badgeGlossaryId(data.badge);
   const [pdfState, setPdfState] = useState<'idle' | 'working' | 'failed'>('idle');
 
@@ -153,7 +163,7 @@ export const DrugDetailContent: React.FC<{
                 {data.badge}
               </span>
             ))}
-          {data.emaFlags && <EmaBadges flags={data.emaFlags} className="mt-2" onSelect={onOpenGlossary} />}
+          {data.emaFlags && <EmaBadges flags={data.emaFlags} stage={flagStageOf(data)} className="mt-2" onSelect={onOpenGlossary} />}
         </div>
       </div>
 
@@ -193,7 +203,7 @@ export const DrugDetailContent: React.FC<{
       {!(data.statusNote && !/^Conditional MA converted/.test(data.statusNote)) && <EuExtensions emaUrl={data.emaUrl} />}
 
       {/* Structured facets parsed from the approved indication text. */}
-      <IndicationFacets indication={data.indicationFull || data.indication} notApproved={!!data.indicationLabel} />
+      <IndicationFacets indication={data.indicationFull || data.indication} notApproved={!!data.indicationLabel} summary={data.indicationSource === 'summary'} />
 
       <div className="space-y-3.5">
         {data.indication && (
@@ -201,6 +211,12 @@ export const DrugDetailContent: React.FC<{
             <span className="whitespace-pre-line">{data.indicationFull || data.indication}</span>
             {data.indicationNote && (
               <span className="block text-[11px] text-slate-500 mt-1">{data.indicationNote}</span>
+            )}
+            {annex && (
+              <span className={`block text-[11px] mt-1 ${annex.newer ? 'text-amber-700' : 'text-slate-500'}`}>
+                {annex.text}{' '}
+                {annex.newer && data.emaUrl && <a href={data.emaUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">EMA page</a>}
+              </span>
             )}
             {data.indicationAbbreviated && (
               <span className="block text-[11px] text-amber-700 mt-1">
@@ -245,8 +261,8 @@ export const DrugDetailContent: React.FC<{
             <p className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold mb-1 flex items-center">
               <Calendar size={12} className="mr-1" /> FDA Approval
             </p>
-            <p className={`text-sm font-bold ${usInfo.state === 'approved' ? 'text-slate-800' : 'text-slate-400'}`}>
-              {usInfo.state === 'approved' ? usInfo.date : usInfo.state === 'substance' ? usInfo.text : 'Not in app data'}
+            <p className={`text-sm font-bold ${usInfo.state === 'approved' || usInfo.state === 'undated' || usInfo.state === 'related' ? 'text-slate-800' : 'text-slate-400'}`}>
+              {usInfo.state === 'none' ? 'Not in app data' : usInfo.text.replace(/^Approved (?=\d)/, '')}
             </p>
           </div>
           <div className="bg-slate-50 rounded-xl p-3">
@@ -350,6 +366,16 @@ export const DrugDetailContent: React.FC<{
             className="inline-flex items-center justify-center text-sm font-semibold text-blue-600 active:text-blue-800 py-2"
           >
             View EMA medicine page <ExternalLink size={13} className="ml-1.5" />
+          </a>
+        )}
+        {annex?.url && (
+          <a
+            href={annex.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center text-sm font-semibold text-blue-600 active:text-blue-800 py-2"
+          >
+            View European Commission annex (SmPC) <ExternalLink size={13} className="ml-1.5" />
           </a>
         )}
       </div>

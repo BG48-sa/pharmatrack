@@ -1,0 +1,185 @@
+{
+ "cases": [
+  {
+   "name": "shifted text with control characters (Mozobil 4.2)",
+   "sections": {
+    "4.1": {
+     "text": "Clean."
+    },
+    "4.2": {
+     "text": "or 0.24 PJ\u0012NJ\u0003RI\u0003ERG\\\u0003ZHLJKW\u0003 IRU"
+    }
+   },
+   "scrambled": [
+    "4.2"
+   ]
+  },
+  {
+   "name": "a lone lost sign",
+   "sections": {
+    "5.2": {
+     "text": "severe (CrCl \u0094 30 ml/min) renal impairment"
+    }
+   },
+   "scrambled": [
+    "5.2"
+   ]
+  },
+  {
+   "name": "shifted word without control characters, known from the clean text",
+   "sections": {
+    "4.8": {
+     "text": "common in HOGHUO\\ people"
+    },
+    "5.1": {
+     "text": "elderly patients"
+    }
+   },
+   "scrambled": [
+    "4.8"
+   ]
+  },
+  {
+   "name": "the same letters mean nothing when the word is unknown to the label",
+   "sections": {
+    "4.8": {
+     "text": "gene HOGHUO here"
+    }
+   },
+   "scrambled": []
+  },
+  {
+   "name": "capitals, codes, numbers, symbol-font signs, line and page breaks are ordinary text",
+   "sections": {
+    "5.1": {
+     "text": "NSCLC, ICANS, CTCAE [FIGO] T315A 89.7% (90.6) N=143 \uf0b3 18 years\n\u2265 5 \u00d7 10\f\tDRESS dress common"
+    }
+   },
+   "scrambled": []
+  },
+  {
+   "name": "table of a US label; a section already withheld",
+   "sections": {
+    "dosage": {
+     "text": "ok",
+     "tables": [
+      "<td>\u0003FRPPRQ</td>"
+     ]
+    },
+    "warnings": {
+     "text": "",
+     "missing": true,
+     "withheld": "x"
+    }
+   },
+   "scrambled": [
+    "dosage"
+   ]
+  },
+  {
+   "name": "Windows-1252 punctuation",
+   "sections": {
+    "4.2": {
+     "text": "the patient\u0092s \u0093dose\u0094 of 10\u009620 mg \u0096 daily\u0085"
+    }
+   },
+   "scrambled": [],
+   "clean": "the patient\u2019s \u201cdose\u201d of 10\u201320 mg \u2013 daily\u2026"
+  },
+  {
+   "name": "Windows-1252 bullets at the start of a line",
+   "sections": {
+    "4.2": {
+     "text": "Dose:\n\u0095 5 mg\n\u0095 10 mg"
+    }
+   },
+   "scrambled": [],
+   "clean": "Dose:\n\u2022 5 mg\n\u2022 10 mg"
+  },
+  {
+   "name": "one stray control character between words, or beside one",
+   "sections": {
+    "4.2": {
+     "text": "take\u0003one tablet \u0002daily, 5 \u0003mg"
+    }
+   },
+   "scrambled": [],
+   "clean": "take one tablet daily, 5 mg"
+  },
+  {
+   "name": "capitals around a stray character",
+   "sections": {
+    "4.2": {
+     "text": "DOSAGE\u0003AND ADMINISTRATION"
+    }
+   },
+   "scrambled": [],
+   "clean": "DOSAGE AND ADMINISTRATION"
+  },
+  {
+   "name": "short shifted unit",
+   "sections": {
+    "4.2": {
+     "text": "a dose of 0.24 PJ\u0012NJ only"
+    }
+   },
+   "scrambled": [
+    "4.2"
+   ]
+  },
+  {
+   "name": "lost figure: \"10\" as glyph numbers",
+   "sections": {
+    "4.2": {
+     "text": "a dose of \u0014\u0013 mg"
+    }
+   },
+   "scrambled": [
+    "4.2"
+   ]
+  },
+  {
+   "name": "lost single digit",
+   "sections": {
+    "4.2": {
+     "text": "a dose of \u0018 mg"
+    }
+   },
+   "scrambled": [
+    "4.2"
+   ]
+  },
+  {
+   "name": "lost decimal point or dash between figures",
+   "sections": {
+    "4.2": {
+     "text": "a dose of 1\u00115 mg"
+    }
+   },
+   "scrambled": [
+    "4.2"
+   ]
+  },
+  {
+   "name": "\u2265 as glyph number within a line",
+   "sections": {
+    "4.2": {
+     "text": "adults \u0095 65 years"
+    }
+   },
+   "scrambled": [
+    "4.2"
+   ]
+  },
+  {
+   "name": "a figure beside a stray character is not a shifted word",
+   "sections": {
+    "4.2": {
+     "text": "Week\u000325 onwards 3 mg"
+    }
+   },
+   "scrambled": [],
+   "clean": "Week 25 onwards 3 mg"
+  }
+ ]
+}

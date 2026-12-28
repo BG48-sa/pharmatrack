@@ -47,6 +47,9 @@ export interface CdxAuth {
   hist?: { num: string; date: string }[];
   /** Row carries a "Group Labeling, see table below" note. */
   grp?: boolean;
+  /** FDA's table was wrong or silent here: the fields above carry the corrected
+   *  value, `raw` FDA's own ('' = left blank), `src` the FDA document that proves it. */
+  fix?: { raw: Partial<Record<'sample' | 'det' | 'drug', string>>; why: string; src: string };
 }
 
 export interface CdxDevice {
@@ -217,6 +220,16 @@ export const cdxForBiomarker = (m: { id: string; gene: string }): CdxHit[] => {
   }
   return hits;
 };
+
+const FIX_FIELD: Record<string, string> = { sample: 'sample type', det: 'biomarker detail', drug: 'drug' };
+
+/** What FDA's list itself says where a row was corrected ('' for an uncorrected row). */
+export const cdxFixNote = (a: CdxAuth): string =>
+  a.fix
+    ? Object.entries(a.fix.raw)
+        .map(([k, v]) => (v ? `${FIX_FIELD[k] ?? k} “${v}”` : `no ${FIX_FIELD[k] ?? k}`))
+        .join(', ')
+    : '';
 
 /** "30 Nov 2017" from an ISO date (falls back to the raw string). */
 export const cdxDate = (iso: string): string => {

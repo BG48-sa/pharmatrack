@@ -102,6 +102,9 @@ class BuildEmaDataTests(unittest.TestCase):
         self.script = os.path.join(self.dir, "build-ema-data.py")
         shutil.copy(os.path.join(SCRIPTS_DIR, "build-ema-data.py"), self.script)
         shutil.copy(os.path.join(SCRIPTS_DIR, "agephrases.py"), os.path.join(self.dir, "agephrases.py"))
+        os.makedirs(os.path.join(self.dir, "smpc"))
+        shutil.copy(os.path.join(SCRIPTS_DIR, "smpc", "eu_registration.py"), os.path.join(self.dir, "smpc", "eu_registration.py"))
+        shutil.copy(os.path.join(SCRIPTS_DIR, "smpc", "scrambled.py"), os.path.join(self.dir, "smpc", "scrambled.py"))
         self.xlsx = os.path.join(self.dir, "ema.xlsx")
         self.out = os.path.join(self.dir, "out", "ema-medicines.json")
         os.makedirs(os.path.dirname(self.out))
@@ -126,10 +129,22 @@ class BuildEmaDataTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_stray_characters_of_the_table_are_cleaned(self):
+        wb = openpyxl.load_workbook(self.xlsx)
+        ws = next(w for w in wb if any(c.value == "Alphazon" for r in w.iter_rows() for c in r))
+        cell = next(r for r in ws.iter_rows() if any(c.value == "Alphazon" for c in r))[15]
+        cell.value = "Treatment at the patient\x92s home, ages 6\x9617."
+        wb.save(self.xlsx)
+        run_script(self.script, self.xlsx, self.out, "", cwd=self.dir)
+        with open(self.out, encoding="utf-8") as f:
+            rec = next(m for m in json.load(f)["authorised"] if m["n"] == "Alphazon")
+        self.assertEqual(rec["ind"], "Treatment at the patient\u2019s home, ages 6\u201317.")
+
     def test_smpc_indication_keeps_its_paragraphs(self):
         """Section 4.1 per tablet strength: one line per paragraph, or the badges mix the populations."""
         scripts = os.path.join(self.dir, "scripts")
         os.makedirs(scripts)
+        shutil.copytree(os.path.join(self.dir, "smpc"), os.path.join(scripts, "smpc"))
         os.makedirs(os.path.join(self.dir, "smpc-data"))
         for f in ("build-ema-data.py", "agephrases.py"):
             shutil.copy(os.path.join(SCRIPTS_DIR, f), os.path.join(scripts, f))
@@ -141,6 +156,41 @@ class BuildEmaDataTests(unittest.TestCase):
             rec = next(m for m in json.load(f)["authorised"] if m["n"] == "Alphazon")
         self.assertEqual(rec["indSrc"], "smpc")
         self.assertEqual(rec["ind"], "▸ Alphazon 2.5 mg tablets\nAdults\nPrevention of stroke in adults.\n▸ Alphazon 5 mg tablets\n• Treatment of VTE.")
+        # a scrambled 4.1 (font without character map) is not copied: EMA's own table wording stays
+        with open(os.path.join(self.dir, "smpc-data", "alphazon.json"), "w", encoding="utf-8") as f:
+            json.dump({"retrieved": "2026-12-21", "sections": {"4.1": {"text": "Prevention RI\x03VWURNH"}}}, f)
+        run_script(os.path.join(scripts, "build-ema-data.py"), self.xlsx, self.out, "", cwd=self.dir)
+        with open(self.out, encoding="utf-8") as f:
+            rec = next(m for m in json.load(f)["authorised"] if m["n"] == "Alphazon")
+        self.assertNotEqual(rec.get("indSrc"), "smpc")
+        self.assertNotIn("\x03", rec["ind"])
+
+    def test_label_of_another_authorisation_gives_no_indication_and_numbers_are_kept(self):
+        scripts = os.path.join(self.dir, "scripts")
+        os.makedirs(scripts)
+        shutil.copytree(os.path.join(self.dir, "smpc"), os.path.join(scripts, "smpc"))
+        os.makedirs(os.path.join(self.dir, "smpc-data"))
+        for f in ("build-ema-data.py", "agephrases.py"):
+            shutil.copy(os.path.join(SCRIPTS_DIR, f), os.path.join(scripts, f))
+        with open(os.path.join(self.dir, "smpc-data", "alphazon.json"), "w", encoding="utf-8") as f:
+            json.dump({"retrieved": "2026-12-21", "euNumbers": ["EU/1/25/2006"], "sections": {"4.1": {"text": "Text of the old authorisation."}}}, f)
+        lists = []
+        for name, rows in (("act", [("EU/1/26/2093", "Alphazon")] + [(f"EU/1/10/{i}", f"Filler {i}") for i in range(3000, 4000)]),
+                           ("nact", [("EU/1/15/700", "Oldone")] + [(f"EU/1/11/{i}", f"Ended {i}") for i in range(4000, 4300)])):
+            lists.append(os.path.join(self.dir, f"reg_hum_{name}.htm"))
+            with open(lists[-1], "w", encoding="utf-8") as f:
+                f.write("var x = [\n" + "".join(json.dumps({"eu_num": {"display": e}, "name": n}, separators=(",", ":")) + ",\n" for e, n in rows) + "];\n")
+        build = lambda *a: run_script(os.path.join(scripts, "build-ema-data.py"), self.xlsx, self.out, "", *a, cwd=self.dir)  # noqa: E731
+        for args in (lists, []):                       # second build: the register does not answer
+            res = build(*args)
+            with open(self.out, encoding="utf-8") as f:
+                data = json.load(f)
+            rec = next(m for m in data["authorised"] if m["n"] == "Alphazon")
+            self.assertEqual(rec["eu"], "EU/1/26/2093")
+            self.assertEqual(next(g for g in data["gone"] if g["n"] == "Oldone")["eu"], "EU/1/15/700")
+            self.assertNotIn("indSrc", rec)
+            self.assertEqual(rec["ind"], "Alphazon is indicated for the treatment of adults with test disease.")
+            self.assertIn("label text refused", res.stdout)
 
     def build(self, register_path):
         return run_script(self.script, self.xlsx, self.out, register_path or "", cwd=self.dir)

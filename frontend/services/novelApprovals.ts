@@ -25,6 +25,31 @@ export const __setNovelData = (d: Record<string, NovelApproval[]>): void => { da
 // JS orders integer-like keys ascending, so sort explicitly.
 export const getNovelYears = (): string[] => Object.keys(data).sort().reverse();
 
+type Dated = { date?: string | null };
+
+/**
+ * Year tabs, newest first: every year with a roster, plus the year of any approval
+ * the watchdog reports as missing. In January the first approvals of the new year
+ * arrive weeks before its roster is exported: they get their own tab instead of
+ * standing under last year's heading. A year whose list is still empty and has
+ * nothing missing gets no tab.
+ */
+export const novelTabYears = (missing: Dated[] = []): string[] => {
+  const newest = getNovelYears()[0] || '';
+  const extra = missing.map((m) => (m.date || '').slice(0, 4)).filter((y) => /^\d{4}$/.test(y) && y > newest);
+  return [...new Set([...getNovelYears(), ...extra])]
+    .filter((y) => data[y]?.length || missing.some((m) => (m.date || '').startsWith(y)))
+    .sort()
+    .reverse();
+};
+
+/** The missing approvals that belong under a year's tab (no usable tab of their own: the newest one). */
+export const missingForYear = <T extends Dated>(missing: T[], year: string, tabs: string[]): T[] =>
+  missing.filter((m) => {
+    const y = (m.date || '').slice(0, 4);
+    return (tabs.includes(y) ? y : tabs[0]) === year;
+  });
+
 /** Official CDER novel approvals for a year, newest approval first. */
 export const getNovelApprovals = (year: string): NovelApproval[] => data[year] || [];
 

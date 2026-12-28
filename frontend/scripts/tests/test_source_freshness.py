@@ -1,6 +1,8 @@
 """source-freshness.py — coverage checks: what is MISSING, by name (review of 14.12.2026)."""
 import datetime as dt
+import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -44,13 +46,112 @@ class NovelRosterTests(unittest.TestCase):
         self.assertEqual(missing([dict(PDCD, title='FDA Approves First Generic Progesterone Vaginal Gel')], {}), [])
 
 
+    def test_first_january_entry_does_not_hide_a_december_approval(self):
+        dec = {'title': 'FDA Approves Decavio (decanatinib) for Test Disease', 'date': '2026-12-30', 'source': 'Drugs.com', 'names': ['decanatinib', 'decavio']}
+        jan = {'2027': [{'brandName': 'Janexio', 'genericName': 'janexostat', 'approvalDate': '2027-01-08'}]}
+        now = dt.datetime(2027, 1, 9, 8, tzinfo=dt.timezone.utc)
+        got = lambda roster, newest: [m['name'] for m in fresh.novel_roster_missing(roster, newest, {}, {'items': [dec]}, {}, now, False)]  # noqa: E731
+        self.assertEqual(got(ROSTER, '2026-11-24'), ['Decavio (decanatinib)'])
+        self.assertEqual(got({**ROSTER, **jan}, '2027-01-08'), ['Decavio (decanatinib)'])
+        listed = {'2026': ROSTER['2026'] + [{'brandName': 'Decavio', 'genericName': 'decanatinib', 'approvalDate': '2026-12-30'}]}
+        self.assertEqual(got({**listed, **jan}, '2027-01-08'), [])
+
+    def test_cell_and_gene_therapies_are_not_on_cders_roster(self):
+        self.assertEqual(missing([ZENDDMYA], {}), [])
+
+
+# Drugs.com's headline of 22.12.2026 as it stood in announcements.json.
+ZENDDMYA = {'title': 'FDA Approves Zenddmya (anitocabtagene autoleucel) CAR T-Cell Therapy for Relapsed or Refractory Multiple Myeloma',
+            'date': '2026-12-22', 'source': 'Drugs.com', 'names': ['anitocabtagene', 'autoleucel', 'zenddmya']}
+CGT = {'BLA125746': {'d': '2022-02-28', 'n': 'Carvykti', 'g': 'ciltacabtagene autoleucel'},
+       'BLA125694': {'d': '2019-05-24', 'n': 'Zolgensma', 'g': 'onasemnogene abeparvovec-xioi'},
+       'BLA125825': {'d': '2026-10-30', 'n': 'Voceryq', 'g': 'doruxapapogene ralaplasmid and lalikinogene sifuplasmid-gxfd'}}
+
+
+class CberGapTests(unittest.TestCase):
+    def gap(self, items, cgt=CGT, **kw):
+        return fresh.cber_missing(cgt, {'items': items}, VELEXBRU, ROSTER, **kw)
+
+    def test_zenddmya_would_have_been_caught_on_the_day_of_its_headline(self):
+        self.assertEqual(self.gap([ZENDDMYA]), [{'name': 'Zenddmya (anitocabtagene autoleucel)', 'date': '2026-12-22', 'via': 'Drugs.com headline'}])
+        held = dict(CGT, BLA125864={'d': '2026-12-21', 'n': 'Zenddmya', 'g': 'anitocabtagene autoleucel'})
+        self.assertEqual(self.gap([ZENDDMYA], held), [])
+
+    def test_fdas_own_notice_alone_is_enough_and_counts_once(self):
+        t = 'FDA grants accelerated approval to anitocabtagene autoleucel for relapsed or refractory multiple myeloma'
+        notice = {'title': t, 'date': '2026-12-21', 'source': 'FDA', 'names': ann.extract_names(t, {})}
+        self.assertEqual([(m['name'], m['via']) for m in self.gap([notice])], [('anitocabtagene', 'FDA')])
+        both = self.gap([ZENDDMYA, notice])
+        self.assertEqual([(m['name'], m['date']) for m in both], [('Zenddmya (anitocabtagene autoleucel)', '2026-12-21')])
+
+    def test_a_new_brand_of_a_substance_we_hold_is_a_gap(self):
+        t = 'FDA Approves Itvisma (onasemnogene abeparvovec-brve) for Spinal Muscular Atrophy'
+        self.assertEqual(len(self.gap([{'title': t, 'date': '2026-11-24', 'source': 'Drugs.com', 'names': ann.extract_names(t, {})}])), 1)
+
+    def test_no_false_alarm(self):
+        for t in ('FDA Approves Carvykti (ciltacabtagene autoleucel) for Earlier Lines of Multiple Myeloma',
+                  'FDA Approves Velexbru (tirabrutinib) for Primary CNS Lymphoma',
+                  'FDA Approves Lohypto (lorundrostat) for Adults with Hypertension',
+                  'FDA approves teclistamab for multiple myeloma after CAR T-cell therapy',
+                  'FDA Approves First Plasmid DNA-based Immunotherapy for Adults with Recurrent Respiratory Papillomatosis'):  # Voceryq, held
+            self.assertEqual(self.gap([{'title': t, 'date': '2026-10-31', 'source': 'FDA', 'names': ann.extract_names(t, {})}]), [], t)
+
+    def test_unnamed_gene_therapy_headline_is_a_gap(self):
+        got = self.gap([{'title': 'FDA Approves First Gene Therapy for Sanfilippo Syndrome Type A', 'date': '2026-09-17', 'source': 'FDA', 'names': []}])
+        self.assertTrue(got[0]['unnamed'])
+
+    def test_a_gap_stays_after_its_headline_left_the_feed(self):
+        before = self.gap([ZENDDMYA])
+        self.assertEqual(self.gap([], before=before, checked='2026-12-21'), before)
+        self.assertEqual(self.gap([], before=before, checked='2026-12-28'), [])     # page compared by hand since
+        held = dict(CGT, BLA125864={'d': '2026-12-21', 'n': 'Zenddmya', 'g': 'anitocabtagene autoleucel'})
+        self.assertEqual(self.gap([], held, before=before), [])
+
+    def test_the_gap_reaches_the_alert_job(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name, doc in (('cgt-products.json', CGT), ('announcements.json', {'generated': '2026-12-23', 'items': [ZENDDMYA]})):
+                with open(os.path.join(d, name), 'w', encoding='utf-8') as f:
+                    json.dump(doc, f)
+            out, prev = os.path.join(d, 'out'), os.path.join(d, 'prev.json')
+            with open(prev, 'w', encoding='utf-8') as f:
+                f.write('{}')
+            subprocess.run([sys.executable, os.path.join(fresh.HERE, 'source-freshness.py'), '--frontend', d, '--previous', prev,
+                            '--today', '2026-12-23', '--no-fail'], env=dict(os.environ, GITHUB_OUTPUT=out), check=True, capture_output=True)
+            with open(out, encoding='utf-8') as f:
+                gaps = [x for x in f.read().splitlines() if x.startswith('gaps=')][0]
+            self.assertIn('not in the CBER snapshot: Zenddmya (anitocabtagene autoleucel)', gaps)
+
+
 class AnnouncementNameTests(unittest.TestCase):
+    def test_uncertain_name_stays_empty(self):
+        # 17.12.2026: Glemway's FDA headline was tagged Erzofri through "maintenance"
+        fda = {'title': 'FDA Approves Fixed-Dose Therapy for Weight Reduction and Long-Term Maintenance', 'date': '2026-12-17', 'source': 'FDA', 'names': []}
+        erz = {'title': 'Luye Pharma Announces U.S. FDA Approval of sNDA for Erzofri (paliperidone palmitate), Expanding Maintenance Dosing Options for Adults with Schizophrenia',
+               'date': '2026-12-16', 'source': 'Drugs.com', 'names': ['erzofri', 'paliperidone']}
+        ann.name_unnamed([fda, erz])
+        self.assertEqual((fda['names'], 'nameLabel' in fda), ([], False))
+        glem = {'title': 'FDA Approves Glemway (semaglutide and cagrilintide) Dual GLP-1 and Amylin Peptide Combination Treatment for Weight Loss',
+                'date': '2026-12-17', 'source': 'Drugs.com', 'names': ['cagrilintide', 'glemway', 'semaglutide']}
+        ann.name_unnamed([fda, erz, glem])
+        self.assertEqual(fda['names'], [])
+
+    def test_glemway_is_named_from_fdas_own_page(self):
+        fda = {'title': 'FDA Approves New Fixed-Dose Combination Therapy for Weight Reduction and Long-Term Maintenance', 'date': '2026-12-17', 'source': 'FDA', 'names': []}
+        ann.name_unnamed([fda])
+        self.assertEqual((fda['nameLabel'], fda['namesFrom']), ('Glemway (semaglutide and cagrilintide)', 'FDA page'))
+
+    def test_one_rare_disease_word_is_enough(self):
+        fda = {'title': 'FDA Approves First Treatment for Severe Sjögren’s Disease, a Chronic Autoimmune Condition', 'date': '2026-12-15', 'source': 'FDA', 'names': []}
+        news = {'title': "FDA Approves Khondaya (ianalumab-bdux) for the Treatment of Sjögren's Disease", 'date': '2026-12-15', 'source': 'Drugs.com', 'names': ['ianalumab', 'khondaya']}
+        ann.name_unnamed([fda, news])
+        self.assertEqual(fda['nameLabel'], 'Khondaya (ianalumab-bdux)')
+
     def test_no_name_is_borrowed_from_another_event(self):
         far = dict(PDCD, names=[])
         items = [far, dict(KINDOSYS, date='2026-12-20')]                         # too far apart
         ann.name_unnamed(items)
         self.assertEqual(far['names'], [])
-        glp = {'title': 'FDA Approves New Oral GLP-1 Treatment for Type 2 Diabetes Mellitus', 'date': '2026-12-11', 'source': 'FDA', 'names': []}
+        glp = {'title': 'FDA Approves New Oral Treatment for Type 2 Diabetes Mellitus', 'date': '2026-12-11', 'source': 'FDA', 'names': []}
         two = [{'title': f'FDA Approves {b} (x) for Adults with Type 2 Diabetes', 'date': '2026-12-11', 'source': 'Drugs.com', 'names': [b]} for b in ('aaaa', 'bbbb')]
         ann.name_unnamed([glp, *two])                                             # two candidates: ambiguous
         self.assertEqual(glp['names'], [])
@@ -97,6 +198,14 @@ class ManualCheckTests(unittest.TestCase):
         s = fresh.Source('fda_cber_cgt', 'CBER', '')
         fresh.check_manual(s, {'fda_cber_cgt': {'checked': '2026-12-13', 'count': 55}}, 54)
         self.assertEqual(s.status, 'STALE')
+
+    def test_last_years_list_is_still_counted_after_the_year_change(self):
+        def status(rows_2026):
+            s = fresh.Source('fda_novel_roster', 'Novel', '')
+            m = {'fda_novel_roster': {'checked': '2027-01-09', 'year': '2027', 'count': 1, 'earlier': {'2026': 2}}}
+            fresh.check_manual_years(s, m, {'2027': [{}], '2026': [{}] * rows_2026})
+            return s.status
+        self.assertEqual((status(2), status(1)), ('OK', 'STALE'))
 
 
 if __name__ == '__main__':

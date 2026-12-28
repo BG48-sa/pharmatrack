@@ -76,6 +76,7 @@ jobs:
             console.log([
               i.incomplete && 'last run incomplete (' + i.incomplete.reason + ', ' + i.incomplete.unchecked + ' unchecked, changed at EMA: ' + i.incomplete.changed + ')',
               (i.downloadFailed || []).length && (i.downloadFailed.length + ' download(s) failed'),
+              Object.values(i.rejected || {}).some((r) => r.storedWithdrawn && !r.usedInstead) && 'a withdrawn label has no replacement yet',
               !(age < 5) && 'no label run since ' + i.generated,
             ].filter(Boolean).join('; '));
           ")
@@ -133,6 +134,11 @@ jobs:
             echo "no saved EMA document list"
           fi
 
+      # As in refresh-data.yml. The refresh below then looks for the right document
+      # (EMA's, else the Commission's annex) for every medicine without a label.
+      - name: Withdraw EU labels of another authorisation
+        run: python frontend/scripts/smpc/withdraw-wrong-labels.py | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: EU SmPC — refresh what changed at EMA
         run: |
           set -euo pipefail
@@ -147,6 +153,11 @@ jobs:
           set -euo pipefail
           cd frontend
           CHANGED_ONLY=1 node scripts/uspi/extract-all.mjs 2>&1 | tee /tmp/uspi.log | tail -20
+
+      # Scrambled passages (PDF font without character map) are never shown: the
+      # affected sections are withheld, the release goes out. Many at once: gate G10 stops it.
+      - name: Withhold scrambled label sections
+        run: python frontend/scripts/smpc/withhold-scrambled.py | tee -a "$GITHUB_STEP_SUMMARY"
 
       # Source fingerprints (gate G7 compares them to tell a regulatory change from a
       # parser fault): every extract written above carries its own; the verified
@@ -273,19 +284,15 @@ jobs:
           labels_changed=$(git diff --cached --name-only -- frontend/smpc-data frontend/uspi-data frontend/smpc-index.json frontend/uspi-index.json | wc -l | tr -d ' ')
           if [ "$labels_changed" = 0 ]; then
             git commit -q -m "Post-authorisation audit $(date -u +%F): no label changed this week [skip ci]"
-            for i in 1 2 3; do
-              git pull --rebase -q origin main && git push && break
-              echo "push attempt $i failed — retrying"; sleep 30
-            done
+            bash frontend/scripts/smpc/push-data-commit.sh labels
             exit 0                   # nothing to deploy
           fi
           git commit -q -m "Refresh label texts $(date -u +%F): $n label(s) changed at EMA / openFDA [skip ci]"
-          # main moves during a multi-hour run (daily data commit, code pushes);
-          # none of those touch label files, so a rebase is conflict-free.
-          for i in 1 2 3; do
-            git pull --rebase -q origin main && git push && break
-            echo "push attempt $i failed — retrying"; sleep 30
-          done
+          # main moves during a multi-hour run: code pushes, and data commits that can
+          # touch label files too (the daily job withdraws a wrong label or withholds a
+          # scrambled section). The script joins both — this run's labels win — and
+          # fails this step when it cannot push.
+          bash frontend/scripts/smpc/push-data-commit.sh labels
           gh workflow run refresh-data.yml --ref main -f force_deploy=true
         env:
           GH_TOKEN: ${{ github.token }}

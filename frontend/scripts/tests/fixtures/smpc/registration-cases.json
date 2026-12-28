@@ -1,0 +1,290 @@
+{
+ "about": "judge() of eu_registration.py and registration.mjs must give the same answers. Synthetic texts; the stamp fragments are those of the Aumseqa PDF of 8.10.2026.",
+ "cases": [
+  {
+   "name": "own number",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {},
+   "numbers": [
+    "EU/1/26/2093"
+   ],
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "match"
+  },
+  {
+   "name": "own number wins over an old PDF date",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {
+    "sourceModified": "2026-10-08T09:17:17Z"
+   },
+   "numbers": [
+    "EU/1/26/2093"
+   ],
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "match"
+  },
+  {
+   "name": "number of the revoked authorisation",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {
+    "sourceModified": "2026-12-23T00:00:00Z"
+   },
+   "numbers": [
+    "EU/1/25/2006"
+   ],
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "mismatch"
+  },
+  {
+   "name": "one of several numbers",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {},
+   "numbers": [
+    "EU/1/25/2006",
+    "EU/1/26/2093"
+   ],
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "match"
+  },
+  {
+   "name": "misprinted year, leading zero (Ulunar, Fendrix)",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/04/299",
+    "d": "2026-12-21"
+   },
+   "doc": {},
+   "numbers": [
+    "EU/1/05/0299"
+   ],
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "match"
+  },
+  {
+   "name": "stamped, although the number fits",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {},
+   "numbers": [
+    "EU/1/26/2093"
+   ],
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for: d\nthe first-line treatment of adult patients.\nise\nThe recommended dose is 110 mg once a day.\nor\nTreatment should be continued until progression. th\nAumseqa as monotherapy is indicated for:\nau\nthe first-line treatment of adult patients.\ner\nThe recommended dose is 110 mg once a day. ng\nTreatment should be continued until progression.\nlo\nAumseqa as monotherapy is indicated for:\no\nthe first-line treatment of adult patients. tn\nThe recommended dose is 110 mg once a day.\nuc\nTreatment should be continued until progression.\nod\nAumseqa as monotherapy is indicated for: pr\nthe first-line treatment of adult patients.\nal\nThe recommended dose is 110 mg once a day.\nn\nTreatment should be continued until progression. ici\nAumseqa as monotherapy is indicated for:\ned\nthe first-line treatment of adult patients.\nM",
+   "state": "watermark"
+  },
+  {
+   "name": "stamp extracted in one piece",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {},
+   "numbers": null,
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.\nMedicinal product no longer authorised\n",
+   "state": "watermark"
+  },
+  {
+   "name": "older than the authorisation, number not recorded",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {
+    "emaUpdated": "2026-10-05T13:04:00Z",
+    "sourceModified": "2026-10-08T09:17:17Z"
+   },
+   "numbers": null,
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "predates"
+  },
+  {
+   "name": "either date of the day or later is enough",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {
+    "emaUpdated": "2026-10-05T13:04:00Z",
+    "sourceModified": "2026-12-21T09:17:17Z"
+   },
+   "numbers": null,
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "unknown"
+  },
+  {
+   "name": "no number in a newly read text",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {},
+   "numbers": [],
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "nonumber"
+  },
+  {
+   "name": "no number, none expected",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": null,
+    "d": "2026-12-21"
+   },
+   "doc": {},
+   "numbers": [],
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "unknown"
+  },
+  {
+   "name": "same name as an ended authorisation, fetched before the new one existed",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {
+    "retrieved": "2026-07-03"
+   },
+   "numbers": null,
+   "reissued": true,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "predates"
+  },
+  {
+   "name": "same name, no evidence against it (Liprolog without ledger entry)",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {
+    "retrieved": "2026-12-28"
+   },
+   "numbers": null,
+   "reissued": true,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "unknown"
+  },
+  {
+   "name": "no other authorisation of that name: the retrieval day alone proves nothing",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {
+    "retrieved": "2026-07-03"
+   },
+   "numbers": null,
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "unknown"
+  },
+  {
+   "name": "same name, dated after the decision",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {
+    "emaUpdated": "2026-12-23T00:00:00Z"
+   },
+   "numbers": null,
+   "reissued": true,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "unknown"
+  },
+  {
+   "name": "ordinary old extract without a recorded number",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {},
+   "numbers": null,
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "unknown"
+  },
+  {
+   "name": "expected number not known",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": null,
+    "d": "2026-12-21"
+   },
+   "doc": {},
+   "numbers": [
+    "EU/1/20/1519"
+   ],
+   "reissued": false,
+   "text": "Aumseqa as monotherapy is indicated for:\nthe first-line treatment of adult patients.\nThe recommended dose is 110 mg once a day.\nTreatment should be continued until progression.",
+   "state": "unknown"
+  },
+  {
+   "name": "fragments of ordinary prose are not a stamp (Viread, Sogroya)",
+   "med": {
+    "n": "Aumseqa",
+    "num": "EMEA/H/C/007167",
+    "eu": "EU/1/26/2093",
+    "d": "2026-12-21"
+   },
+   "doc": {},
+   "numbers": null,
+   "reissued": false,
+   "text": "a\nIn\nc\ni\nd\ne\nm\nis\nor\nH\nT\nU\na\n",
+   "state": "unknown"
+  }
+ ]
+}

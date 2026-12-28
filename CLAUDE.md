@@ -459,3 +459,34 @@ one GitHub issue (label `pipeline-alert`, title "Pipeline alert: <workflow> is f
 opens once the weekly label job fails once / the daily data job fails twice in a row,
 gets a comment per further failure, and closes itself on the next successful run.
 Added 6.12.2026 after the label job failed every run from 16.11. to 4.12. unnoticed.
+
+
+## Review fixes of 28.12.2026
+- **Whose label is it (gate G9)**: every EU record carries its registration number (`eu`, from the
+  Union Register's complete lists `reg_hum_act/nact.htm`); `scripts/smpc/registration.mjs` and
+  `eu_registration.py` (same rules, same test cases) compare it with section 8 of the SmPC. A PDF of
+  another authorisation, or one stamped "no longer authorised", is refused; the Commission's annex
+  is used instead when its number fits (Aumseqa: EMA still served the revoked product's PDF).
+  `smpc/withdraw-wrong-labels.py` takes a wrong stored label out per medicine (label pending) before
+  the gates, so one bad label never freezes a release; more than 5 at once still does.
+- **Scrambled PDFs (gate G10)**: some PDF fonts have no Unicode map and yield shifted letters
+  (Mozobil dosing, Duloxetine Zentiva). `scripts/smpc/scrambled.mjs/.py` detect it; the Commission
+  annex is used, else only the affected sections are withheld (`withhold-scrambled.py`). Never decoded.
+  `emaRefused` + `emaRefusedWhy` in a label file say which EMA PDF was refused and why.
+- **Pushing data commits**: both workflows use `scripts/smpc/push-data-commit.sh`; the label run's
+  files win over the daily run's, `reconcile-index.py` rebuilds the index, failure is loud.
+- **CDx corrections**: `scripts/cdx/fda-cdx-raw.json` stays a verbatim copy of FDA's table; errors in
+  FDA's table are corrected in `fda-cdx-corrections.json`, keyed by the FULL submission number with
+  the FDA document as source. The build stops on an unexplained specimen/method contradiction.
+- **CBER gap check**: `source-freshness.py` marks `fda_cber_cgt` STALE the day a cell/gene therapy is
+  announced as approved and is not in `build-cgt-data.py` (Zenddmya was missing for a week).
+- **Announcement names**: borrowed only when beyond doubt, else empty; names read on FDA's page go
+  into `CONFIRMED_NAMES` in build-announcements.py.
+- **US status in EU views**: `services/usStatus.ts` is the one place that decides it; a brand-matched
+  US label proves approval without a date, a same-substance label does not.
+- **Lost signs**: `services/symbolFont.ts` maps Symbol-font codes (≥ ≤ × ± µ …) when a stored text is
+  loaded, after the hash check. Unknown codes show as "[?]", never dropped.
+- **Service worker**: deletes only old `pharmatrack-cache-*` caches (other apps share the origin).
+- **New year**: when FDA opens the 2027 novel page, add `scripts/data/novel-2027.xlsx`, set
+  `manual-checks.json → fda_novel_roster` to year 2027 and add `"earlier": {"2026": <rows>}` so late
+  additions to the 2026 page are still noticed.

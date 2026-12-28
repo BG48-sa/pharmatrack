@@ -29,6 +29,12 @@
 //   same set ID + version date); an extract rewritten by an extractor carries
 //   its own fingerprint, which wins.
 //
+// REGISTRATION NUMBERS (28.12.2026, gate G9)
+//   The same ledger keeps, under `registration`, the EU authorisation number(s)
+//   printed in section 8 for extracts that do not carry `euNumbers` themselves —
+//   read from the cached text only when its hash is the extract's fingerprint,
+//   and valid only for that fingerprint.
+//
 // Usage (from frontend/):
 //   node scripts/label-fingerprints.mjs              verify + record what is missing, drop dead entries
 //   node scripts/label-fingerprints.mjs --dry-run    the same, nothing written
@@ -40,6 +46,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { euNumbers } from './smpc/registration.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -71,13 +78,18 @@ export const fingerprintOf = (corpus, doc, entry) => {
 export const needsEntry = (corpus, doc) => (corpus === 'smpc' ? !doc.sourceSha : !(doc.shaScope === 'label' && doc.sourceSha));
 
 export const readLedger = (file = LEDGER) => {
-  try { const j = JSON.parse(readFileSync(file, 'utf8')); return { smpc: j.smpc || {}, uspi: j.uspi || {} }; } catch { return { smpc: {}, uspi: {} }; }
+  try { const j = JSON.parse(readFileSync(file, 'utf8')); return { smpc: j.smpc || {}, uspi: j.uspi || {}, registration: j.registration || {} }; } catch { return { smpc: {}, uspi: {}, registration: {} }; }
 };
 /** One entry per line, sorted — a weekly change is a readable diff. */
 export const ledgerText = (ledger) => {
   const block = (o) => Object.keys(o).sort().map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(o[k])}`).join(',\n');
-  return `{\n "about": ${JSON.stringify(ABOUT)},\n "smpc": {\n${block(ledger.smpc)}\n },\n "uspi": {\n${block(ledger.uspi)}\n }\n}\n`;
+  return `{\n "about": ${JSON.stringify(ABOUT)},\n "smpc": {\n${block(ledger.smpc)}\n },\n "uspi": {\n${block(ledger.uspi)}\n }${Object.keys(ledger.registration || {}).length ? `,\n "registration": {\n${block(ledger.registration)}\n }` : ''}\n}\n`;
 };
+/** Registration entries of extracts that are gone, were replaced, or carry the number themselves. */
+export const deadRegistrations = (docs, ledger) => Object.keys(ledger.registration || {}).filter((slug) => {
+  const d = docs.get(slug);
+  return !d || Array.isArray(d.euNumbers) || fingerprintOf('smpc', d, ledger.smpc[slug]) !== ledger.registration[slug].sha;
+});
 /** Entries whose extract is gone, was replaced, or now carries its own fingerprint. */
 export const deadEntries = (corpus, docs, entries) =>
   Object.keys(entries).filter((slug) => { const d = docs.get(slug); return !d || !needsEntry(corpus, d) || !ledgerSha(corpus, d, entries[slug]); });
@@ -116,6 +128,19 @@ async function verifyEU(docs, ledger, today, out) {
     if (!same(parseSections(text), d.sections)) { out.unresolved.push(`EU ${slug}: extracting the cached text again gives different sections — look before fingerprinting`); continue; }
     ledger.smpc[slug] = { sha: createHash('sha256').update(text).digest('hex'), retrieved: d.retrieved, v: today };
     out.added.smpc++;
+  }
+}
+
+/** Read section 8 of every extract whose exact source text is in the local cache. */
+function recordRegistrations(docs, ledger, out) {
+  for (const [slug, d] of docs) {
+    const file = join(here, 'smpc', '.cache', `${slug}.txt`);
+    if (Array.isArray(d.euNumbers) || ledger.registration[slug] || !existsSync(file)) continue;
+    const text = readFileSync(file, 'utf8');
+    const sha = createHash('sha256').update(text).digest('hex');
+    if (sha !== fingerprintOf('smpc', d, ledger.smpc[slug])) continue;      // the cache holds another edition
+    ledger.registration[slug] = { eu: euNumbers(text), sha };
+    out.registrations++;
   }
 }
 
@@ -168,10 +193,11 @@ async function run() {
     for (const k of ['smpc', 'uspi']) { const c = coverage(k, docs[k], ledger[k]); console.log(line(c, k) + (c.none.length ? `: ${c.none.slice(0, 20).join(', ')}` : '')); }
     return;
   }
-  const out = { added: { smpc: 0, uspi: 0 }, pruned: { smpc: 0, uspi: 0 }, unresolved: [] };
+  const out = { added: { smpc: 0, uspi: 0 }, pruned: { smpc: 0, uspi: 0 }, registrations: 0, unresolved: [] };
   for (const k of ['smpc', 'uspi']) for (const slug of deadEntries(k, docs[k], ledger[k])) { delete ledger[k][slug]; out.pruned[k]++; }
+  for (const slug of deadRegistrations(docs.smpc, ledger)) delete ledger.registration[slug];
   if (!arg('--prune')) {
-    if (!arg('--no-eu')) await verifyEU(docs.smpc, ledger, today, out);
+    if (!arg('--no-eu')) { await verifyEU(docs.smpc, ledger, today, out); recordRegistrations(docs.smpc, ledger, out); }
     if (!arg('--no-us')) await verifyUS(docs.uspi, ledger, today, out);
   }
   const text = ledgerText(ledger);
@@ -179,6 +205,8 @@ async function run() {
   if (changed && !arg('--dry-run')) writeFileSync(LEDGER, text);
   console.log(`fingerprints verified and recorded: EU ${out.added.smpc}, US ${out.added.uspi}; entries dropped (extract replaced or removed): EU ${out.pruned.smpc}, US ${out.pruned.uspi}${arg('--dry-run') ? ' — DRY RUN, nothing written' : changed ? ' — ledger updated' : ' — ledger unchanged'}`);
   for (const k of ['smpc', 'uspi']) console.log(line(coverage(k, docs[k], ledger[k]), k));
+  const own = [...docs.smpc.values()].filter((d) => Array.isArray(d.euNumbers)).length;
+  console.log(`EU registration numbers: ${own + Object.keys(ledger.registration).length} of ${docs.smpc.size} extracts (own ${own}, ledger ${Object.keys(ledger.registration).length}, new ${out.registrations})`);
   if (out.unresolved.length) { console.log(`\nNOT fingerprinted (${out.unresolved.length}):`); for (const u of out.unresolved) console.log(`  - ${u}`); }
 }
 // Run only as a script — copy-data.mjs and the tests import the helpers.

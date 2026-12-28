@@ -11,7 +11,7 @@
  * (dose, age limit, threshold). So:
  *
  *   1. each section is cut into units — sentences for prose, one unit per
- *      aligned table block (pdftotext columns on the EU side);
+ *      table (labelBlocks); tables are shown, not compared, unless identical;
  *   2. units are matched across the two sides by token overlap (Dice
  *      coefficient on content words, cross-reference markers such as "( 1.1 )"
  *      or "(see section 5.1)" removed first), greedily, best pair first;
@@ -23,7 +23,9 @@
  * carries the ORIGINAL text, so the rendering never shows normalised tokens.
  */
 
-export type UnitKind = 'boilerplate' | 'same' | 'unique' | 'changed' | 'heading';
+/** 'table' = shown, not compared: rows of two differently built tables do not correspond, so
+ *  "0.3 mg/kg" here and "1.5 mg/kg" there would be marked as a dose difference that is none. */
+export type UnitKind = 'boilerplate' | 'same' | 'unique' | 'changed' | 'heading' | 'table';
 export type WordKind = 'same' | 'diff' | 'num';
 
 export interface DiffWord { t: string; k: WordKind }
@@ -33,8 +35,10 @@ export interface DiffUnit {
   k: UnitKind;
   /** Index of the source line the unit came from (prose is re-joined per line). */
   line: number;
-  /** Aligned table block — rendered monospace, compared as one unit. */
+  /** Table block — rendered as a block, never compared cell by cell. */
   table?: boolean;
+  /** The table's own HTML (US labels). */
+  html?: string;
   /** For 'changed' units: the text split into whitespace chunks with their mark. */
   words?: DiffWord[];
   /** Overlap with the matched unit on the other side (0–1), for 'same'/'changed'. */
@@ -46,7 +50,7 @@ export interface DiffUnit {
 export interface SectionDiff {
   a: DiffUnit[];
   b: DiffUnit[];
-  stats: { uniqueA: number; uniqueB: number; changed: number; unitsA: number; unitsB: number };
+  stats: { uniqueA: number; uniqueB: number; changed: number; tables: number; unitsA: number; unitsB: number };
 }
 
 /** Two units are the same statement when their (IDF-weighted) content-word overlap is at least this. */
@@ -226,21 +230,142 @@ const splitSentences = (line: string): string[] => {
   return out;
 };
 
-/** Units of a section: sentences per prose line, one unit per aligned table block. */
-export const splitUnits = (text: string): { text: string; line: number; table?: boolean }[] => {
-  const units: { text: string; line: number; table?: boolean }[] = [];
-  const lines = stripSectionTitle(text.replace(/\uF0B7/g, '•')).split('\n');
-  let i = 0, lineNo = 0;
+export interface LabelBlock { text: string; table?: boolean; html?: string }
+
+const TAGS = /<\/?(?:table|thead|tbody|tfoot|tr|th|td|caption)\b[^>]*>/gi;
+const CAPTION = /^\s*Table\s+\d+[a-z]?\s*(?:[:.]|\s{2,})/i;
+/** What a table torn by the PDF text extraction leaves between its aligned rows: cell
+ *  remnants ("3 mg/kg", "• Oxygen requirement …"), wrapped cells and footnotes ("a Dose is …")
+ *  — never a full paragraph, which starts with a capital and runs on. */
+const isFragment = (l: string): boolean => /^\s*[a-z•*†‡§]/.test(l) || /\S {4,}\S/.test(l) || l.trim().length <= 60;
+const MAX_GAP = 8;
+const VERB = /\b(?:is|are|was|were|should|must|may|can|has|have|had|will|be|been|do|does|did|recommended|occurred|requires?|receive[sd]?|include[sd]?)\b/;
+/** A full sentence: capital, five words or more, a verb, closing "." or ":". */
+const isSentence = (l: string): boolean => {
+  const t = l.trim();
+  return !/\S {3,}\S/.test(t) && /^[A-Z]/.test(t) && /[.:]$/.test(t) && t.split(/\s+/).length >= 5 && VERB.test(t);
+};
+/** Sentences that stayed inside a table block (cell text, footnotes, or prose the extraction
+ *  glued to it) — shown even where the table itself is not, so that no dose statement is
+ *  hidden by "not compared". */
+export const tableSentences = (text: string): string[] =>
+  text.split('\n').slice(1).filter((l) => !isTabularLine(l.trim()) || l.length > 150).map((l) => l.trim().replace(/ {2,}/g, ' '))
+    .filter((t) => t.split(' ').length >= 5 && VERB.test(t));
+
+/** Prose lines and whole tables of an EU section (pdftotext layout, one block per table). */
+const lineBlocks = (lines: string[]): LabelBlock[] => {
+  const out: LabelBlock[] = [];
+  let i = 0;
   while (i < lines.length) {
-    if (isTabularLine(lines[i])) {
-      let j = i;
-      while (j < lines.length && isTabularLine(lines[j])) j++;
-      if (j - i >= 2) { units.push({ text: lines.slice(i, j).join('\n'), line: lineNo++, table: true }); i = j; continue; }
+    const caption = CAPTION.test(lines[i]);
+    let end = -1, rows = 0; // end = last line of the table starting here
+    if (caption || isTabularLine(lines[i])) {
+      let gap = 0;
+      for (let j = i; j < lines.length; j++) {
+        // A sentence standing alone after a blank line is the text after the table (Kigabeq 4.2:
+        // "The recommended starting dose is 40 mg/kg/day."), however short.
+        if (j > i && (CAPTION.test(lines[j]) || (!lines[j - 1].trim() && isSentence(lines[j])))) break;
+        if (isTabularLine(lines[j])) { rows++; end = j; gap = 0; continue; }
+        if (!lines[j].trim() || (j === i && caption)) continue;
+        if (!isFragment(lines[j]) || ++gap > MAX_GAP) break;
+      }
     }
-    const line = lines[i].replace(/ {2,}/g, ' ').trim();
-    if (line) for (const s of splitSentences(line)) units.push({ text: stripSubsectionTitle(s), line: lineNo });
+    if (rows >= 2 || (caption && rows >= 1)) {
+      while (end + 1 < lines.length && lines[end + 1].trim() && isFragment(lines[end + 1]) && !CAPTION.test(lines[end + 1])) end++;
+      out.push({ text: lines.slice(i, end + 1).filter((l) => l.trim()).join('\n'), table: true });
+      i = end + 1;
+    } else out.push({ text: lines[i++] });
+  }
+  return out;
+};
+
+/**
+ * A section as prose lines and whole tables. US sections carry every table twice: as
+ * HTML (`tables`) and run together inside the text ("Day 1 Step-up dose 1 (0.06 mg/kg)
+ * Day 3 …"). The run-together copy is found by its characters and replaced by the table
+ * itself. `rest` = tables whose copy is not in the text (cut off by the length limit).
+ */
+export const labelBlocks = (text: string, tables: string[] = []): { blocks: LabelBlock[]; rest: string[] } => {
+  if (!tables.length) return { blocks: lineBlocks(text.split('\n')), rest: [] };
+  const at: number[] = [];
+  let dense = '';
+  for (let i = 0; i < text.length; i++) if (!/\s/.test(text[i])) { dense += text[i]; at.push(i); }
+  const found: { from: number; to: number; html: string }[] = [];
+  const rest: string[] = [];
+  let pos = 0;
+  for (const html of tables) {
+    const flat = html.replace(TAGS, '').replace(/\s+/g, '');
+    const k = flat.length >= 12 ? dense.indexOf(flat, pos) : -1;
+    if (k < 0) { rest.push(html); continue; }
+    pos = k + flat.length;
+    found.push({ from: at[k], to: at[pos - 1] + 1, html });
+  }
+  const blocks: LabelBlock[] = [];
+  let from = 0;
+  const prose = (t: string) => { if (t.trim()) blocks.push(...lineBlocks(t.split('\n'))); };
+  for (const f of found) {
+    prose(text.slice(from, f.from));
+    blocks.push({ text: text.slice(f.from, f.to), table: true, html: f.html });
+    from = f.to;
+  }
+  prose(text.slice(from));
+  return { blocks, rest };
+};
+
+/** Name of a table block for a one-line mention: its caption, else "Table". */
+export const tableName = (b: { text: string; html?: string }): string => {
+  const c = b.html ? /<caption>([\s\S]*?)<\/caption>/i.exec(b.html)?.[1] : CAPTION.test(b.text) ? b.text.split('\n')[0] : '';
+  return (c || '').replace(/\s+/g, ' ').trim() || 'Table';
+};
+
+// Navigational markers of the US Highlights ("… melanoma. ( 1.1 )"): links to the label's
+// own subsections. Marked with an invisible character that counts as white space, so the
+// comparison (which cuts sentences at these markers) reads them as before; hideNavRefs()
+// drops them from what is shown.
+const NAV = '\uFEFF';
+const NAV_MARKED = /\s?\(\uFEFF[^()]*\)/g;
+export const hideNavRefs = (text: string): string => text.replace(NAV_MARKED, '');
+
+/** Subsection numbers ("5.1") that head a subsection somewhere in this label. */
+export const subsectionNumbers = (texts: string[]): Set<string> => {
+  const out = new Set<string>();
+  for (const t of texts) for (const m of t.matchAll(/(?:^|\s)(\d{1,2}\.\d{1,2}) (?=[A-Z])/g)) out.add(m[1]);
+  return out;
+};
+
+/**
+ * Mark the navigational markers of a US section. Deliberately narrow — a number in
+ * brackets can be a clinical value: only openFDA's spaced form "( 1.1 , 2.3 )", only in
+ * the Highlights part (before the first "1.1 Title" of the section), only numbers that
+ * are subsections of this very label (or the section itself), never inside "[see …]"
+ * and never straight after a number or a unit.
+ */
+export const markNavRefs = (text: string, subsections: Set<string>): string => {
+  const own = /^\s*(\d{1,2}) [A-Z]{2}/.exec(text)?.[1];
+  if (!own) return text;
+  const body = text.search(new RegExp(`\\s${own}\\.1 [A-Z]`));
+  const end = body >= 0 ? body : own === '1' || own === '4' ? text.length : 0;
+  return text.replace(/\( (\d{1,2}(?:\.\d{1,2})?(?: ?, ?\d{1,2}(?:\.\d{1,2})?)*) \)/g, (all, refs: string, i: number) => {
+    const before = text.slice(Math.max(0, i - 400), i);
+    const nav = i < end
+      && refs.split(',').every((r) => (r.includes('.') ? subsections.has(r.trim()) : r.trim() === own))
+      && before.lastIndexOf('[') <= before.lastIndexOf(']')
+      && !/(?:[\d%=<>≥≤±]|\b(?:mg|mcg|g|kg|mL|L|n|N|HR|days?|weeks?|months?|years?|median|mean|ratio|score))\s*$/.test(before);
+    return nav ? `(${NAV} ${refs} )` : all;
+  });
+};
+
+/** Units of a section: sentences per prose line, one unit per table. */
+export const splitUnits = (text: string, tables?: string[]): { text: string; line: number; table?: boolean; html?: string }[] => {
+  const units: { text: string; line: number; table?: boolean; html?: string }[] = [];
+  let lineNo = 0;
+  for (const b of labelBlocks(stripSectionTitle(text.replace(/\uF0B7/g, '•')), tables).blocks) {
+    if (b.table) units.push({ ...b, line: lineNo });
+    else {
+      const line = b.text.replace(/ {2,}/g, ' ').trim();
+      if (line) for (const s of splitSentences(line)) units.push({ text: stripSubsectionTitle(s), line: lineNo });
+    }
     lineNo++;
-    i++;
   }
   return units;
 };
@@ -299,9 +424,9 @@ const unsharedTokens = (mine: string[], theirs: string[]): Map<string, number> =
  * sections are too large to compare in the browser (the panel then shows the
  * plain text, as before).
  */
-export const diffSections = (textA: string, textB: string, threshold = MATCH_THRESHOLD): SectionDiff | null => {
+export const diffSections = (textA: string, textB: string, threshold = MATCH_THRESHOLD, tablesA?: string[], tablesB?: string[]): SectionDiff | null => {
   if (!textA?.trim() || !textB?.trim()) return null;
-  const ua = splitUnits(textA), ub = splitUnits(textB);
+  const ua = splitUnits(textA, tablesA), ub = splitUnits(textB, tablesB);
   if (!ua.length || !ub.length || ua.length * ub.length > MAX_PAIRS) return null;
   const ta = ua.map((u) => tokens(u.text)), tb = ub.map((u) => tokens(u.text));
   const ha = ua.map((u) => !u.table && isHeading(u.text)), hb = ub.map((u) => !u.table && isHeading(u.text));
@@ -333,9 +458,14 @@ export const diffSections = (textA: string, textB: string, threshold = MATCH_THR
   }
 
   const build = (units: typeof ua, mine: string[][], theirs: string[][], heads: boolean[], match: Map<number, { j: number; s: number }>): DiffUnit[] =>
-    units.map((u, i) => {
+    units.map((unit, i) => {
+      const u = { ...unit, text: hideNavRefs(unit.text) };
       if (heads[i]) return { ...u, k: 'heading' };
       const m = match.get(i);
+      if (u.table) {
+        const identical = !!m && !unsharedTokens(mine[i], theirs[m.j]).size && !unsharedTokens(theirs[m.j], mine[i]).size;
+        return identical ? { ...u, k: 'same', sim: m!.s, pair: m!.j } : { ...u, k: 'table' };
+      }
       if (!m) return { ...u, k: BOILERPLATE.test(u.text) ? 'boilerplate' : mine[i].some((t) => !isNumeric(t)) ? 'unique' : 'same' };
       const unshared = unsharedTokens(mine[i], theirs[m.j]);
       // A number the counterpart states in its neighbouring sentence is not a
@@ -345,7 +475,7 @@ export const diffSections = (textA: string, textB: string, threshold = MATCH_THR
         if (isNumeric(t) && [theirs[m.j - 1], theirs[m.j + 1]].some((n) => n && n.includes(t))) unshared.delete(t);
       }
       if (!unshared.size) return { ...u, k: 'same', sim: m.s, pair: m.j };
-      return { ...u, k: 'changed', sim: m.s, pair: m.j, words: u.table ? undefined : markWords(u.text, unshared, theirs[m.j]) };
+      return { ...u, k: 'changed', sim: m.s, pair: m.j, words: markWords(u.text, unshared, theirs[m.j]) };
     });
 
   const a = build(ua, ta, tb, ha, matchA);
@@ -357,6 +487,7 @@ export const diffSections = (textA: string, textB: string, threshold = MATCH_THR
       uniqueA: a.filter((u) => u.k === 'unique').length,
       uniqueB: b.filter((u) => u.k === 'unique').length,
       changed: a.filter((u) => u.k === 'changed').length,
+      tables: [...a, ...b].filter((u) => u.k === 'table').length,
       unitsA: a.length,
       unitsB: b.length,
     },

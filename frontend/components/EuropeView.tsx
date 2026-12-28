@@ -77,13 +77,13 @@ const EuSourceStatus: React.FC<{ check?: EuLabelCheck | null }> = ({ check }) =>
       {ema?.unverified && <p className="text-amber-700">Completeness against EMA’s report was not verified in this release.</p>}
       {labels && (
         <p>
-          Label texts: checked against EMA {labels}
+          Label texts: compared with EMA’s document list on {labels}
           {labelsStale && (notRechecked || failed) ? (
             <span className="text-amber-700">
-              {' '}({[notRechecked ? `${notRechecked} not re-checked — EMA rate limit` : '', failed ? `${failed} update${failed === 1 ? '' : 's'} pending` : ''].filter(Boolean).join(', ')}; last verified text shown)
+              {' '}({[notRechecked ? `${notRechecked} could not be checked — EMA limits requests` : '', failed ? `${failed} newer version${failed === 1 ? '' : 's'} not downloaded yet` : ''].filter(Boolean).join(', ')}; the last stored text is shown)
             </span>
           ) : null}
-          {listOnly > 0 && <span> · {listOnly} confirmed by EMA’s document list only (extra direct check refused)</span>}
+          {listOnly > 0 && <span> · {listOnly} unchanged according to that list; EMA refused the extra check of the PDF itself</span>}
         </p>
       )}
     </div>
@@ -192,7 +192,7 @@ const ExpectedCard: React.FC<{ m: EmaPipelineItem; onClick: () => void }> = ({ m
       </div>
       <AreaTags area={m.area} />
       <div className="flex items-center justify-between mt-2">
-        <EmaBadges flags={m} />
+        <EmaBadges flags={m} stage={m.outcome === 'unknown' ? 'opinion' : 'recommended'} />
         <span className="text-[11px] text-slate-400 shrink-0 ml-2">opinion {fmt(m.op)}</span>
       </div>
     </button>
@@ -227,7 +227,7 @@ const WithdrawnCard: React.FC<{ m: EmaGoneItem; onClick: () => void }> = ({ m, o
     </div>
     <AreaTags area={m.area} />
     <div className="flex items-center justify-between mt-2">
-      <EmaBadges flags={m} />
+      <EmaBadges flags={m} stage={m.d ? 'granted' : 'never'} />
       {m.holder && <span className="text-[11px] text-slate-400 shrink-0 ml-2 truncate max-w-[45%]">{m.holder}</span>}
     </div>
   </button>

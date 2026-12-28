@@ -71,6 +71,18 @@ class NameTests(unittest.TestCase):
         t = 'FDA Approves Rasonque (daraxonrasib) for Pancreatic Cancer'
         self.assertEqual(ba.extract_names(t), ['daraxonrasib', 'rasonque'])
 
+    def test_class_and_disease_words_are_never_names(self):
+        t = 'FDA Approves Zenddmya (anitocabtagene autoleucel) CAR T-Cell Therapy for Multiple Myeloma'
+        self.assertEqual(ba.extract_names(t), ['anitocabtagene', 'zenddmya'])
+        self.assertNotIn('atrophy', ba.extract_names('FDA Approves Isembyld (apitegromab-mstn) for Spinal Muscular Atrophy (SMA)'))
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'ema-medicines.json').write_text(json.dumps({'authorised': [{'n': 'Arexvy', 'inn': 'respiratory syncytial virus vaccine'}]}))
+            known = ba.known_names(Path(d))
+        self.assertEqual(ba.extract_names('FDA Approves First Plasmid DNA-based Immunotherapy for Adults with Recurrent Respiratory Papillomatosis', known), [])
+
+    def test_cber_statement_names_its_product(self):
+        self.assertEqual(ba.extract_names('CBER Statement on FDA Approval of Zenddmya for Relapsed or Refractory Multiple Myeloma'), ['zenddmya'])
+
     def test_known_names_from_snapshots(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

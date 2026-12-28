@@ -58,6 +58,17 @@
 //        breakdown in index.incomplete, so that drift-report.mjs can tell a
 //        refused cross-check from a real gap.
 //
+//        WHOSE LABEL IS IT (registration.mjs, 28.12.2026): brand, address and hash do
+//        not say which authorisation a PDF belongs to — for the re-authorised
+//        Aumseqa EMA still served the revoked product's PDF. Before a text is
+//        ingested, the number in its section 8 is compared with the medicine's own
+//        (`eu` in ema-medicines.json); a wrong number, EMA's "no longer authorised"
+//        stamp, or a document older than the authorisation is refused
+//        (index.rejected says why). A stored label is removed only when it fails the
+//        same check itself. At the end every authorised medicine without a label,
+//        for whatever reason, gets the annex of the Commission's latest decision
+//        (Union Register) when its number fits.
+//
 //   Tests only: SMPC_ROOT=<dir> works on a copy of the data folder (its own
 //   cache in <dir>/.smpc-cache), SLEEP_SCALE=0 skips the waiting.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync, statSync, unlinkSync } from 'node:fs';
@@ -67,6 +78,8 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { loadFeed, feedNewer, day } from './ema-feed.mjs';
 import { parseRetryAfter, waitMs, createPacer, isBlock } from './throttle.mjs';
+import { euNumbers, judge, BAD, reissued, registerPage, latestAnnex } from './registration.mjs';
+import { scrambledSections, withhold, cleanSections } from './scrambled.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = process.env.SMPC_ROOT ? resolve(process.env.SMPC_ROOT) : join(here, '..', '..'); // frontend/ (tests: a temporary copy)
@@ -205,6 +218,7 @@ async function headPdf(slug) {
   if (code === '404') return { ok: true, notFound: true, code };
   return { ok: false, code, retryAfter: parseRetryAfter(out) };
 }
+const ANNEX_LIMIT = 30;         // medicines without a label asked at the Union Register per run (two requests each)
 const fetchCode = new Map();    // slug -> why its last download failed (HTTP status / timeout / curl error)
 async function rawText(slug, pdfTmp, force = false) {
   const cacheFile = join(CACHE, `${slug}.txt`);
@@ -237,6 +251,24 @@ async function rawText(slug, pdfTmp, force = false) {
   return null;
 }
 
+// The annex of the Commission's latest decision on this authorisation, for a
+// medicine whose EMA PDF belongs to another one. Two requests to the Union
+// Register; null when unavailable. The text goes into the cache only once accepted.
+function commissionAnnex(m, tmp, after = '') {              // after: only an annex newer than this day
+  if (!m.eu) return null;
+  const get = (url, out) => execFileSync('curl', ['-fsSL', '-A', 'Mozilla/5.0', '--max-time', '120', '-o', out, url], { stdio: 'ignore' });
+  try {
+    get(registerPage(m.eu), `${tmp}.htm`);
+    const annex = latestAnnex(readFileSync(`${tmp}.htm`, 'utf8'), m.eu);
+    if (!annex || annex.date <= after) return null;
+    get(annex.url, `${tmp}.anx`);
+    execFileSync('pdftotext', ['-layout', `${tmp}.anx`, `${tmp}.anx.txt`], { stdio: 'ignore' });
+    return { ...annex, text: readFileSync(`${tmp}.anx.txt`, 'utf8') };
+  } catch { return null; } finally {
+    for (const x of ['htm', 'anx', 'anx.txt']) rmSync(`${tmp}.${x}`, { force: true });
+  }
+}
+
 async function run() {
   const limit = process.argv[2] ? parseInt(process.argv[2], 10) : Infinity;
   const reparse = process.env.REPARSE === '1';
@@ -263,6 +295,8 @@ async function run() {
   // section found. drift-report.mjs uses it to tell "EMA is late" from "we are broken".
   const index = { generated: 'dev', source: 'EMA product-information (Annex I, SmPC)', drugs: {}, failed: [], failedWhy: {} };
   const markFailed = (slug, why) => { index.failed.push(slug); index.failedWhy[slug] = why; };
+  const twice = reissued(data);                  // medicines whose name an ended authorisation also has
+  const evidence = (() => { try { return JSON.parse(readFileSync(join(root, 'label-fingerprints.json'), 'utf8')); } catch { return {}; } })();
   let done = 0, ok = 0, fetched = 0, notfound = 0, fail = 0;
   const CONC = 1; // single-threaded: EMA's burst limit is low, so pace one-at-a-time
   const readDoc = (slug) => { try { return JSON.parse(readFileSync(join(OUT_DIR, `${slug}.json`), 'utf8')); } catch { return null; } };
@@ -343,6 +377,8 @@ async function run() {
   const HEAD_RETRY_PAUSE_MS = parseInt(process.env.HEAD_RETRY_PAUSE_MS || '60000', 10);
   let recovered = 0;
 
+  const annexNow = new Set();                    // slugs whose annex was read in this run
+  const preset = new Map();                      // slug -> Commission annex to ingest instead of EMA's PDF
   let consecutiveFail = 0, cooldowns = 0, aborted = false;
   const DL_FAIL_LIMIT = 3;                       // downloads failed in a row (3 tries each) before a long pause
   const HEAD_REFUSAL_LIMIT = parseInt(process.env.HEAD_REFUSAL_LIMIT || '6', 10); // refused direct checks in a row before they are suspended for this run
@@ -366,7 +402,7 @@ async function run() {
       done++;
       let cached = existsSync(join(CACHE, `${slug}.txt`));
       let force = false;
-      if (changedOnly) {
+      if (changedOnly && !preset.has(slug)) {
         const prev = readDoc(slug);
         if (prev) {
           const step = plan.get(slug) || 'head';
@@ -405,13 +441,15 @@ async function run() {
           }
         }
       }
+      const given = preset.get(slug);                      // Commission annex (second pass)
       if (!cached && reparse) {                            // a re-parse only touches what is cached — never a fetch failure
         keepExisting(slug, m);                             // keep the file already on disk listed
         continue;
       }
-      if (!cached && !reparse && fetched >= limit) { keepExisting(slug, m); continue; } // download budget hit; parse only cached
-      let t = reparse && !cached ? null : await rawText(slug, pdf, force);
-      if (!cached && t && t !== '404') { fetched++; consecutiveFail = 0; }
+      if (!cached && !given && !reparse && fetched >= limit) { keepExisting(slug, m); continue; } // download budget hit; parse only cached
+      if (given) { cached = false; writeFileSync(join(CACHE, `${slug}.txt`), given.text); }
+      let t = given ? given.text : reparse && !cached ? null : await rawText(slug, pdf, force);
+      if (!cached && !given && t && t !== '404') { fetched++; consecutiveFail = 0; }
       if (!t) { // genuine fetch failure (not 404), after 3 tries
         consecutiveFail++;
         const code = fetchCode.get(slug) || '?';
@@ -437,28 +475,70 @@ async function run() {
         console.log(`✗ ${slug}: download failed (${code})${existsSync(join(OUT_DIR, `${slug}.json`)) ? ' — old extract kept' : ''}`);
       }
       if (!t || t === '404') { if (t === '404') notfound++; else fail++; markFailed(slug, t === '404' ? '404' : 'fetch'); keepExisting(slug, m); if (!cached) await sleep(200); continue; }
+      const prev = readDoc(slug);
       // A cached text is this medicine's source only while it is the text the stored
       // extract was parsed from. The weekly CI refresh replaces extracts without
       // touching this machine's cache (9.11.2026: 643 of 1,563 were newer than their
       // cached text) — re-parsing an older cached text would put a superseded label
       // back. Such a label is kept as it is; FORCE=1 downloads it again.
       if (cached && process.env.FORCE !== '1') {
-        const prev = readDoc(slug);
         const cachedDay = (() => { try { return new Date(statSync(join(CACHE, `${slug}.txt`)).mtimeMs).toISOString().slice(0, 10); } catch { return ''; } })();
         if (prev?.sourceSha && prev.retrieved && cachedDay < prev.retrieved && createHash('sha256').update(t).digest('hex') !== prev.sourceSha) { staleCache.push(slug); keepExisting(slug, m); continue; }
       }
-      const sections = parseSections(t);
+      const sha256 = (x) => createHash('sha256').update(x).digest('hex');
+      // A cached annex keeps saying so when it is parsed again.
+      let annex = given || (cached && prev?.annexDate && prev.sourceSha === sha256(t) ? { url: prev.url, date: prev.annexDate, decision: prev.decision } : null);
+      const emaDates = { ...(lastModified.get(slug) || prev?.sourceModified ? { sourceModified: lastModified.get(slug) || prev.sourceModified } : {}), // EMA's Last-Modified of the PDF (weekly change check)
+        ...((!cached && feedUpdated.get(slug)) || prev?.emaUpdated ? { emaUpdated: (!cached && feedUpdated.get(slug)) || prev.emaUpdated } : {}) }; // EMA document list's last_updated_date of the PDF this text came from
+      const verdict = judge(m, annex ? {} : emaDates, euNumbers(t), twice.has(m.num), t);
+      if (BAD.has(verdict.state)) {
+        const led = evidence.registration?.[slug];
+        const prevSha = prev && (prev.sourceSha || (evidence.smpc?.[slug]?.retrieved === prev.retrieved ? evidence.smpc[slug].sha : null));
+        const storedBad = !!prev && BAD.has(judge(m, prev, prev.euNumbers || (led && led.sha === prevSha ? led.eu : null), twice.has(m.num)).state);
+        const before = prevIndex.rejected?.[slug];
+        index.rejected = { ...(index.rejected || {}), [slug]: { state: verdict.state, why: verdict.why, url: urlOf(slug), since: before?.since || new Date().toISOString().slice(0, 10), ...(storedBad || before?.storedWithdrawn ? { storedWithdrawn: true } : {}) } };
+        console.log(`✗ ${slug}: EMA's PDF refused (${verdict.state}: ${verdict.why})${prev && !storedBad ? ' — stored label kept' : ''}`);
+        fail++; markFailed(slug, verdict.state);
+        rmSync(join(CACHE, `${slug}.txt`), { force: true });                // a later run must not ingest it from the cache
+        if (storedBad) rmSync(join(OUT_DIR, `${slug}.json`)); else { noteRefused(slug, verdict.state); keepExisting(slug, m); }
+        if (!cached) await sleep(pacer.next(2));
+        continue;                                                            // without a stored label: Commission annex, below
+      }
+      let sections = parseSections(t);
+      // Scrambled passages (scrambled.mjs): the Commission annex when it is readable
+      // and complete, else the affected sections are withheld.
+      let unreadable = scrambledSections(sections), emaRefused = index.rejected?.[slug] ? feedUpdated.get(slug) : null, refusedWhy = index.rejected?.[slug]?.state;
+      const garbled = unreadable.length > 0;
+      if (unreadable.length) {
+        const alt = annex || reparse ? null : commissionAnnex(m, pdf);
+        const other = alt && judge(m, {}, euNumbers(alt.text), twice.has(m.num), alt.text).state === 'match' ? parseSections(alt.text) : null;
+        const usable = other && !scrambledSections(other).length && Object.keys(sections).every((k) => sections[k].missing || hasSec(other, k));
+        console.log(`⚠ ${slug}: scrambled text in ${unreadable.join('/')} — ${usable ? `Commission annex of ${alt.date} used instead` : 'section(s) withheld'}`);
+        if (usable) {
+          // An older annex can lack changes EMA has made since: say so, and compare what can be read in both.
+          if (feedUpdated.get(slug) && day(feedUpdated.get(slug)) > alt.date) {
+            const flat = (s) => String(s?.text || '').replace(/\s+/g, ' ').trim();
+            const readable = Object.keys(sections).filter((k) => !unreadable.includes(k) && !sections[k].missing), differ = readable.filter((k) => flat(sections[k]) !== flat(other[k]));
+            olderAnnex.push(`${slug}: annex of ${alt.date} is older than EMA's unreadable edition of ${day(feedUpdated.get(slug))}; sections readable in both: ${differ.length ? `${differ.join('/')} DIFFER` : `${readable.join('/') || 'none'} identical`}; ${unreadable.join('/')} not comparable`);
+          }
+          t = alt.text; annex = alt; sections = other; unreadable = [];
+          emaRefused = feedUpdated.get(slug); refusedWhy = 'scrambled';
+          annexNow.add(slug);
+          writeFileSync(join(CACHE, `${slug}.txt`), t);
+        } else sections = withhold(sections, unreadable);
+      }
+      sections = cleanSections(sections);                    // stray control characters
       if (!Object.values(sections).some((s) => !s.missing && s.text)) { fail++; markFailed(slug, 'parse'); keepExisting(slug, m); continue; }
       const doc = {
-        slug, brand: m.n, inn: m.inn, holder: m.holder, url: urlOf(slug), source: 'EMA product-information (Annex I, SmPC)',
+        slug, brand: m.n, inn: m.inn, holder: m.holder, url: annex ? annex.url : urlOf(slug), source: annex ? 'European Commission decision annex (Annex I, SmPC)' : 'EMA product-information (Annex I, SmPC)',
         retrieved: (() => { try { return new Date(statSync(join(CACHE, `${slug}.txt`)).mtimeMs).toISOString().slice(0, 10); } catch { return null; } })(), // when the PDF text was fetched from EMA
         sourceSha: createHash('sha256').update(t).digest('hex'), // fingerprint of the raw PDF text this extract was parsed from (validate-release.py: same source + different sections = parser drift)
-        ...(lastModified.get(slug) || readDoc(slug)?.sourceModified ? { sourceModified: lastModified.get(slug) || readDoc(slug).sourceModified } : {}), // EMA's Last-Modified of the PDF (weekly change check)
-        ...((!cached && feedUpdated.get(slug)) || readDoc(slug)?.emaUpdated ? { emaUpdated: (!cached && feedUpdated.get(slug)) || readDoc(slug).emaUpdated } : {}), // EMA document list's last_updated_date of the PDF this text came from
+        ...(annex ? { annexDate: annex.date, ...(annex.decision ? { decision: annex.decision } : {}), ...(emaRefused ? { emaRefused, emaRefusedWhy: refusedWhy } : prev?.emaRefused ? { emaRefused: prev.emaRefused, emaRefusedWhy: prev.emaRefusedWhy } : {}) } : emaDates),
+        euNumbers: euNumbers(t), // section 8: the authorisation this document belongs to (gate G9)
         sections,
       };
       const why = regressed(slug, doc);
-      if (why) { guarded.push(`${slug} (${why})`); }               // keep the good file already on disk
+      if (why) { guarded.push(`${slug} (${why})`); if (garbled && !annex) noteRefused(slug, 'scrambled'); }               // keep the good file already on disk
       else writeFileSync(join(OUT_DIR, `${slug}.json`), JSON.stringify(doc));
       index.drugs[slug] = { brand: m.n, inn: m.inn };
       ok++;
@@ -475,11 +555,21 @@ async function run() {
   const REQUIRED = ['4.1', '4.2', '4.3', '4.4', '4.8'];
   const hasSec = (secs, k) => !!(secs?.[k] && !secs[k].missing && String(secs[k].text || '').trim());
   const secLen = (secs) => Object.values(secs || {}).reduce((n, x) => n + (x && !x.missing && x.text ? x.text.length : 0), 0);
-  const guarded = [];
+  const guarded = [], olderAnnex = [];
+  // The stored label stays although EMA lists a later PDF: which one was refused, and why.
+  // Otherwise the label would count as "behind" and be fetched again every week.
+  const noteRefused = (slug, state) => {
+    const d = readDoc(slug), at = feedUpdated.get(slug);
+    if (!d || !at) return;
+    const { sections, emaRefused: _, emaRefusedWhy: __, ...head } = d;
+    writeFileSync(join(OUT_DIR, `${slug}.json`), JSON.stringify({ ...head, emaRefused: at, emaRefusedWhy: state, sections }));
+  };
   const regressed = (slug, next) => {
     const file = join(OUT_DIR, `${slug}.json`);
     if (!existsSync(file)) return null;
     let prev; try { prev = JSON.parse(readFileSync(file, 'utf8')); } catch { return null; }
+    const scrambled = scrambledSections(prev.sections);                      // never worth keeping
+    if (scrambled.length) prev = { ...prev, sections: withhold(prev.sections, scrambled) };
     const lost = REQUIRED.filter((k) => hasSec(prev.sections, k) && !hasSec(next.sections, k));
     if (lost.length) return `lost ${lost.join('/')}`;
     const pl = secLen(prev.sections), nl = secLen(next.sections);
@@ -509,6 +599,37 @@ async function run() {
     const slug = slugOf(m);
     if (keepExisting(slug, m) && changedOnly && plan.get(slug) !== 'keep') noteUnchecked(slug, plan.get(slug) === 'nolist' ? 'nolist' : 'abort', plan.get(slug) === 'head' ? headKind.get(slug) : plan.get(slug));
   }
+  queue.length = 0;
+
+  // An authorised medicine that still has no label — EMA's PDF refused, not
+  // published yet, blocked, or not reached — gets the annex of the Commission's
+  // decision when its section 8 names the medicine's own number. Asked every run,
+  // whatever EMA's list says; the Union Register is another server than EMA's.
+  if (!reparse) {
+    const withheld = (m) => Object.values(readDoc(slugOf(m))?.sections || {}).some((s) => s.withheld);
+    const missing = drugs.filter((m) => m.eu && (!existsSync(join(OUT_DIR, `${slugOf(m)}.json`)) || withheld(m)));
+    // … and where EMA's latest PDF was refused, a later decision's annex replaces the stored label.
+    const refused = drugs.filter((m) => m.eu && !missing.includes(m) && readDoc(slugOf(m))?.emaRefused && !(index.drugs[slugOf(m)] && annexNow.has(slugOf(m))));
+    for (const m of [...missing, ...refused].slice(0, ANNEX_LIMIT)) {
+      const slug = slugOf(m), d = readDoc(slug), alt = commissionAnnex(m, join(CACHE, '.tmp.annex'), refused.includes(m) ? d.annexDate || day(d.emaUpdated || d.sourceModified || d.retrieved) : '');
+      await sleep(1000);
+      if (!alt && refused.includes(m)) continue;                              // nothing newer
+      if (!alt || judge(m, {}, euNumbers(alt.text), twice.has(m.num), alt.text).state !== 'match') { console.log(`  ${slug}: no label at EMA, no matching Commission annex either`); continue; }
+      if (scrambledSections(parseSections(alt.text)).length && readDoc(slug)) { console.log(`  ${slug}: sections stay withheld, the Commission annex is scrambled too`); continue; }
+      preset.set(slug, alt); queue.push(m);
+      if (index.failed.includes(slug)) { index.failed = index.failed.filter((x) => x !== slug); delete index.failedWhy[slug]; }
+      const before = index.rejected?.[slug] || prevIndex.rejected?.[slug];
+      if (before) index.rejected = { ...(index.rejected || {}), [slug]: { ...before, usedInstead: alt.url } };
+      console.log(`✓ ${slug}: Commission annex of ${alt.date} used`);
+    }
+    const stopped = aborted; aborted = false;
+    if (queue.length) await worker(0);
+    aborted = stopped;
+  }
+  // Still without a label: keep saying why it was withdrawn.
+  for (const [slug, r] of Object.entries(prevIndex.rejected || {}))
+    if (!index.rejected?.[slug] && drugs.some((m) => slugOf(m) === slug) && !existsSync(join(OUT_DIR, `${slug}.json`))) index.rejected = { ...(index.rejected || {}), [slug]: r };
+
   if (changedOnly) {
     const u = [...new Set(unchecked)];
     if (u.length) { index.unchecked = u; index.uncheckedWhy = Object.fromEntries(u.map((s) => [s, uncheckedWhy[s] || { code: '?', plan: plan.get(s) || 'head' }])); }
@@ -554,11 +675,13 @@ async function run() {
   writeFileSync(INDEX, JSON.stringify(index));
   console.log(`\nDONE. parsed:${ok} newDownloads:${fetched} 404:${notfound} failed:${fail} guarded(kept previous file):${guarded.length} removed(no longer authorised):${removed.length}${removed.length ? ` [${removed.join(', ')}]` : ''}`);
   if (index.incomplete) { const i = index.incomplete; console.log(`  ⚠ INCOMPLETE (${i.reason}): ${i.unchecked} labels not checked — changed at EMA: ${i.changed}, cross-check sample: ${i.sample} of ${i.sampleSize}, carried over: ${i.carry}, unlisted: ${i.unlisted}, repeat: ${i.repeat}; codes: ${Object.entries(i.codes).map(([c, n]) => `${c}×${n}`).join(' ') || '—'} — carried into the next run (changed labels first)`); }
+  if (index.rejected) console.log(`  ⚠ EMA's PDF refused (not this authorisation's document): ${Object.entries(index.rejected).map(([s, r]) => `${s} (${r.state}${r.usedInstead ? ', Commission annex used' : ''})`).join(', ')}`);
   if (index.downloadFailed) console.log(`  ⚠ download failed, old extract kept: ${index.downloadFailed.join(', ')}`);
   if (changedOnly) {
     console.log(`  changed-only: unchanged:${unchanged} refreshed:${refreshed.length} headFailed:${headFailed} (recovered on retry: ${recovered}) minutes:${Math.round((Date.now() - startedAt) / 60000)}${budgetSpent ? ' (time budget spent)' : ''}`);
     if (refreshed.length) console.log(`  refreshed: ${refreshed.join('; ')}`);
   }
+  for (const x of olderAnnex) console.log(`::warning::EU label ${x}`);
   if (guarded.length) console.log(`  guarded: ${guarded.join('; ')}`);
   if (staleCache.length) console.log(`  kept, NOT re-parsed: ${staleCache.length} label(s) whose cached text is older than the stored extract (refreshed elsewhere since) — FORCE=1 downloads them again`);
   console.log(`Manifest: ${index.count} drugs → smpc-index.json ; per-drug JSON → smpc-data/`);

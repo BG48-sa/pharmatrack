@@ -1,8 +1,8 @@
 {
  "generated": "2026-12-28",
- "checkedAt": "2026-12-28T08:22:51Z",
+ "checkedAt": "2026-12-28T17:35:03Z",
  "version": 1,
- "probe": true,
+ "probe": false,
  "windowDays": 180,
  "thresholds": {
   "usPendingDays": 45,
@@ -21,21 +21,16 @@
    "LABEL_VERIFIED": 93
   },
   "alerts": 7,
-  "transitions": [],
-  "closed": [
+  "transitions": [
    {
-    "id": "FDA:tregzi",
-    "drug": "Tregzi",
-    "status": "LABEL_VERIFIED",
-    "why": "verified; approval older than 180 days — covered by the regular label corpus"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006498",
-    "drug": "Itvisma",
-    "status": "LABEL_VERIFIED",
-    "why": "verified; approval older than 180 days — covered by the regular label corpus"
+    "id": "EMA:EMEA/H/C/007167",
+    "drug": "Aumseqa",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2093 in section 8), retrieved 2026-12-28"
    }
   ],
+  "closed": [],
   "retracted": []
  },
  "alerts": [
@@ -3597,7 +3592,7 @@
    "holder": "SFL Pharmaceuticals Deutschland GmbH",
    "status": "LABEL_VERIFIED",
    "firstSeen": "2026-11-17",
-   "statusSince": "2026-12-24",
+   "statusSince": "2026-12-28",
    "history": [
     {
      "date": "2026-11-17",
@@ -3618,18 +3613,39 @@
      "date": "2026-12-24",
      "status": "LABEL_VERIFIED",
      "note": "SmPC extract verified (4.1 + 4.2), retrieved 2026-12-24"
+    },
+    {
+     "date": "2026-12-28",
+     "status": "AWAITING_SMPC",
+     "note": "verification retracted: the ingested label is not the product information of EU/1/26/2093: the document is stamped \"Medicinal product no longer authorised\""
+    },
+    {
+     "date": "2026-12-28",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2093 in section 8), retrieved 2026-12-28"
     }
    ],
    "lastChecked": "2026-12-28",
    "decisionDate": "2026-12-21",
    "decisionSource": "EU Union Register",
-   "label": {
-    "url": "https://www.ema.europa.eu/en/documents/product-information/aumseqa-epar-product-information_en.pdf",
-    "retrieved": "2026-12-24",
-    "detected": "2026-12-22",
+   "retraction": {
+    "date": "2026-12-28",
+    "reason": "the ingested label is not the product information of EU/1/26/2093: the document is stamped \"Medicinal product no longer authorised\"",
+    "verifiedSince": "2026-12-24",
     "sha256": "3a81921956197a87990fd2aebfbc5d9070034fa5d0bdc35258c0c345817efc14",
+    "url": "https://www.ema.europa.eu/en/documents/product-information/aumseqa-epar-product-information_en.pdf",
     "source": "EMA product information (Annex I, SmPC)",
-    "emaNumber": "EMEA/H/C/007167"
+    "emaNumber": "EMEA/H/C/007167",
+    "retrieved": "2026-12-24"
+   },
+   "label": {
+    "url": "https://ec.europa.eu/health/documents/community-register/2026/20261221171731/anx_171731_en.pdf",
+    "retrieved": "2026-12-28",
+    "detected": "2026-12-28",
+    "sha256": "3bc9cd9ec1ffbcefb35d9d0911edc718addda7c133ea113a794a41fea8b8f759",
+    "source": "European Commission decision annex of 2026-12-21 (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/007167",
+    "euNumber": "EU/1/26/2093"
    }
   },
   {
@@ -4104,7 +4120,6 @@
    "lastChecked": "2026-12-28",
    "decisionDate": "2026-11-16",
    "decisionSource": "EMA medicines table",
-   "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/rasonque-epar-product-information_en.pdf",
     "retrieved": "2026-11-30",
@@ -4153,7 +4168,6 @@
    "lastChecked": "2026-12-28",
    "decisionDate": "2026-11-16",
    "decisionSource": "EMA medicines table",
-   "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/gevalka-epar-product-information_en.pdf",
     "retrieved": "2026-12-10",
@@ -4247,8 +4261,7 @@
     "sha256": "fae83a9e9029cbcd15362949718a4021ff377c4171f3acbe87468b0d4e6fb253",
     "source": "EMA product information (Annex I, SmPC)",
     "emaNumber": "EMEA/H/C/006844"
-   },
-   "note": "weekly label refresh could not download the product information last run"
+   }
   },
   {
    "id": "EMA:EMEA/H/C/006743",
@@ -4360,7 +4373,6 @@
    "lastChecked": "2026-12-28",
    "decisionDate": "2026-11-12",
    "decisionSource": "EMA medicines table",
-   "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/vaxrabeo-epar-product-information_en.pdf",
     "retrieved": "2026-11-26",
@@ -4576,7 +4588,6 @@
    "lastChecked": "2026-12-28",
    "decisionDate": "2026-11-12",
    "decisionSource": "EMA medicines table",
-   "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/klygefa-epar-product-information_en.pdf",
     "retrieved": "2026-12-10",
@@ -4691,7 +4702,6 @@
    "lastChecked": "2026-12-28",
    "decisionDate": "2026-11-12",
    "decisionSource": "EMA medicines table",
-   "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/frehemgo-epar-product-information_en.pdf",
     "retrieved": "2026-12-14",
@@ -4857,7 +4867,6 @@
    ],
    "lastChecked": "2026-12-28",
    "summary": "Reduction of neutropenia in adults",
-   "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/cavoley-epar-product-information_en.pdf",
     "retrieved": "2026-12-17",
@@ -4982,7 +4991,6 @@
    ],
    "lastChecked": "2026-12-28",
    "summary": "Treatment of primary hypercholesterolaemia or mixed dyslipidaemia.",
-   "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/ubeslo-epar-product-information_en.pdf",
     "retrieved": "2026-12-14",
@@ -5215,7 +5223,6 @@
    ],
    "lastChecked": "2026-12-28",
    "summary": "It is indicated in adults with primary hypercholesterolaemia (heterozygous familial (HeFH) and non-familial) or mixed dyslipidaemia as an adjunct to diet.",
-   "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/lyrokaul-epar-product-information_en.pdf",
     "retrieved": "2026-11-26",
@@ -5297,7 +5304,6 @@
    ],
    "lastChecked": "2026-12-28",
    "summary": "Treatment of primary hypercholesterolaemia or mixed dyslipidaemia.",
-   "note": "weekly label refresh could not download the product information last run",
    "label": {
     "url": "https://www.ema.europa.eu/en/documents/product-information/evlarco-epar-product-information_en.pdf",
     "retrieved": "2026-12-10",
@@ -5541,7 +5547,8 @@
     "detected": "2026-09-06",
     "sha256": "f861a840a44746a7dd4b33688ee470d22d7ef4cd269fc31051e1c646559094cb",
     "source": "EMA product information (Annex I, SmPC)",
-    "emaNumber": "EMEA/H/C/006692"
+    "emaNumber": "EMEA/H/C/006692",
+    "euNumber": "EU/1/26/2050"
    }
   },
   {
@@ -5622,7 +5629,8 @@
     "detected": "2026-09-06",
     "sha256": "bfdbff8f716fd9b84575f75776dcbde43997401415430b82c9c08ce7243ced36",
     "source": "EMA product information (Annex I, SmPC)",
-    "emaNumber": "EMEA/H/C/006494"
+    "emaNumber": "EMEA/H/C/006494",
+    "euNumber": "EU/1/26/2046"
    }
   },
   {
@@ -5703,7 +5711,8 @@
     "detected": "2026-09-06",
     "sha256": "ee00f71f3a058b7f5477745b5b659e0fcd96b1c69332276dc6b7cb5f7b9b2217",
     "source": "EMA product information (Annex I, SmPC)",
-    "emaNumber": "EMEA/H/C/006539"
+    "emaNumber": "EMEA/H/C/006539",
+    "euNumber": "EU/1/26/2042"
    }
   },
   {
@@ -5832,7 +5841,8 @@
     "detected": "2026-09-06",
     "sha256": "c0a7a1555fbe9d7772d267ab98c8466a03004d4a4588c1a182051b9cd3a7220c",
     "source": "EMA product information (Annex I, SmPC)",
-    "emaNumber": "EMEA/H/C/006420"
+    "emaNumber": "EMEA/H/C/006420",
+    "euNumber": "EU/1/26/2044"
    }
   },
   {

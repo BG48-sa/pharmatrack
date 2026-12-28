@@ -19,7 +19,7 @@ export interface Announcement {
   /** Lowercased drug names extracted from the headline (may be empty). */
   names: string[];
   /** FDA's headline left the medicine out: its name ("Khondaya (ianalumab-bdux)")
-   *  taken from the matching Drugs.com headline (namesFrom). */
+   *  taken from the matching Drugs.com headline, or read on FDA's own page (namesFrom). */
   nameLabel?: string;
   namesFrom?: string;
 }

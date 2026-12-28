@@ -22,11 +22,17 @@ brand found in the headline also brings its INN ("Ozempic" → semaglutide), so 
 search for either finds the announcement. Generic English words that happen to
 end like an INN ("peptide", "nucleotide") are never names.
 
+A name is borrowed for an FDA headline that names no drug only when the match is
+beyond doubt (name_unnamed); otherwise the item stays unnamed. On 17.12.2026 FDA's
+obesity item (Glemway) was tagged Erzofri, a schizophrenia drug, because both
+headlines contained the word "maintenance". Names read on FDA's own page go into
+CONFIRMED_NAMES.
+
 Output (frontend/announcements.json):
   { "generated": "YYYY-MM-DD",
     "items": [ { "title": str, "url": str, "date": "YYYY-MM-DD",
                  "source": "FDA" | "Drugs.com", "names": [str, ...],
-                 "namesFrom": "Drugs.com"  # only when FDA's headline named no drug } ] }
+                 "namesFrom": "Drugs.com" | "FDA page"  # only when FDA's headline named no drug } ] }
 
 Items older than MAX_AGE_DAYS are dropped; newest first; capped at MAX_ITEMS.
 Only python3 stdlib. Usage: build-announcements.py [outfile]
@@ -62,6 +68,27 @@ NAME_STOPWORDS = {
     'oligonucleotides', 'statin', 'statins', 'insulin', 'vaccine', 'antibody',
     'pill', 'tablet', 'injection', 'dose', 'higher', 'oral', 'adults', 'patients',
     'syndrome', 'disease', 'disorder', 'cancer', 'tumor', 'tumors', 'lymphoma',
+    # First words of vaccine, salt and cell-product names in the catalogues that are
+    # diseases or plain words ("Recurrent Respiratory Papillomatosis" was tagged
+    # "respiratory", from the respiratory syncytial virus vaccines)
+    'respiratory', 'hepatitis', 'herpes', 'influenza', 'dengue', 'cholera', 'diphtheria', 'pertussis', 'rabies',
+    'smallpox', 'chikungunya', 'tick-borne', 'varicella', 'measles', 'rotavirus', 'papillomavirus', 'coronavirus',
+    'meningococcal', 'pneumococcal', 'haemophilus', 'mycobacterium', 'japanese', 'pandemic', 'zoonotic', 'trivalent',
+    'quadrivalent', 'concentrate', 'autologous', 'allogeneic', 'human', 'chloride', 'trisodium', 'dimethyl', 'ferric', 'nitric',
+    # Second words of cell & gene therapy names: shared by a whole class, so the
+    # tag "autoleucel" tied Zenddmya's headline to Carvykti, Kymriah …
+    'autoleucel', 'autotemcel', 'ciloleucel', 'maraleucel', 'vicleucel', 'parvovec',
+}
+
+# FDA headlines without a drug name whose medicine was read on FDA's own page.
+# Key = headline, letters and digits only. (names, label, FDA page, day read)
+CONFIRMED_NAMES = {
+    'fdaapprovesnewfixeddosecombinationtherapyforweightreductionandlongtermmaintenance': (
+        ['cagrilintide', 'glemway', 'semaglutide'], 'Glemway (semaglutide and cagrilintide)',
+        'https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-fixed-dose-combination-therapy-weight-reduction-and-long-term-maintenance', '2026-12-28'),
+    'fdaapprovesneworalglp1treatmentfortype2diabetesmellitus': (
+        ['foundayo', 'orforglipron'], 'Foundayo (orforglipron)',
+        'https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-new-oral-glp-1-treatment-type-2-diabetes-mellitus', '2026-12-28'),
 }
 
 # Salt words: "sodium dichloroacetate" is named by its second word.
@@ -96,6 +123,8 @@ def known_names(root: Path = FRONTEND) -> dict[str, set[str]]:
         if i_ok:
             out.setdefault(i_word, {i_word})
 
+    for c in (load('cgt-products.json') or {}).values():
+        add(c.get('n'), c.get('g'))
     for d in ((load('uspi-index.json') or {}).get('drugs') or {}).values():
         add(d.get('brand'), d.get('inn') or d.get('usGeneric'))
     for m in (load('ema-medicines.json') or {}).get('authorised') or []:
@@ -145,8 +174,12 @@ def extract_names(title: str, known: dict[str, set[str]] | None = None) -> list[
             if word.lower() in NAME_STOPWORDS or word.isupper():
                 continue
             names.append(word.lower())
-    # Brand name directly before an opening parenthesis.
-    for brand in re.findall(r'([A-Z][A-Za-z\-]{3,})\s*\(', title):
+    # Brand name directly before "(substance" — not "Muscular Atrophy (SMA)".
+    for brand in re.findall(r'([A-Z][A-Za-z\-]{3,})\s*\((?=[a-z])', title):
+        if brand.lower() not in NAME_STOPWORDS:
+            names.append(brand.lower())
+    # "CBER Statement on FDA Approval of Zenddmya for …": brand, no parentheses.
+    for brand in re.findall(r'^CBER Statement on FDA Approval of ([A-Z][A-Za-z\-]{3,}) for\b', title):
         if brand.lower() not in NAME_STOPWORDS:
             names.append(brand.lower())
     # Bare generic names (no parentheses), recognized by INN-style suffixes —
@@ -193,13 +226,29 @@ def readable_name(title: str, names: list[str]) -> str:
     return ''
 
 
+def indication(title: str) -> str:
+    """What the medicine is FOR: the headline after its first " for " / " to treat "."""
+    m = re.search(r'\b(?:for(?: the treatment of)?|to (?:treat|reduce|help prevent))\b(.*)', title, re.I)
+    return m.group(1) if m else ''
+
+
+def headline_key(title: str) -> str:
+    return re.sub(r'[^a-z0-9]', '', title.lower())
+
+
 def name_unnamed(items: list[dict], max_days: int = 4) -> None:
     """FDA's own headlines often leave the drug out ("FDA Approves First
     Treatment for Primary Pyruvate Dehydrogenase Complex Deficiency"), so a
     search for Kindosys missed FDA's item and the gap check could not see the
-    approval. Borrow the names of the Drugs.com headline about the same event:
-    at most 4 days apart, and sharing either three topic words or one that no
-    other headline of the feed uses. Ambiguous = left unnamed."""
+    approval. Name it from CONFIRMED_NAMES, or borrow the names of the Drugs.com
+    headline about the same event. Same event = at most 4 days apart AND
+      • three shared topic words, or
+      • one long word no other headline of the feed uses, which stands in the
+        indication of BOTH headlines and is at least half of what FDA's
+        indication says ("Sjögren's"; not "maintenance" in "weight reduction
+        and long-term maintenance") —
+    AND no other headline of those days shares as many topic words. Anything
+    less is left unnamed: no tag is better than another medicine's name."""
     uses: dict[str, int] = {}
     for it in items:
         for w in topic_words(it['title']):
@@ -207,19 +256,26 @@ def name_unnamed(items: list[dict], max_days: int = 4) -> None:
     for it in items:
         if it['source'] != 'FDA' or it['names']:
             continue
-        mine, scored = topic_words(it['title']), []
+        sure = CONFIRMED_NAMES.get(headline_key(it['title']))
+        if sure:
+            it['names'], it['nameLabel'], it['namesFrom'] = list(sure[0]), sure[1], 'FDA page'
+            continue
+        mine, target, scored = topic_words(it['title']), topic_words(indication(it['title'])), []
         for other in items:
             if other['source'] == 'FDA' or not other['names']:
                 continue
             days = abs((datetime.fromisoformat(it['date']) - datetime.fromisoformat(other['date'])).days)
             shared = mine & topic_words(other['title'])
-            if days <= max_days and (len(shared) >= 3 or any(uses[w] == 2 and len(w) >= 7 for w in shared)):
-                scored.append((len(shared), other))
+            if days > max_days or not shared:
+                continue
+            rare = {w for w in shared & target & topic_words(indication(other['title'])) if uses[w] == 2 and len(w) >= 7}
+            scored.append((len(shared), len(shared) >= 3 or bool(rare) and 2 * len(rare) >= len(target), other))
         scored.sort(key=lambda x: -x[0])
-        if scored and (len(scored) == 1 or scored[0][0] > scored[1][0]):
-            it['names'] = list(scored[0][1]['names'])
+        # The best match must be a sure one, and better than every other headline.
+        if scored and scored[0][1] and (len(scored) == 1 or scored[0][0] > scored[1][0]):
+            it['names'] = list(scored[0][2]['names'])
             it['namesFrom'] = 'Drugs.com'
-            label = readable_name(scored[0][1]['title'], it['names'])
+            label = readable_name(scored[0][2]['title'], it['names'])
             if label:
                 it['nameLabel'] = label
 
@@ -249,7 +305,9 @@ def collect(known: dict[str, set[str]] | None = None) -> list[dict]:
             # Generic fda.gov index pages sometimes match the query ("Fast
             # Track Approvals", "What Is the Approval Process…"). Real press
             # headlines start with "FDA <verb>s …".
-            if not re.match(r'(u\.s\.\s+)?fda (approves|authorizes|grants|expands|clears)\b', title, re.I):
+            # CBER announces cell & gene therapies as "CBER Statement on FDA
+            # Approval of …" (Zenddmya, 22.12.2026).
+            if not re.match(r'(u\.s\.\s+)?fda (approves|authorizes|grants|expands|clears)\b|cber statement on fda approval of\b', title, re.I):
                 continue
             date = parse_date(item)
             if not date or date < cutoff:

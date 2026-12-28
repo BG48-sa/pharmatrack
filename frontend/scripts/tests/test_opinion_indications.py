@@ -24,6 +24,10 @@ class ParsePageTests(unittest.TestCase):
         self.assertEqual(p, {'date': '2026-12-10', 'outcome': 'positive',
                              'ind': 'Beta is indicated in adults: • after a BTK inhibitor • BMI ≥ 30 kg/m2'})
 
+    def test_stray_windows_1252_and_control_characters_are_cleaned(self):
+        p = op.parse_page(PAGE.replace('{ind}', '<p>Beta is indicated in the patient\x92s home for ages 6\x9617\x03years.</p>'))
+        self.assertIn('the patient\u2019s home for ages 6\u201317 years.', p['ind'])
+
     def test_several_strengths_keep_their_own_heading(self):
         p = op.parse_page(PAGE.replace('The full indication is:', 'The full indication for Fonda 2.5 mg is: Prevention of VTE in adults. The full indication for Fonda 5 mg is:')
                           .replace('{ind}', '<p>Treatment of DVT.</p>'))

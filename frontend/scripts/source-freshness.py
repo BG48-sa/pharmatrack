@@ -60,7 +60,12 @@ SOURCES (what we read, where the watermark comes from, expected cadence)
   fda_announcements      FDA press-release mirror (announcements.json) — fetch
                          date + newest item. Daily.
   fda_cber_cgt           CBER cell & gene therapy list — manual snapshot,
-                         newest approval date (cgt-products.json).
+                         newest approval date (cgt-products.json). Compared
+                         with the announcements feed: a cell or gene therapy
+                         announced as approved that is neither in the snapshot
+                         nor a CDER drug makes the source STALE the same day
+                         (Zenddmya, approved 21.12.2026, announced 22.12.,
+                         was missing for a week while this source said OK).
   fda_cdx_list           FDA companion-diagnostics list — its own list date.
                          With --probe, openFDA's device/pma endpoint is asked
                          for companion-diagnostic approvals decided after the
@@ -443,6 +448,9 @@ def novel_roster_missing(novel, newest, us_recent, ann, ema, now, do_probe):
         if isinstance(m, dict):
             known_eu |= words(m.get('inn'), m.get('sub'))
     newest_dt = parse_ts(newest) if newest else None
+    # A press item is compared with the newest entry of ITS year's list: the first
+    # January entry must not hide a December approval last year's list still lacks.
+    newest_of = {str(y): max((r.get('approvalDate') or '' for r in rows), default='') for y, rows in novel.items() if isinstance(rows, list)}
     found, seen = [], set()
     # Originals Drugs@FDA classes as NOT a new molecular entity (TYPE 2 new
     # active ingredient, TYPE 3 new dosage form, TYPE 5 new formulation …):
@@ -485,13 +493,17 @@ def novel_roster_missing(novel, newest, us_recent, ann, ema, now, do_probe):
         d = day(it.get('date'))
         if not PRESS_APPROVAL.match(title) or not d:
             continue
-        if newest_dt and parse_ts(d) <= newest_dt:
+        cut = parse_ts(newest_of.get(d[:4])) or newest_dt
+        if cut and parse_ts(d) <= cut:
             continue
         if not it.get('names'):
             # FDA calls it a FIRST treatment but names no drug: possibly a novel
             # drug. Listed as unnamed, so the count never reads lower than it is.
             if it.get('source') == 'FDA' and re.search(r'\bapproves (the )?first\b', title, re.I) and not re.search(r'generic|biosimilar|interchangeable', title, re.I):
                 found.append({'name': f'unnamed — “{title[:90]}”', 'date': d, 'via': 'FDA press release', 'unnamed': True})
+            continue
+        # Cell and gene therapies are CBER's: never on CDER's roster (cber_missing watches them).
+        if any(CGT_INN.search(CGT_SUFFIX.sub('', n)) for n in it['names']):
             continue
         w = words(*it['names'])
         if not w or w & roster_words or w & known_eu or w & not_novel or w & seen:
@@ -519,6 +531,95 @@ def novel_roster_missing(novel, newest, us_recent, ann, ema, now, do_probe):
     return sorted(found, key=lambda m: m['date'], reverse=True)
 
 
+# --- cell & gene therapies announced but not in the CBER snapshot ------------
+# International names of cell and gene therapies end in -leucel / -temcel / -cel,
+# -gene (first word of "… parvovec") or -plasmid.
+CGT_INN = re.compile(r'(?:[a-z]{3,}cel|[a-z]{4,}gene|[a-z]{3,}(?:parvovec|repvec|denovec|plasmid))$')
+CGT_SUFFIX = re.compile(r'(?:-[tl])?(?:-[a-z]{4})?$')          # remestemcel-L-rknd, sipuleucel-T
+CGT_BRAND = re.compile(r'([A-Z][\w-]+)\s*\(([a-z][^()]{3,60})\)')   # Zenddmya (anitocabtagene autoleucel)
+# Second words shared by a whole class: "autoleucel" does not say WHICH product.
+CGT_CLASS_WORD = re.compile(r'^(?:auto|cilo|mara|vic|alo|allo)(?:leucel|temcel)$|vec$')
+# What the product IS, for headlines without such a name. Only read before " for ":
+# "… for patients after CAR T-cell therapy" describes a patient, not the product.
+CGT_WORDS = re.compile(r"\bCAR[ -]?T\b|\b(?:gene|(?:T[ -]|stem[ -]|islet[ -])?cell(?:ular)?)[ -](?:based )?(?:immuno)?therapy\b|"
+                       r'\bgene[ -]edit|\boncolytic\b|\bplasmid DNA|\bcord blood\b|\btissue[ -]engineered\b|\b(?:autologous|allogeneic)\b', re.I)
+
+
+def cgt_id_words(*names):
+    """Words that identify one cell / gene therapy: brand + first INN word, without
+    the four-letter suffix and the class words."""
+    out = set()
+    for n in names:
+        for w in re.split(r'[^a-z0-9-]+', (n or '').lower()):
+            w = CGT_SUFFIX.sub('', w)
+            if len(w) >= 4 and w not in NAME_STOPWORDS:
+                out.add(w)
+    return {w for w in out if not CGT_CLASS_WORD.search(w)} or out
+
+
+def cber_missing(cgt, ann, us_recent, novel, before=None, checked=None):
+    """Approved cell / gene therapies in the announcements feed (FDA's notices and
+    third-party news) that are neither in the CBER snapshot nor a CDER drug →
+    [{name, date, via}], newest first. Later headlines about a product we hold
+    (new indication, label change) name a known product and never count.
+    before: the previous report's list. The feed keeps its newest 25 items (about
+    three weeks), so a gap that scrolled out is carried on until the product is in
+    the snapshot, or the CBER page was compared by hand after the announcement
+    (checked = day of that comparison)."""
+    have, brands, dates = set(), set(), []
+    for c in cgt.values():
+        if isinstance(c, dict):
+            have |= cgt_id_words(c.get('n'), c.get('g'))
+            brands |= cgt_id_words(c.get('n'))
+            dates.append(parse_ts(c.get('d')))
+    cder = set()
+    for it in us_recent.get('items') or []:
+        for p in it.get('products') or []:
+            cder |= cgt_id_words(p.get('brand_name'), *[ai.get('name') for ai in (p.get('active_ingredients') or [])])
+    for yr in novel.values():
+        for x in yr if isinstance(yr, list) else []:
+            cder |= cgt_id_words(x.get('brandName'), x.get('genericName'))
+    found, seen = [], set()
+    # Named headlines first: an unnamed one of the same days is the same approval.
+    for it in sorted(ann.get('items') or [], key=lambda x: (not x.get('names'), x.get('date') or '', x.get('source') != 'FDA')):
+        title, d = it.get('title') or '', day(it.get('date'))
+        if not d or not re.search(r'\bapprov|\blicens', title, re.I) or re.search(r'\b(?:snda|sbla|supplement)', title, re.I):
+            continue
+        names = it.get('names') or []
+        product = re.split(r'\bfor\b', title, maxsplit=1, flags=re.I)[0]
+        if not (any(CGT_INN.search(CGT_SUFFIX.sub('', n)) for n in names) or CGT_WORDS.search(product)):
+            continue
+        if not names:   # "FDA Approves First Plasmid DNA-based Immunotherapy …": explained by an approval of those days?
+            near = dates + [parse_ts(m['date']) for m in found]
+            if any(x and abs((parse_ts(d) - x).days) <= 4 for x in near):
+                continue
+            found.append({'name': f'unnamed — “{title[:90]}”', 'date': d, 'via': it.get('source') or 'news', 'unnamed': True})
+            continue
+        w = cgt_id_words(*names)
+        m = CGT_BRAND.search(title)
+        # A new brand is a new licence even when we hold its substance
+        # (Itvisma / Zolgensma), unless the headline names a brand we hold.
+        new_brand = bool(m) and m.group(1).lower() in names and not cgt_id_words(title) & brands
+        if w & cder or (w & have and not new_brand):
+            continue
+        if w & seen:
+            seen |= w
+            continue
+        seen |= w
+        label = f'{m.group(1)} ({m.group(2)})' if m else ''
+        for other in ann.get('items') or []:   # Brand (inn) from whichever headline spells it out
+            m = None if label else CGT_BRAND.search(other.get('title') or '')
+            if m and cgt_id_words(*(other.get('names') or [])) & w:
+                label = f'{m.group(1)} ({m.group(2)})'
+        found.append({'name': label or ' / '.join(sorted(w)), 'date': d, 'via': 'FDA' if it.get('source') == 'FDA' else f'{it.get("source") or "news"} headline'})
+    for old in before or []:
+        w = cgt_id_words(old.get('name'))
+        if old.get('unnamed') or not old.get('date') or (checked and checked > old['date']) or w & (have | cder | seen):
+            continue
+        found.append(old)
+    return sorted(found, key=lambda m: m['date'], reverse=True)
+
+
 PRESS_APPROVAL = re.compile(r'(u\.s\.\s+)?fda (approves|grants accelerated approval to)\s', re.I)
 PRESS_NAME = re.compile(r'(?:u\.s\.\s+)?fda (?:approves|grants accelerated approval to)\s+([^(]{2,40}?)\s*\(([^)]{3,40})\)', re.I)
 
@@ -532,6 +633,18 @@ def check_manual(src, manual, count):
     if count is not None and m.get('count') is not None and count < m['count']:
         src.mark(STALE, f"FDA's page listed {m['count']} on {m['checked']}, the app has {count}")
     return m
+
+
+def check_manual_years(src, manual, novel):
+    """The novel roster has one FDA page per year. year/count = the page compared
+    last; earlier = {"2026": 61}: rows on the pages of past years, so moving
+    `year` to 2027 does not end the check of a list that can still grow."""
+    m = (manual or {}).get(src.key) or {}
+    check_manual(src, manual, len(novel.get(m.get('year') or '') or []))
+    for y, n in sorted((m.get('earlier') or {}).items()):
+        have = len(novel.get(y) or [])
+        if have < n:
+            src.mark(STALE, f"FDA's {y} page listed {n}, the app has {have}")
 
 
 def check_cdx_probe(src, body, cdx, now, manual=None):
@@ -774,7 +887,7 @@ def main():
         s.mark(FAILED, 'novel-approvals.json empty or unreadable')
     missing = novel_roster_missing(novel, novel_dates[0] if novel_dates else None, us_recent, ann, ema, now, a.probe)
     s.set(missing=missing or None, unverified=None)
-    check_manual(s, manual, len(novel.get((manual.get(s.key) or {}).get('year') or '') or []))
+    check_manual_years(s, manual, novel)
     # Both mirrors must have been read recently, or "nothing missing" means nothing.
     blind = [label for label, stamp in (('Drugs@FDA', (us_recent.get('source') or {}).get('retrievedAt')), ('FDA press feed', ann.get('generated')))
              if (age_days(stamp, now) if stamp else 99) > 3]
@@ -818,6 +931,16 @@ def main():
     s = Source('fda_cber_cgt', 'FDA CBER cell & gene therapy list', 'FDA: every few weeks; manual snapshot')
     dates = sorted((v.get('d') for v in cgt.values() if isinstance(v, dict) and v.get('d')), reverse=True)
     s.set(count=len(cgt), fetchedAt=None)
+    # First, so the gap alert (gap-alert.sh prints the first note) names the product.
+    missing = cber_missing(cgt, ann, us_recent, novel, before=(prev_src.get(s.key) or {}).get('missing'),
+                           checked=(manual.get(s.key) or {}).get('checked'))
+    s.set(missing=missing or None, unverified=None)
+    if missing:
+        s.mark(STALE, f'{len(missing)} cell / gene therapy approval(s) announced but not in the CBER snapshot: '
+               + ', '.join(f"{m['name']} ({m['date']}, {m['via']})" for m in missing))
+    if (age_days(ann.get('generated'), now) if ann.get('generated') else 99) > 3:
+        s.set(unverified='announcements feed not read in the last 3 days')
+        s.notes.append('coverage NOT verified: announcements feed not read in the last 3 days')
     check_manual(s, manual, len(cgt))
     if dates:
         check_upstream(s, dates[0], now)

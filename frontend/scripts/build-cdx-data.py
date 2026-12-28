@@ -32,10 +32,22 @@ WHAT IS NORMALISED (and nothing else)
   • The test method is derived from the device type (METHOD rules) — it is
     presented in the app as derived, not as an FDA field.
 
+WHAT IS CORRECTED (28.12.2026)
+  FDA's own table is sometimes wrong: it gave the tissue test FoundationOne CDx
+  a plasma sample (P170019/S062) and the gene-amplification test VENTANA HER2
+  Dual ISH "protein overexpression" (P190031/S016). The raw extract stays
+  verbatim; cdx/fda-cdx-corrections.json holds one documented correction per
+  full submission number (FDA's value, the right value, reason, FDA document).
+  Corrected rows carry `fix` = { raw, why, src } and the app shows it.
+  inconsistencies() compares every row's sample and biomarker detail with the
+  device and its method; an unexplained contradiction aborts the build, so the
+  next such slip on FDA's page is looked up instead of shipped.
+
 OUTPUT
   fda-cdx.json — { generated, listDate, source, total, devices: [ { name, maker,
     method, genes[], auths: [ { ind, sample, drug, drugs:[{b,g}], apps[], bm,
-    det, genes[], num, date, type, hist?:[{num,date}], grp? } ] } ],
+    det, genes[], num, date, type, hist?:[{num,date}], grp?,
+    fix?:{raw:{field:FDA's value},why,src} } ] } ],
     group: [ { dev, maker, ind, sample, num, date, drugs:[{b,g}], text } ] }
 """
 import collections
@@ -47,6 +59,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, 'cdx', 'fda-cdx-raw.json')
+FIXES = os.path.join(HERE, 'cdx', 'fda-cdx-corrections.json')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'fda-cdx.json')
 
 
@@ -107,8 +120,14 @@ def method_for(name: str) -> str:
         return 'FISH'
     if 'cish' in words or 'dual ish' in k:
         return 'ISH'
-    if 'elisa' in words or 'detectcdx' in k or 'nabcyte' in k:
+    if 'elisa' in words:
         return 'Immunoassay (ELISA)'
+    # FDA's orders P190033 and DEN260027: electrochemiluminescence. Elecsys must be
+    # tested before the 'rxdx' rule below, which made it an IHC until 28.12.2026.
+    if 'detectcdx' in k or 'elecsys' in words:
+        return 'Immunoassay (ECL)'
+    if 'nabcyte' in k:   # H230005: cell-based, luciferase read-out
+        return 'Cell-based neutralisation assay'
     if 'ferriscan' in k:
         return 'MRI (imaging)'
     if 'antithrombin' in k:
@@ -242,8 +261,64 @@ BM_GENES = {
 }
 
 
+# --- documented corrections + plausibility -----------------------------------
+def apply_fix(auth: dict, device: str, fixes: dict) -> str:
+    """Apply the correction filed under the row's full submission number.
+    Returns '' (none filed), 'applied', or 'outdated' when FDA's cell no longer
+    reads as recorded — then FDA's present wording is kept."""
+    f = fixes.get(auth['num'])
+    if not isinstance(f, dict) or key(f['device']) != key(device):
+        return ''
+    if any(auth[k] != clean(v) for k, v in f['from'].items()):
+        return 'outdated'
+    auth.update(f['to'])
+    auth['fix'] = {'raw': {k: clean(v) for k, v in f['from'].items()}, 'why': f['why'], 'src': f['src']}
+    return 'applied'
+
+
+# Devices FDA has authorised for tissue AND plasma. Any other device whose rows
+# name both is a contradiction (FoundationOne CDx, one plasma row among 32).
+BOTH_SPECIMENS = ('cobas egfr mutation test v2', 'oncomine dx express test', 'therascreen pik3ca rgq pcr kit')
+LIQUID_DEVICE = re.compile(r'\bliquid\b|\bctdx\b|guardant360|signatera')
+BLOOD = re.compile(r'(?i)plasma|serum|whole blood|peripheral blood')
+
+
+def inconsistencies(devices: list) -> list:
+    """Rows whose sample does not fit the device, or whose biomarker detail is
+    not what the method measures → ['P…/S… device: reason']."""
+    out = []
+    for d in devices:
+        k, method = key(d['name']), d['method']
+        kinds = {'tissue' for a in d['auths'] if 'tissue' in a['sample'].lower()} | {'plasma' for a in d['auths'] if 'plasma' in a['sample'].lower()}
+        for a in d['auths']:
+            s, det, why = a['sample'].lower(), a['det'].lower(), []
+            if not s:
+                why.append('no sample type')
+            if LIQUID_DEVICE.search(k) and 'tissue' in s:
+                why.append(f'liquid-biopsy test with sample "{a["sample"]}"')
+            if len(kinds) == 2 and k not in BOTH_SPECIMENS:
+                why.append(f'device listed for tissue and for plasma, here "{a["sample"]}"')
+            if method == 'IHC' and s and 'tissue' not in s:
+                why.append(f'IHC with sample "{a["sample"]}"')
+            if method.startswith('Immunoassay') and s and not BLOOD.search(s):
+                why.append(f'immunoassay with sample "{a["sample"]}"')
+            if 'MRI' in method and s and not s.startswith('no specimen'):
+                why.append(f'imaging with sample "{a["sample"]}"')
+            # ISH counts genes, IHC stains protein, PCR / sequencing read DNA or RNA.
+            if method in ('ISH', 'FISH') and re.search(r'protein|express|\bihc\b', det):
+                why.append(f'{method} with "{a["det"]}"')
+            if method == 'IHC' and re.search(r'amplification|mutation|rearrangement|fusion|v600|exon', det):
+                why.append(f'IHC with "{a["det"]}"')
+            if re.match(r'NGS|PCR|Sequencing|HLA', method) and re.search(r'protein|express', det):
+                why.append(f'{method} with "{a["det"]}"')
+            out += [f'{a["num"]} {d["name"]}: {w}' for w in why]
+    return out
+
+
 def main() -> None:
     raw = json.load(open(RAW, encoding='utf-8'))
+    fixes = json.load(open(FIXES, encoding='utf-8'))
+    fix_state = {}
     unknown = sorted({clean(r[3]) for r in raw['rows'] if clean(r[3]) not in BM_GENES})
     if unknown:
         raise SystemExit('unmapped biomarker values (add to BM_GENES): ' + ' | '.join(unknown))
@@ -279,6 +354,9 @@ def main() -> None:
             auth['hist'] = hist[1:]
         if grp:
             auth['grp'] = True
+        state = apply_fix(auth, name, fixes)
+        if state:
+            fix_state[auth['num']] = state
         dev['auths'].append(auth)
 
     out_devices = []
@@ -294,6 +372,15 @@ def main() -> None:
         out_devices.append({'name': name, 'maker': ' / '.join(makers), 'method': method_for(name),
                             'genes': genes, 'auths': auths})
     out_devices.sort(key=lambda d: key(d['name']))
+
+    for num in fixes:
+        if num != '_about' and fix_state.get(num) != 'applied':
+            print(f'[build-cdx] NOTE: correction {num} not used ({fix_state.get(num) or "row not on the list"}) — '
+                  'FDA has changed the row: compare and delete it from cdx/fda-cdx-corrections.json')
+    bad = inconsistencies(out_devices)
+    if bad:
+        raise SystemExit('sample or biomarker does not fit the test — read FDA\'s approval order, then add a documented '
+                         'correction (cdx/fda-cdx-corrections.json) or a rule here:\n  ' + '\n  '.join(bad))
 
     group = []
     for g in raw['group']:
@@ -322,7 +409,7 @@ def main() -> None:
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     print(f'[build-cdx] {total} authorisations · {len(out_devices)} devices · {len(group)} group-labelling rows '
-          f'· list date {out["listDate"]} → {os.path.relpath(OUT)} ({os.path.getsize(OUT)//1024} KB)')
+          f'· {sum(v == "applied" for v in fix_state.values())} corrected against FDA orders · list date {out["listDate"]} → {os.path.relpath(OUT)} ({os.path.getsize(OUT)//1024} KB)')
 
 
 if __name__ == '__main__':

@@ -5,7 +5,7 @@ import { findDiseaseMatches, buildDiseaseComparison, DiseaseEntity, DiseaseMatch
 import DiseaseClassCard from './components/DiseaseClassCard';
 import { buildBiomarkerComparison, Biomarker } from './services/biomarkers';
 import { getUpcomingPdufa } from './services/pdufa';
-import { primeBundledData, refreshLiveData, getLastRefresh, getReleaseInfo, getReleaseManifest, loadLabelIndex, describeDataFreshness, getEuLabelCheck } from './services/liveData';
+import { primeBundledData, refreshLiveData, getLastRefresh, getReleaseInfo, getReleaseManifest, loadLabelIndex, describeDataFreshness, getEuLabelCheck, liveRefreshFailed } from './services/liveData';
 import { searchTrials, TrialRegion, lastTrialTotal } from './services/clinicalTrials';
 import { DrugDataResponse, Trial, DrugDetailData } from './types';
 import DrugList from './components/DrugList';
@@ -414,7 +414,7 @@ export default function App() {
       // the widget and every tab reflect today's decisions.
       const last = getLastRefresh();
       const stale = !last || Date.now() - new Date(last).getTime() > 6 * 3600 * 1000;
-      if (stale) refreshLiveData().then((updated) => { checkForNewBuild(); if (updated > 0) setDataVersion((v) => v + 1); });
+      if (stale) refreshLiveData().then((updated) => { setLiveFailed(liveRefreshFailed()); checkForNewBuild(); if (updated > 0) setDataVersion((v) => v + 1); });
     };
     document.addEventListener('visibilitychange', onVisible);
     return () => document.removeEventListener('visibilitychange', onVisible);
@@ -536,6 +536,8 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Refused by the server while online (429 / 5xx) reads like offline: say so too.
+  const [liveFailed, setLiveFailed] = useState<boolean>(false);
   // Pull the freshest published snapshots once at startup. Shipped data shows
   // immediately; if live data arrives, bump dataVersion so every tab recomputes
   // and re-enrich the FDA approvals with the fresher EMA dates.
@@ -543,6 +545,7 @@ export default function App() {
     let cancelled = false;
     refreshLiveData().then((updated) => {
       if (cancelled) return;
+      setLiveFailed(liveRefreshFailed());
       checkForNewBuild();
       if (updated === 0) {
         setDataState((st) => (st === 'ready' || emaCatalogueLoaded() ? 'ready' : 'unavailable'));
@@ -715,11 +718,11 @@ export default function App() {
             </button>
           </div>
         )}
-        {offline && (
+        {(offline || (liveFailed && emaCatalogueLoaded())) && (
           <div role="status" className="bg-amber-50 border-b border-amber-200 px-4 py-1.5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-amber-800">
             <WifiOff size={12} aria-hidden="true" />
             <span>
-              Offline — showing saved data
+              {offline ? 'Offline' : 'Live data not reachable'} — showing saved data
               {(() => {
                 // Prefer the sources' own dates (what the data is current
                 // through) over the release date (when the pipeline ran).
@@ -855,6 +858,11 @@ export default function App() {
             onWatchIndication={(t) => updateWatched([...watched, t])}
             onCompareDisease={handleCompareDisease}
           />
+        ) : (view === 'critical' || view === 'biomarker' || view === 'novel') && !emaCatalogueLoaded() ? (
+          /* The snapshots are applied together or not at all: no lists yet, not empty lists. */
+          dataState === 'unavailable'
+            ? <ErrorBox message="The data could not be loaded (no connection, or the server refused). This is not an empty list." onRetry={() => { setDataState('loading'); setDataAttempt((n) => n + 1); }} />
+            : <div className="mt-20"><Loader message="Loading the data…" /></div>
         ) : view === 'critical' ? (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
             <CriticalList key={`crit-${dataVersion}`} query={criticalQuery} onSearchTrials={handleViewTrials} />

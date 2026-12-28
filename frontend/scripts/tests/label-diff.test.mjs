@@ -2,7 +2,7 @@
 // Run: node --test --experimental-strip-types frontend/scripts/tests/ (npm test does).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { diffSections, splitUnits, tokens, similarity, isHeading, BOILERPLATE, singleNone } from '../../services/labelDiff.ts';
+import { diffSections, splitUnits, tokens, similarity, isHeading, BOILERPLATE, singleNone, labelBlocks, tableName, tableSentences, hideNavRefs, markNavRefs, subsectionNumbers } from '../../services/labelDiff.ts';
 
 test('units: sentences per line, cross-reference markers stay with their claim, table blocks are one unit', () => {
   const us = '1 INDICATIONS AND USAGE X is indicated: Melanoma for the treatment of patients with metastatic melanoma. ( 1.1 ) for the adjuvant treatment of adults. ( 1.1 ) Lung Cancer in combination with chemotherapy. ( 1.2 )';
@@ -40,7 +40,7 @@ test('a claim on one side only is unique; a matching claim with another number i
   assert.deepEqual(d.b[0].words.filter((w) => w.k !== 'same').map((w) => [w.t, w.k]), [['18', 'num']]);
   assert.equal(d.a[1].k, 'boilerplate');   // the standard EU 4.3 sentence is shown but never counted
   assert.equal(d.b[1].k, 'unique');
-  assert.deepEqual(d.stats, { uniqueA: 0, uniqueB: 1, changed: 1, unitsA: 2, unitsB: 2 });
+  assert.deepEqual(d.stats, { uniqueA: 0, uniqueB: 1, changed: 1, tables: 0, unitsA: 2, unitsB: 2 });
 });
 
 test('identical sentences are same; rephrased sentences are not word-marked, only numbers', () => {
@@ -90,7 +90,7 @@ test('headings are neither claims nor differences; a claim stated twice on one s
   const claim = 'KEYTRUDA as monotherapy is indicated for the treatment of adults with advanced melanoma.';
   const d = diffSections(`Melanoma\n${claim}\n▸ KEYTRUDA 395 mg solution for injection\nMelanoma\n${claim}`, `1 INDICATIONS AND USAGE ${claim}`);
   assert.deepEqual(d.a.map((u) => u.k), ['heading', 'same', 'heading', 'heading', 'same']);
-  assert.deepEqual(d.stats, { uniqueA: 0, uniqueB: 0, changed: 0, unitsA: 5, unitsB: 1 });
+  assert.deepEqual(d.stats, { uniqueA: 0, uniqueB: 0, changed: 0, tables: 0, unitsA: 5, unitsB: 1 });
   assert.equal(d.b[0].text, claim, 'the US section title is stripped from the first sentence');
 });
 
@@ -148,4 +148,78 @@ test('a US label without contraindications says "None" once, and nothing else is
     assert.match(singleNone(t), /^4\.? CONTRAINDICATIONS None\.$/, t);
   for (const t of ['4 CONTRAINDICATIONS None. None known for tablets. Hypersensitivity to X. ( 4 )', '4 CONTRAINDICATIONS Hypersensitivity to X. None. ( 4 )', '4 CONTRAINDICATIONS None.', ''])
     assert.equal(singleNone(t), t);
+});
+
+const EU_TABLE = `The dose is in Table 1.
+
+Table 1:    Dosing schedule
+   Step-up dosing         Day 1        Step-up dose 1       0.06 mg/kg
+schedulec
+                          Day 8f       First dose           1.5 mg/kg
+3 mg/kg
+Q4W (every four weeks)                                      Subsequent treatment doses and more
+
+   dosing schedule        Week 25      doses                3 mg/kg
+a   Dose is based on actual body weight. b   See Table 3 for recommendations on restarting after dose delays and on the premedication.
+
+Patients should be treated until disease progression or unacceptable toxicity occurs in the individual patient.`;
+
+test('a table torn by the PDF extraction stays one block, and the paragraph after it stays prose', () => {
+  const { blocks } = labelBlocks(EU_TABLE);
+  const t = blocks.filter((b) => b.table);
+  assert.equal(t.length, 1);
+  assert.match(t[0].text, /^Table 1:[\s\S]*3 mg\/kg\na {3}Dose is based/);
+  assert.equal(tableName(t[0]), 'Table 1: Dosing schedule');
+  assert.match(blocks.at(-1).text, /^Patients should be treated/);
+});
+
+test('the run-together copy of a US table is replaced by the table; numbers of tables are never marked', () => {
+  const html = '<table> <caption>Table 1: Schedule</caption> <tbody> <tr> <td>Day 1</td> <td>Step-up dose 1 (0.3 mg/kg)</td> </tr> <tr> <td>Platelets <50 kg</td> <td>First dose (1.5 mg/kg)</td> </tr> </tbody> </table>';
+  const us = '2 DOSAGE AND ADMINISTRATION The dose is in Table 1. Table 1: Schedule Day 1 Step-up dose 1 (0.3 mg/kg) Platelets <50 kg First dose (1.5 mg/kg) Treat until disease progression or unacceptable toxicity.';
+  const lost = '<table> <tbody> <tr> <td>not in the text at all</td> </tr> </tbody> </table>';
+  const { blocks, rest } = labelBlocks(us, [html, lost]);
+  assert.deepEqual(blocks.map((b) => !!b.table), [false, true, false]);
+  assert.equal(blocks[1].html, html);
+  assert.deepEqual(rest, [lost]);
+  const d = diffSections(EU_TABLE, us, undefined, [], [html]);
+  assert.equal(d.stats.tables, 2);
+  assert.ok(![...d.a, ...d.b].some((u) => u.table && (u.words || u.k !== 'table')));
+  // The same table on both sides is the same.
+  assert.equal(diffSections(EU_TABLE, EU_TABLE).stats.tables, 0);
+});
+
+test('navigational markers of the US Highlights are hidden; numbers in brackets never are', () => {
+  const us = '1 INDICATIONS AND USAGE X is indicated for melanoma. ( 1.1 ) Not for children ( 1 ). At most 20 mg ( 1.1 ) Response ( 3.5 ) and ratio (0.65). [see Warnings ( 5.1 )] 1.1 Melanoma X is for melanoma ( 1.1 ).';
+  const known = subsectionNumbers([us, '5 WARNINGS 5.1 Infections Serious']);
+  assert.deepEqual([...known].sort(), ['1.1', '5.1']);
+  const shown = hideNavRefs(markNavRefs(us, known));
+  assert.equal(shown, '1 INDICATIONS AND USAGE X is indicated for melanoma. Not for children. At most 20 mg ( 1.1 ) Response ( 3.5 ) and ratio (0.65). [see Warnings ( 5.1 )] 1.1 Melanoma X is for melanoma ( 1.1 ).');
+  // The comparison still cuts its sentences at the markers.
+  assert.equal(splitUnits(markNavRefs(us, known)).length, splitUnits(us).length);
+});
+
+test('a dose sentence between two tables is compared, not hidden in the table block (Kigabeq 4.2)', () => {
+  const t = `Table 1: Number of tablets
+      10 kg          2 x 100 mg         1 x 500 mg
+      12 kg          4 x 100 mg         1 x 500 mg
+                     tablet evening     tablet evening
+
+Resistant partial epilepsy (focal onset seizures)
+
+The recommended starting dose is 40 mg/kg/day.
+
+Maintenance recommendations in relation to bodyweight are:
+      Bodyweight:         10 to 15 kg:      0.5 to 1 g/day
+                          15 to 30 kg:      1 to 1.5 g/day`;
+  const { blocks } = labelBlocks(t);
+  assert.equal(blocks.filter((b) => b.table).length, 2);
+  assert.ok(blocks.some((b) => !b.table && b.text === 'The recommended starting dose is 40 mg/kg/day.'));
+  assert.ok(diffSections(t, 'The recommended starting dose is 50 mg/kg/day.').a.some((u) => u.k === 'changed' && /40 mg/.test(u.text)));
+});
+
+test('a sentence that may be cell text stays in the table and is listed for "Differences only"', () => {
+  const t = 'Table 1: Dose\n   GFR 45-59     2 000 mg      Assess risk\nThe starting dose is at most half of the maximum dose.\n   GFR 30-44     1 000 mg      Assess risk';
+  const [b] = labelBlocks(t).blocks;
+  assert.equal(b.table, true);
+  assert.deepEqual(tableSentences(b.text), ['The starting dose is at most half of the maximum dose.']);
 });

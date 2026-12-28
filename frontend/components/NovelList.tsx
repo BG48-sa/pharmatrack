@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { NovelApproval, DrugDetailData } from '../types';
-import { getNovelYears, getNovelApprovals, filterNovel, novelSourceUrl } from '../services/novelApprovals';
+import { novelTabYears, missingForYear, getNovelApprovals, filterNovel, novelSourceUrl } from '../services/novelApprovals';
 import { getDataFreshness } from '../services/liveData';
 import { Sparkles, Activity, ExternalLink, Info, Search, ChevronRight, AlertTriangle } from 'lucide-react';
 
@@ -16,22 +16,27 @@ const formatPretty = (iso: string): string => {
 };
 
 const NovelList: React.FC<NovelListProps> = ({ query, onSelect }) => {
-  const years = useMemo(() => getNovelYears(), []);
-  const [year, setYear] = useState<string>(years[0] || '');
+  // The roster is a manual snapshot of the FDA page. When the data release's
+  // watchdog says FDA has approved novel drugs this snapshot does not list yet,
+  // say so under the year of the approval instead of presenting "latest <date>" as current.
+  const roster = getDataFreshness()?.sources?.fda_novel_roster;
+  const missingItems = roster?.missingItems || [];
+  const years = novelTabYears(missingItems);
+  const [picked, setPicked] = useState<string>('');
+  const year = years.includes(picked) ? picked : years[0] || '';
 
   const all = useMemo(() => getNovelApprovals(year), [year]);
   const entries = useMemo(() => filterNovel(all, query), [all, query]);
 
-  // The roster is a manual snapshot of the FDA page. When the data release's
-  // watchdog says FDA has approved novel drugs this snapshot does not list yet,
-  // say so on the current year instead of presenting "latest <date>" as current.
-  const roster = getDataFreshness()?.sources?.fda_novel_roster;
-  const current = year === years[0] ? roster : undefined;
-  const pending = (current?.missingItems || []).filter(
+  const missingHere = missingForYear(missingItems, year, years);
+  // The release names at most 12 missing items: its total counts when they are all of this year.
+  const missingCount = missingHere.length === missingItems.length ? roster?.missing || 0 : missingHere.length;
+  const newestMissing = missingHere.map((m) => m.date || '').sort().pop() || roster?.newestMissing;
+  const pending = missingHere.filter(
     (m) => !query.trim() || m.name.toLowerCase().includes(query.trim().toLowerCase())
   );
   // Older releases carry only the count, and only a STALE status says it matters.
-  const behind = current && (current.missingItems?.length || current.status === 'STALE') ? current : null;
+  const behind = roster && (missingHere.length || (year === years[0] && !missingItems.length && roster.status === 'STALE')) ? roster : null;
 
   const yearTabClass = (active: boolean) =>
     `flex-1 py-1.5 text-sm font-semibold rounded-lg transition-colors ${
@@ -55,7 +60,7 @@ const NovelList: React.FC<NovelListProps> = ({ query, onSelect }) => {
       {years.length > 1 && (
         <div className="flex bg-slate-100 rounded-xl p-1 mb-3">
           {years.map((y) => (
-            <button key={y} className={yearTabClass(y === year)} onClick={() => setYear(y)}>
+            <button key={y} className={yearTabClass(y === year)} onClick={() => setPicked(y)}>
               {y}
               <span className="ml-1.5 text-[11px] font-bold opacity-60">{getNovelApprovals(y).length}</span>
             </button>
@@ -78,8 +83,8 @@ const NovelList: React.FC<NovelListProps> = ({ query, onSelect }) => {
             {behind.unverified
               ? `Completeness not verified: ${behind.unverified}. `
               : ''}
-            {behind.missing
-              ? `${behind.missing} recent FDA approval${behind.missing === 1 ? ' is' : 's are'} not in this list yet${behind.newestMissing ? ` (newest ${formatPretty(behind.newestMissing)})` : ''}. `
+            {missingCount
+              ? `${missingCount} recent FDA approval${missingCount === 1 ? ' is' : 's are'} not in this list yet${newestMissing ? ` (newest ${formatPretty(newestMissing)})` : ''}. `
               : 'This list may be behind FDA\'s page. '}
             FDA decides which approvals count as novel; its own list is linked below.
           </span>
@@ -106,7 +111,7 @@ const NovelList: React.FC<NovelListProps> = ({ query, onSelect }) => {
             <Search className="text-slate-400 w-7 h-7" />
           </div>
           <p className="text-slate-500 text-sm">
-            No {year} novel approvals match “{query}”.
+            {all.length ? `No ${year} novel approvals match “${query}”.` : `FDA's ${year} list is not in the app yet.`}
           </p>
         </div>
       ) : (
@@ -161,16 +166,18 @@ const NovelList: React.FC<NovelListProps> = ({ query, onSelect }) => {
               </button>
             ))}
           </div>
-
-          <a
-            href={novelSourceUrl(year)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center text-xs font-semibold text-blue-600 active:text-blue-800 mt-4"
-          >
-            FDA Novel Drug Approvals for {year} <ExternalLink size={12} className="ml-1" />
-          </a>
         </>
+      )}
+
+      {year && (
+        <a
+          href={novelSourceUrl(year)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center text-xs font-semibold text-blue-600 active:text-blue-800 mt-4"
+        >
+          FDA Novel Drug Approvals for {year} <ExternalLink size={12} className="ml-1" />
+        </a>
       )}
     </div>
   );

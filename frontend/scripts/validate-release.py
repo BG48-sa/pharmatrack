@@ -51,6 +51,18 @@ GATES (each is recorded in the report; any FAIL exits 1)
      part of the gate: a label that is new or whose text changed must carry a
      fingerprint, and the number of labels without one never rises — "0 labels
      with parser drift" must mean every label was actually compared.
+  G9 whose label it is (scripts/smpc/eu_registration.py): no stored SmPC names
+     another EU authorisation in section 8, carries EMA's "no longer authorised"
+     stamp, or is older than the authorisation it is shown for — whatever its hash
+     and download date say. Labels whose number was never recorded cannot be
+     checked: they are counted; fewer checkable labels are a warning, and only a
+     collapse (less than half of the published release) fails. A single wrong label
+     has been withdrawn before the gates run (smpc/withdraw-wrong-labels.py), so a
+     failure here means many at once: our own fault, or a broken source.
+  G10 no scrambled text (scripts/smpc/scrambled.mjs): no EU or US label holds a
+     passage whose characters the PDF font did not map. Affected sections have been
+     withheld, with the reason, before the gates run (smpc/withhold-scrambled.py);
+     G5 and G7 name them and accept a few per release.
 
 OUTPUT
   A JSON report (--report) listing every gate with its numbers, so a failure
@@ -73,6 +85,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FRONTEND = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from agephrases import age_thresholds  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, 'smpc'))
+import eu_registration  # noqa: E402
+from scrambled import scrambled_sections  # noqa: E402
 
 SNAPSHOTS = ['ema-medicines.json', 'novel-approvals.json', 'pdufa.json', 'critical-medicines.json',
              'cgt-products.json', 'disease-entities.json', 'biomarkers.json', 'fda-cdx.json', 'announcements.json',
@@ -89,6 +104,7 @@ SIZE_BAND = {'ema-medicines.json': 0.15, 'announcements.json': 0.80,
 SIZE_BAND_DEFAULT = 0.35
 # Approval → label reconciliation queue (scripts/label-reconciliation.py): gate G8
 MAX_NEW_RETRACTIONS = 5   # verified labels withdrawn (with audit record) in one release; more = a bug, not housekeeping
+MAX_NEW_WITHHELD = 5      # labels with sections newly withheld as scrambled in the source (G10)
 QUEUE_STATUSES = {'AWAITING_USPI', 'AWAITING_EC_DECISION', 'AWAITING_SMPC', 'LABEL_AVAILABLE', 'LABEL_VERIFIED'}
 
 SMPC_REQUIRED = ['4.1', '4.2', '4.3', '4.4', '4.8']
@@ -111,6 +127,11 @@ def section_text(v):
     return str(v)
 
 
+def withheld(doc):
+    """Sections emptied because the source document is scrambled there (smpc/scrambled.mjs)."""
+    return {k for k, v in (doc.get('sections') or {}).items() if isinstance(v, dict) and v.get('missing') and v.get('withheld')}
+
+
 def label_profile(doc, required):
     secs = doc.get('sections') or {}
     have = {k for k in required if section_text(secs.get(k)).strip()}
@@ -127,9 +148,9 @@ def load_ledger(directory):
     """label-fingerprints.json of a candidate / published data folder ({} when absent)."""
     try:
         j = load(os.path.join(directory, 'label-fingerprints.json'))
-        return {'smpc': j.get('smpc') or {}, 'uspi': j.get('uspi') or {}}
+        return {'smpc': j.get('smpc') or {}, 'uspi': j.get('uspi') or {}, 'registration': j.get('registration') or {}}
     except Exception:  # noqa: BLE001
-        return {'smpc': {}, 'uspi': {}}
+        return {'smpc': {}, 'uspi': {}, 'registration': {}}
 
 
 def ledger_sha(corpus, doc, entry):
@@ -357,11 +378,18 @@ def main():
         authorised = {re.sub(r'-previously-.*$', '', (m.get('url') or '').split('/EPAR/')[-1].strip())
                       for m in ((ce or {}).get('authorised') or []) if '/EPAR/' in (m.get('url') or '')}
         retired = [f for f in vanished if authorised and f[:-5] not in authorised]
-        unexplained = [f for f in vanished if f not in retired]
+        # A label withdrawn because it belongs to another authorisation (G9): the
+        # extractor names it. Few at a time — more would be a bug.
+        rejected = {}
+        if corpus == 'smpc' and os.path.exists(os.path.join(cand, 'smpc-index.json')):
+            rejected = load(os.path.join(cand, 'smpc-index.json')).get('rejected') or {}
+        withdrawn = [f for f in vanished if f not in retired and rejected.get(f[:-5])][:MAX_NEW_RETRACTIONS]
+        unexplained = [f for f in vanished if f not in retired and f not in withdrawn]
         r.add('G5', f'{corpus} files vanished', len(unexplained) <= a.max_vanished,
               f'{len(pfiles)} → {len(cfiles)} files; vanished {len(unexplained)} (max {a.max_vanished}): {", ".join(unexplained[:8])}'
-              + (f'; retired with their medicine {len(retired)}: {", ".join(f[:-5] for f in retired[:12])}' if retired else ''))
-        regressions, shrunk, unreadable = [], [], []
+              + (f'; retired with their medicine {len(retired)}: {", ".join(f[:-5] for f in retired[:12])}' if retired else '')
+              + (f'; withdrawn as another authorisation\'s document {len(withdrawn)}: {", ".join(f[:-5] for f in withdrawn)}' if withdrawn else ''))
+        regressions, shrunk, unreadable, withheld_new = [], [], [], []
         match_c, match_p = {}, {}
         for f in sorted(pfiles & cfiles):
             try:
@@ -371,7 +399,13 @@ def main():
                 continue
             ph, pt = label_profile(pd_, required)
             ch, ct = label_profile(cd_, required)
-            lost = ph - ch
+            # A section withheld because the source is scrambled (G10) is named, not
+            # counted as lost — for a few labels per release; more would be a bug.
+            held = withheld(cd_) - withheld(pd_)
+            if held:
+                withheld_new.append(f'{f[:-5]} {"/".join(sorted(held))}')
+            lost = ph - ch - (held if len(withheld_new) <= MAX_NEW_WITHHELD else set())
+            pt -= sum(len(section_text((pd_.get('sections') or {}).get(k))) for k in held)
             if lost:
                 regressions.append(f'{f} lost {"/".join(sorted(lost))}')
             if pt >= 2000 and ct < 0.4 * pt:
@@ -380,7 +414,8 @@ def main():
                 match_p[pd_.get('match') or 'none'] = match_p.get(pd_.get('match') or 'none', 0) + 1
                 match_c[cd_.get('match') or 'none'] = match_c.get(cd_.get('match') or 'none', 0) + 1
         r.add('G5', f'{corpus} files readable', not unreadable, f'{len(unreadable)} unreadable: {", ".join(unreadable[:8])}')
-        r.add('G5', f'{corpus} required sections kept ({"/".join(required)})', len(regressions) <= a.max_label_regressions, f'{len(regressions)} regressions: {"; ".join(regressions[:8])}')
+        r.add('G5', f'{corpus} required sections kept ({"/".join(required)})', len(regressions) <= a.max_label_regressions and len(withheld_new) <= MAX_NEW_WITHHELD, f'{len(regressions)} regressions: {"; ".join(regressions[:8])}'
+              + (f'; withheld as scrambled in the source (limit {MAX_NEW_WITHHELD} labels) {len(withheld_new)}: {"; ".join(withheld_new[:8])}' if withheld_new else ''))
         r.add('G5', f'{corpus} no catastrophic text shrink (<40%)', not shrunk, f'{len(shrunk)}: {"; ".join(shrunk[:8])}')
         if corpus == 'uspi':
             paired_p = match_p.get('brand', 0) + match_p.get('substance', 0)
@@ -448,10 +483,10 @@ def main():
             # The one exception: an audited retraction (label-reconciliation.py
             # Queue.retract) — the document the verification rested on belongs to
             # another product. It must carry date, reason, set ID and hash of the
-            # withdrawn evidence, and only a few may arrive in one release.
+            # withdrawn evidence (EU: its URL and hash), and only a few may arrive in one release.
             def audited(e):
                 rt = e.get('retraction')
-                return isinstance(rt, dict) and all(rt.get(k) for k in ('date', 'reason', 'setId', 'sha256')) and ISO.match(str(rt.get('date')))
+                return isinstance(rt, dict) and all(rt.get(k) for k in ('date', 'reason', 'sha256', 'setId' if e.get('jurisdiction') != 'EMA' else 'url')) and ISO.match(str(rt.get('date')))
             retracted = {e['id'] for e in entries if e.get('status') != 'LABEL_VERIFIED' and audited(e)}
             pub_retracted = {e.get('id') for e in pq.get('entries') or [] if isinstance(e, dict) and e.get('retraction')}
             regressed = sorted(i for i in pub_verified if i in cand_status and cand_status[i] != 'LABEL_VERIFIED' and i not in retracted)
@@ -499,7 +534,7 @@ def main():
             if moved:
                 updated.append({'file': f, 'name': name, 'sections': moved, 'effective': [pd_.get('effective') or pd_.get('retrieved'), cd_.get('effective') or cd_.get('retrieved')]})
             if psha and csha:
-                if psha == csha and moved:
+                if psha == csha and set(moved) - withheld(cd_):
                     drift.append(f'{name} ({"/".join(moved)})')
                 elif psha != csha and not moved:
                     source_moved_text_same.append(name)
@@ -556,6 +591,56 @@ def main():
         if source_moved_text_same:
             print(f'[note] {corpus}: {len(source_moved_text_same)} source documents changed without any required section moving — check the extractor: {", ".join(source_moved_text_same[:8])}')
         changes['labels'][corpus] = {'added': added, 'removed': removed, 'updated': updated, 'sourceChangedTextSame': source_moved_text_same, 'parserDrift': drift, 'versionBackwards': backwards, 'relabelled': relabelled, 'fingerprints': fingerprints}
+
+    # ---- G9: whose label is it ---------------------------------------------------
+    if isinstance(cand_json.get('ema-medicines.json'), dict) and os.path.isdir(os.path.join(cand, 'smpc-data')):
+        def identities(ema, directory, ledger):
+            twice, by_state, wrong, by_num = eu_registration.reissued(ema), {}, [], {}
+            for m in ema.get('authorised') or []:
+                slug = re.sub(r'-previously-.*$', '', str(m.get('url') or '').split('/EPAR/')[-1].strip()).lower()
+                if not os.path.exists(os.path.join(directory, f'{slug}.json')):
+                    continue
+                state, why = eu_registration.judge_extract(m, directory, slug, ledger, twice)
+                by_state[state] = by_state.get(state, 0) + 1
+                by_num[m.get('num')] = m
+                if state in eu_registration.BAD:
+                    wrong.append(f'{m.get("n")}: {why}')
+            return by_state, wrong, by_num
+        ema_c, ema_p = cand_json['ema-medicines.json'], pub_json.get('ema-medicines.json')
+        states, wrong, by_num = identities(ema_c, os.path.join(cand, 'smpc-data'), cand_ledger)
+        r.add('G9', 'EU labels: none belongs to another authorisation', not wrong,
+              f'{states.get("match", 0)} of {sum(states.values())} labels name the medicine\'s own EU number in section 8, {states.get("unknown", 0)} could not be checked, {len(wrong)} wrong'
+              + (f': {"; ".join(wrong[:5])}' if wrong else ''))
+        serial = eu_registration.serial
+        swapped = [e.get('id') for e in (cand_json.get('pending-labels.json') or {}).get('entries') or []
+                   if e.get('jurisdiction') == 'EMA' and e.get('status') == 'LABEL_VERIFIED' and (e.get('label') or {}).get('euNumber')
+                   and (by_num.get(e.get('emaNumber')) or {}).get('eu') and serial(e['label']['euNumber']) != serial(by_num[e['emaNumber']]['eu'])]
+        r.add('G9', 'label queue: verified EU entries rest on their own authorisation', not swapped, f'{len(swapped)}: {", ".join(swapped[:8])}')
+        if isinstance(ema_p, dict) and os.path.isdir(os.path.join(pub, 'smpc')):
+            before = identities(ema_p, os.path.join(pub, 'smpc'), pub_ledger)[0]
+            known = lambda d: sum(1 for m in d.get('authorised') or [] if m.get('eu'))  # noqa: E731
+            # Falling coverage is worth a look, not worth a frozen app: labels whose
+            # section 8 cannot be read, names the register changed. A collapse is a bug.
+            m0, m1, k0, k1 = before.get('match', 0), states.get('match', 0), known(ema_p), known(ema_c)
+            if m1 < m0 - 20 or k1 < k0 - 20:
+                print(f'::warning::EU label identity: fewer labels can be checked than in the published release (section 8 matches {m0} → {m1}, known numbers {k0} → {k1})')
+            r.add('G9', 'EU registration numbers: coverage has not collapsed', m1 >= 0.5 * m0 and k1 >= 0.5 * k0,
+                  f'labels naming their own number {m0} → {m1}; labels not checkable {before.get("unknown", 0)} → {states.get("unknown", 0)}; medicines with a known number {known(ema_p)} → {known(ema_c)} of {len(ema_c.get("authorised") or [])}')
+
+    # ---- G10: no scrambled text ---------------------------------------------------
+    scrambled = []
+    for cdir in ('smpc-data', 'uspi-data'):
+        for f in sorted(os.listdir(os.path.join(cand, cdir))) if os.path.isdir(os.path.join(cand, cdir)) else []:
+            try:
+                names = scrambled_sections(load(os.path.join(cand, cdir, f)).get('sections')) if f.endswith('.json') else []
+            except Exception:  # noqa: BLE001
+                continue  # G5 already reports unreadable files
+            if names:
+                scrambled.append(f'{cdir}/{f[:-5]} {"/".join(names)}')
+    for m in (cand_json.get('ema-medicines.json') or {}).get('authorised') or []:
+        if scrambled_sections({'ind': m.get('ind')}):
+            scrambled.append(f'ema-medicines {m.get("n")}')
+    r.add('G10', 'no scrambled passage in any label text', not scrambled, f'{len(scrambled)}: {"; ".join(scrambled[:8])}')
 
     # EMA catalogue: which medicines came, went or moved between lists
     ce_, pe_ = cand_json.get('ema-medicines.json'), pub_json.get('ema-medicines.json')
