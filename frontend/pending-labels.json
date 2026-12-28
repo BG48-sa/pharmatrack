@@ -1,8 +1,8 @@
 {
  "generated": "2026-12-28",
- "checkedAt": "2026-12-28T17:35:03Z",
+ "checkedAt": "2026-12-28T19:38:13Z",
  "version": 1,
- "probe": false,
+ "probe": true,
  "windowDays": 180,
  "thresholds": {
   "usPendingDays": 45,
@@ -11,10 +11,10 @@
   "ecDecisionDays": 120
  },
  "summary": {
-  "total": 134,
-  "unresolved": 41,
+  "total": 135,
+  "unresolved": 42,
   "byStatus": {
-   "AWAITING_USPI": 18,
+   "AWAITING_USPI": 19,
    "AWAITING_EC_DECISION": 16,
    "AWAITING_SMPC": 7,
    "LABEL_AVAILABLE": 0,
@@ -23,11 +23,11 @@
   "alerts": 7,
   "transitions": [
    {
-    "id": "EMA:EMEA/H/C/007167",
-    "drug": "Aumseqa",
-    "from": "AWAITING_SMPC",
-    "to": "LABEL_VERIFIED",
-    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2093 in section 8), retrieved 2026-12-28"
+    "id": "FDA:zenddmya",
+    "drug": "Zenddmya",
+    "from": null,
+    "to": "AWAITING_USPI",
+    "note": "new"
    }
   ],
   "closed": [],
@@ -85,6 +85,31 @@
   }
  ],
  "entries": [
+  {
+   "id": "FDA:zenddmya",
+   "jurisdiction": "FDA",
+   "drug": "Zenddmya",
+   "inn": "anitocabtagene autoleucel",
+   "applicationNumber": "BLA125864",
+   "approvalDate": "2026-12-21",
+   "sources": [
+    "cber"
+   ],
+   "summary": "Relapsed or refractory multiple myeloma in adults after three or more prior lines of therapy including a proteasome inhibitor, an immunomodulatory agent and an anti-CD38 monoclonal antibody (accelerated approval).",
+   "sponsor": null,
+   "biosimilar": null,
+   "status": "AWAITING_USPI",
+   "firstSeen": "2026-12-28",
+   "statusSince": "2026-12-28",
+   "history": [
+    {
+     "date": "2026-12-28",
+     "status": "AWAITING_USPI",
+     "note": "entered the queue"
+    }
+   ],
+   "lastChecked": "2026-12-28"
+  },
   {
    "id": "FDA:lohypto",
    "jurisdiction": "FDA",
