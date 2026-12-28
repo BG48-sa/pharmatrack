@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-28",
   "items": [
     {
       "title": "FDA Approves Zenddmya (anitocabtagene autoleucel) CAR T-Cell Therapy for Relapsed or Refractory Multiple Myeloma",
@@ -10,6 +10,16 @@
         "anitocabtagene",
         "autoleucel",
         "zenddmya"
+      ]
+    },
+    {
+      "title": "FDA Approves Kladglo (meloxicam) for Adults with Moderate-to-Severe Acute Pain",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-kladglo-meloxicam-adults-moderate-severe-acute-pain-6973.html",
+      "date": "2026-12-22",
+      "source": "Drugs.com",
+      "names": [
+        "kladglo",
+        "meloxicam"
       ]
     },
     {
@@ -254,16 +264,6 @@
         "gomosdi",
         "simponi",
         "vici"
-      ]
-    },
-    {
-      "title": "FDA Approves Genentech’s Gazyva for Systemic Lupus Erythematosus, the Most Common Form of Lupus",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-genentech-s-gazyva-systemic-lupus-erythematosus-most-common-lupus-6952.html",
-      "date": "2026-12-04",
-      "source": "Drugs.com",
-      "names": [
-        "gazyva",
-        "obinutuzumab"
       ]
     }
   ]
