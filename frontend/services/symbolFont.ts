@@ -91,10 +91,22 @@ const IN_CONTEXT: Array<[RegExp, string]> = [
 
 const LOST = /[\uE000-\uF8FF\uFFFD\u0000-\u0008\u000B\u000E-\u001F]/;
 const LOST_ALL = new RegExp(LOST.source, 'g');
-// The raised exponent is lost in every label: "1.0 x 109/L" is printed "1.0 x 10⁹/L". Only
-// between a multiplication sign and "per volume", where 10⁹ is the only possible reading.
-const POWER = /(\d\s?[×x]\s?10)(3|6|9|12)(?=\s?\/\s?(?:[µμ]?[lL]|m[lL]|mm3)\b)/g;
-const RAISED: Record<string, string> = { 3: '³', 6: '⁶', 9: '⁹', 12: '¹²' };
+// The raised exponent is lost in every label: "1.0 x 109/L" (EU) and "1.0 x 10 9 /L" (US) are
+// printed "1.0 x 10⁹/L". It is put back only after a multiplication sign and where the next
+// words leave no other reading: "per volume", or a count of cells, vector genomes or viruses
+// ("3 × 106 CD34+ cells/kg" is 3 million, not 318).
+const TIMES = String.raw`(\d\)?\s?[×x]\s?10) ?`;
+const VOLUME = String.raw`\/\s?(?:(?:[µμ]?[lL]|m[lL]|mcL)a?|microliter|kg|mm ?3|mm³)\b|per L\b|[µμ]L\b`;
+const COUNTED = String.raw`(?:total |viable |purified |anti-)*(?:CD ?\d|CAR\b|T cells?\b|cells?\b|TNC\b|vg\b|gc\b|vp\b|vector genomes?\b|genome copies\b|viral particles\b|copies\/|PFU\b|plaque-forming|Inf\.U|IU\b|doses?\b|lymphocytes|platelets|neutrophils|microspheres)`;
+const POWERS: RegExp[] = [
+  new RegExp(`${TIMES}(1[0-5]|[3-9])(?=\\s?(?:${VOLUME}))`, 'g'),
+  new RegExp(`${TIMES}(1[0-5]|[3-9])(?=\\s?\\]?\\s?(?:${COUNTED}))`, 'g'),
+  /(\d\.\d+\s?×\s?10)(1[1-5])(?![\d.,])/g,   // "5.5 × 1014": table of total vector genomes, Zolgensma
+];
+// "0.4 × 106 to 1 × 10⁶ cells": the first number of a range or list, once the last is known
+const POWER_IN_RANGE = new RegExp(`${TIMES}(1[0-5]|[3-9])(?=\\s?(?:,|,? ?(?:and|or|to)\\b|[-–])\\s?[\\d.]+\\s?[×x]\\s?10[⁰¹²³⁴⁵⁶⁷⁸⁹])`, 'g');
+const RAISED = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const raise = (_: string, times: string, n: string) => times + [...n].map((d) => RAISED[Number(d)]).join('');
 
 /** The text as printed in the official document, as far as the lost signs can be known. */
 export const readableSymbols = (text: string): string => {
@@ -103,7 +115,8 @@ export const readableSymbols = (text: string): string => {
     for (const [re, sign] of IN_CONTEXT) t = t.replace(re, sign);
     t = t.replace(LOST_ALL, (c) => SIGNS[c] ?? UNREADABLE);
   }
-  return t.replace(POWER, (_, times: string, n: string) => times + RAISED[n]);
+  for (const re of POWERS) t = t.replace(re, raise);
+  return t.replace(POWER_IN_RANGE, raise).replace(POWER_IN_RANGE, raise);
 };
 
 /** readableSymbols() for every text of a loaded JSON document (changed in place). */

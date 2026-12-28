@@ -25,8 +25,8 @@ test('codes with two meanings: decided by the context, otherwise a visible mark'
   assert.equal(readableSymbols('new \uF0FE code'), `new ${UNREADABLE} code`);
 });
 
-test('ordinary text is untouched; numbers without "× … per litre" get no exponent', () => {
-  for (const t of ['109/L of something', 'a 5 x 10 cm patch', '2 x 106 cells', '≥ 5 % (N=109)\n\ttab']) assert.equal(readableSymbols(t), t);
+test('ordinary text is untouched; numbers without a clear unit get no exponent', () => {
+  for (const t of ['109/L of something', 'a 5 x 10 cm patch', '2 x 106 mg', '3 x 100 mg tablet', '2 × 106, then', 'x 10 6 weeks', '≥ 5 % (N=109)\n\ttab']) assert.equal(readableSymbols(t), t);
   assert.deepEqual(restoreSymbols({ a: ['\uF0B3 5'], n: 1, z: null }), { a: ['≥ 5'], n: 1, z: null });
 });
 
@@ -44,4 +44,18 @@ test('passages of real labels: every sign back, no digit changed', () => {
     assert.equal(readableSymbols(stored), shown);
     assert.equal(shown.normalize('NFKD').replace(/\D/g, ''), stored.replace(/\D/g, ''));
   }
+});
+
+test('powers of ten in cell and gene therapy doses, EU and US writing', () => {
+  for (const [stored, shown] of [
+    ['is 3 × 106 CD34+ cells/kg', 'is 3 × 10⁶ CD34+ cells/kg'],                 // Casgevy EU
+    ['is 3 × 10 6 CD34 + cells/kg', 'is 3 × 10⁶ CD34 + cells/kg'],              // Casgevy US
+    ['(3.0, 19.7) × 106 CD34+', '(3.0, 19.7) × 10⁶ CD34+'],
+    ['<0.5 × 10 9 /L or', '<0.5 × 10⁹ /L or'],                                  // Sprycel US
+    ['410 × 106 dose', '410 × 10⁶ dose'],                                       // Aucatzyl
+    ['1.10 × 1014    16.5', '1.10 × 10¹⁴    16.5'],                             // Zolgensma
+    ['6 × 1013 vg/kg of', '6 × 10¹³ vg/kg of'],                                 // Roctavian
+    ['0.4 × 106 – 2 × 106 cells/kg', '0.4 × 10⁶ – 2 × 10⁶ cells/kg'],           // Yescarta
+    ['0.5 × 106, 1 × 106, or 2 × 106 anti-CD19 CAR T cells', '0.5 × 10⁶, 1 × 10⁶, or 2 × 10⁶ anti-CD19 CAR T cells'],   // Tecartus
+  ]) assert.equal(readableSymbols(stored), shown);
 });
