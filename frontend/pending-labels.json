@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-29",
- "checkedAt": "2026-12-29T02:06:50Z",
+ "checkedAt": "2026-12-29T11:37:53Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -107,13 +107,14 @@
    "jurisdiction": "FDA",
    "drug": "Lohypto",
    "inn": "lorundrostat",
-   "applicationNumber": null,
+   "applicationNumber": "NDA221027",
    "approvalDate": "2026-12-18",
    "sources": [
+    "drugsfda",
     "novel"
    ],
    "summary": "To treat hypertension in combination with other antihypertensive drugs in adults who are not adequately controlled on other drugs",
-   "sponsor": null,
+   "sponsor": "Mineralys Therapeutics Inc",
    "biosimilar": null,
    "status": "AWAITING_USPI",
    "firstSeen": "2026-12-21",
