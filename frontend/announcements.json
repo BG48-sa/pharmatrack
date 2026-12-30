@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "items": [
     {
       "title": "CBER Statement on FDA Approval of Zenddmya for Relapsed or Refractory Multiple Myeloma",
@@ -12,8 +12,8 @@
       ]
     },
     {
-      "title": "FDA Approves Zenddmya (anitocabtagene autoleucel) CAR T-Cell Therapy for Relapsed or Refractory Multiple Myeloma",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-zenddmya-anitocabtagene-autoleucel-car-t-cell-therapy-relapsed-refractory-multiple-6969.html",
+      "title": "FDA Grants Accelerated Approval for Zenddmya (anitocabtagene autoleucel) CAR T-Cell Therapy for Relapsed or Refractory Multiple Myeloma",
+      "url": "https://www.drugs.com/newdrugs/fda-grants-accelerated-approval-zenddmya-anitocabtagene-autoleucel-car-t-cell-therapy-relapsed-6969.html",
       "date": "2026-12-22",
       "source": "Drugs.com",
       "names": [
@@ -46,6 +46,16 @@
       "names": [
         "lohypto",
         "lorundrostat"
+      ]
+    },
+    {
+      "title": "FDA Approves Yairpa (glycopyrrolate) Injection System for Use in the Treatment of Peptic Ulcer",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-yairpa-glycopyrrolate-peptic-ulcer-6971.html",
+      "date": "2026-12-21",
+      "source": "Drugs.com",
+      "names": [
+        "glycopyrrolate",
+        "yairpa"
       ]
     },
     {
@@ -254,18 +264,6 @@
         "aflibercept-cyyn",
         "eylea",
         "jyelei"
-      ]
-    },
-    {
-      "title": "FDA Approves Gomosdi (golimumab-akft), a Biosimilar to Simponi",
-      "url": "https://www.drugs.com/newdrugs/fda-approves-gomosdi-golimumab-akft-biosimilar-simponi-6954.html",
-      "date": "2026-12-04",
-      "source": "Drugs.com",
-      "names": [
-        "golimumab",
-        "golimumab-akft",
-        "gomosdi",
-        "simponi"
       ]
     }
   ]
