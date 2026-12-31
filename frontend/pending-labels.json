@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-31",
- "checkedAt": "2026-12-31T00:01:46Z",
+ "checkedAt": "2026-12-31T08:29:42Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -12,16 +12,66 @@
  },
  "summary": {
   "total": 135,
-  "unresolved": 42,
+  "unresolved": 35,
   "byStatus": {
    "AWAITING_USPI": 19,
    "AWAITING_EC_DECISION": 16,
-   "AWAITING_SMPC": 7,
+   "AWAITING_SMPC": 0,
    "LABEL_AVAILABLE": 0,
-   "LABEL_VERIFIED": 93
+   "LABEL_VERIFIED": 100
   },
-  "alerts": 7,
-  "transitions": [],
+  "alerts": 5,
+  "transitions": [
+   {
+    "id": "EMA:EMEA/H/C/006892",
+    "drug": "Kizfizo",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2083 in section 8), retrieved 2026-12-31"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006632",
+    "drug": "Foundayo",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2084 in section 8), retrieved 2026-12-31"
+   },
+   {
+    "id": "EMA:EMEA/H/C/007009",
+    "drug": "Neuzafy",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2082 in section 8), retrieved 2026-12-31"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006627",
+    "drug": "Yuviwel",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2080 in section 8), retrieved 2026-12-31"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006731",
+    "drug": "Lifyorli",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2070 in section 8), retrieved 2026-12-31"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006838",
+    "drug": "Riociguat Accord",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2059 in section 8), retrieved 2026-12-31"
+   },
+   {
+    "id": "EMA:EMEA/H/C/006388",
+    "drug": "Onswik",
+    "from": "AWAITING_SMPC",
+    "to": "LABEL_VERIFIED",
+    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2049 in section 8), retrieved 2026-12-31"
+   }
+  ],
   "closed": [],
   "retracted": []
  },
@@ -60,20 +110,6 @@
    "jurisdiction": "FDA",
    "status": "AWAITING_USPI",
    "message": "no US prescribing information at openFDA or DailyMed 216 days after approval"
-  },
-  {
-   "id": "EMA:EMEA/H/C/006838",
-   "drug": "Riociguat Accord",
-   "jurisdiction": "EMA",
-   "status": "AWAITING_SMPC",
-   "message": "no SmPC extract 104 days after the EU authorisation"
-  },
-  {
-   "id": "EMA:EMEA/H/C/006388",
-   "drug": "Onswik",
-   "jurisdiction": "EMA",
-   "status": "AWAITING_SMPC",
-   "message": "no SmPC extract 133 days after the EU authorisation"
   }
  ],
  "entries": [
@@ -3678,9 +3714,9 @@
    "opinionDate": "2026-10-15",
    "summary": "Kizfizo is indicated for the treatment of: • adult patients with newly‑diagnosed glioblastoma multiforme concomitantly with radiotherapy (RT) and subsequently as monotherapy treatment. • children from the age of one year, adolescents and adult patients with malignant glioma, such as glioblastoma multiforme or anaplastic astrocytoma, showing recurrence or progression after standard therapy. Kizfizo should be prescribed by physicians experienced in the treatment of brain tumours.",
    "holder": "ORPHELIA Pharma",
-   "status": "AWAITING_SMPC",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-12-22",
+   "statusSince": "2026-12-31",
    "history": [
     {
      "date": "2026-10-18",
@@ -3691,12 +3727,25 @@
      "date": "2026-12-22",
      "status": "AWAITING_SMPC",
      "note": "authorised 2026-12-17 (EU Union Register)"
+    },
+    {
+     "date": "2026-12-31",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2083 in section 8), retrieved 2026-12-31"
     }
    ],
    "lastChecked": "2026-12-31",
    "decisionDate": "2026-12-17",
    "decisionSource": "EU Union Register",
-   "note": "weekly label refresh could not download the product information last run"
+   "label": {
+    "url": "https://ec.europa.eu/health/documents/community-register/2026/20261217171465/anx_171465_en.pdf",
+    "retrieved": "2026-12-31",
+    "detected": "2026-12-31",
+    "sha256": "68c80b5e00bf3cbc5bc8e8e5d7210b701068725ff8d3119368662df8f87166d4",
+    "source": "European Commission decision annex of 2026-12-17 (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/006892",
+    "euNumber": "EU/1/26/2083"
+   }
   },
   {
    "id": "EMA:EMEA/H/C/006632",
@@ -3709,9 +3758,9 @@
    "opinionDate": "2026-10-15",
    "summary": "Treatment of obesity and type 2 diabetes mellitus in adults",
    "holder": "Eli Lilly Nederland B.V.",
-   "status": "AWAITING_SMPC",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-12-15",
+   "statusSince": "2026-12-31",
    "history": [
     {
      "date": "2026-10-18",
@@ -3722,12 +3771,25 @@
      "date": "2026-12-15",
      "status": "AWAITING_SMPC",
      "note": "authorised 2026-12-14 (EU Union Register)"
+    },
+    {
+     "date": "2026-12-31",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2084 in section 8), retrieved 2026-12-31"
     }
    ],
    "lastChecked": "2026-12-31",
    "decisionDate": "2026-12-14",
    "decisionSource": "EU Union Register",
-   "note": "weekly label refresh could not download the product information last run"
+   "label": {
+    "url": "https://ec.europa.eu/health/documents/community-register/2026/20261214171390/anx_171390_en.pdf",
+    "retrieved": "2026-12-31",
+    "detected": "2026-12-31",
+    "sha256": "49bb55889e5e2675f6ae3b3da33e4af6a0b65b7201ba31e09491367b229b330f",
+    "source": "European Commission decision annex of 2026-12-14 (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/006632",
+    "euNumber": "EU/1/26/2084"
+   }
   },
   {
    "id": "EMA:EMEA/H/C/007009",
@@ -3740,9 +3802,9 @@
    "opinionDate": "2026-10-15",
    "summary": "Neuzafy is indicated for the reduction in the duration of neutropenia and the incidence of febrile neutropenia in patients treated with established cytotoxic chemotherapy for malignancy (with the exception of chronic myeloid leukaemia and myelodysplastic syndromes) and for the reduction in the duration of neutropenia in patients undergoing myeloablative therapy followed by bone marrow transplantation considered to be at increased risk of prolonged severe neutropenia. The safety and efficacy of Neuzafy are similar in adults and children receiving cytotoxic chemotherapy. Neuzafy is indicated for the mobilisation of peripheral blood progenitor cells (PBPCs). In patients, children or adults, with severe congenital, cyclic, or idiopathic neutropenia with an absolute neutrophil count (ANC) of ≤ 0.5 x 109/L, and a history of severe or recurrent infections, long term administration of Neuzafy is indicated to increase neutrophil counts and to reduce the incidence and duration of infection‑related events. Neuzafy is indicated for the treatment of persistent neutropenia (ANC less than or equal to 1 x 109/L) in patients with advanced HIV infection, in order to reduce the risk of bacterial infections when other options to manage neutropenia are inappropriate. Neuzafy should be prescribed and given by physicians experienced in oncology and haematology.",
    "holder": "CuraTeQ Biologics (Malta) Limited",
-   "status": "AWAITING_SMPC",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-12-16",
+   "statusSince": "2026-12-31",
    "history": [
     {
      "date": "2026-10-18",
@@ -3753,12 +3815,25 @@
      "date": "2026-12-16",
      "status": "AWAITING_SMPC",
      "note": "authorised 2026-12-11 (EU Union Register)"
+    },
+    {
+     "date": "2026-12-31",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2082 in section 8), retrieved 2026-12-31"
     }
    ],
    "lastChecked": "2026-12-31",
    "decisionDate": "2026-12-11",
    "decisionSource": "EU Union Register",
-   "note": "weekly label refresh could not download the product information last run"
+   "label": {
+    "url": "https://ec.europa.eu/health/documents/community-register/2026/20261211171377/anx_171377_en.pdf",
+    "retrieved": "2026-12-31",
+    "detected": "2026-12-31",
+    "sha256": "62e05dac2917183c3d761cd684d66b8790f0ec7065398f09325cf8e3020a0e72",
+    "source": "European Commission decision annex of 2026-12-11 (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/007009",
+    "euNumber": "EU/1/26/2082"
+   }
   },
   {
    "id": "EMA:EMEA/H/C/006204",
@@ -4001,9 +4076,9 @@
    "opinionDate": "2026-10-15",
    "summary": "Yuviwel is indicated for the treatment of achondroplasia in children 2 years of age and older whose epiphyses are not closed. The diagnosis of achondroplasia should be confirmed by appropriate genetic testing. Yuviwel should be prescribed and treatment should be monitored by physicians experienced in the diagnosis and management of children with achondroplasia.",
    "holder": "Ascendis Pharma Growth Disorders A/S",
-   "status": "AWAITING_SMPC",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-12-18",
+   "statusSince": "2026-12-31",
    "history": [
     {
      "date": "2026-10-18",
@@ -4014,12 +4089,25 @@
      "date": "2026-12-18",
      "status": "AWAITING_SMPC",
      "note": "authorised 2026-12-09 (EU Union Register)"
+    },
+    {
+     "date": "2026-12-31",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2080 in section 8), retrieved 2026-12-31"
     }
    ],
    "lastChecked": "2026-12-31",
    "decisionDate": "2026-12-09",
    "decisionSource": "EU Union Register",
-   "note": "weekly label refresh could not download the product information last run"
+   "label": {
+    "url": "https://ec.europa.eu/health/documents/community-register/2026/20261209171537/anx_171537_en.pdf",
+    "retrieved": "2026-12-31",
+    "detected": "2026-12-31",
+    "sha256": "ffec53d7255bc48eef3427b3ea1b83a3d767a36dc0f6ae3cbea8a7129a9384dc",
+    "source": "European Commission decision annex of 2026-12-09 (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/006627",
+    "euNumber": "EU/1/26/2080"
+   }
   },
   {
    "id": "EMA:EMEA/H/C/006940",
@@ -4080,9 +4168,9 @@
    "opinionDate": "2026-09-17",
    "summary": "Treatment of adult patients with platinum-resistant epithelial ovarian, fallopian tube, or primary peritoneal cancer",
    "holder": "Corcept Therapeutics Netherlands B.V.",
-   "status": "AWAITING_SMPC",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-12-10",
+   "statusSince": "2026-12-31",
    "history": [
     {
      "date": "2026-10-18",
@@ -4093,12 +4181,25 @@
      "date": "2026-12-10",
      "status": "AWAITING_SMPC",
      "note": "authorised 2026-12-03 (EU Union Register)"
+    },
+    {
+     "date": "2026-12-31",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2070 in section 8), retrieved 2026-12-31"
     }
    ],
    "lastChecked": "2026-12-31",
    "decisionDate": "2026-12-03",
    "decisionSource": "EU Union Register",
-   "note": "weekly label refresh could not download the product information last run"
+   "label": {
+    "url": "https://ec.europa.eu/health/documents/community-register/2026/20261203171236/anx_171236_en.pdf",
+    "retrieved": "2026-12-31",
+    "detected": "2026-12-31",
+    "sha256": "72508338fa6efdbacb096539c8de4a9ee4c14f35528bb38083c4050da13c4a58",
+    "source": "European Commission decision annex of 2026-12-03 (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/006731",
+    "euNumber": "EU/1/26/2070"
+   }
   },
   {
    "id": "EMA:EMEA/H/C/007122",
@@ -5150,20 +5251,32 @@
    "decisionDate": "2026-09-18",
    "holder": "Accord Healthcare S.L.U.",
    "decisionSource": "EU Union Register",
-   "status": "AWAITING_SMPC",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-10-18",
+   "statusSince": "2026-12-31",
    "history": [
     {
      "date": "2026-10-18",
      "status": "AWAITING_SMPC",
      "note": "entered the queue"
+    },
+    {
+     "date": "2026-12-31",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2059 in section 8), retrieved 2026-12-31"
     }
    ],
    "lastChecked": "2026-12-31",
    "summary": "Treatment of Chronic thromboembolic pulmonary hypertension (CTEPH) in adults and treatment of Pulmonary arterial hypertension (PAH) in adults and children from 6 years of age.",
-   "note": "weekly label refresh could not download the product information last run",
-   "alert": "no SmPC extract 104 days after the EU authorisation"
+   "label": {
+    "url": "https://ec.europa.eu/health/documents/community-register/2026/20260918170707/anx_170707_en.pdf",
+    "retrieved": "2026-12-31",
+    "detected": "2026-12-31",
+    "sha256": "5f1decb22da215277cab524d75614e58734232f2a9de8cb34104321484d22e6c",
+    "source": "European Commission decision annex of 2026-09-18 (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/006838",
+    "euNumber": "EU/1/26/2059"
+   }
   },
   {
    "id": "EMA:EMEA/H/C/006339",
@@ -5382,20 +5495,32 @@
    "decisionDate": "2026-08-20",
    "holder": "Eli Lilly Nederland B.V.",
    "decisionSource": "EU Union Register",
-   "status": "AWAITING_SMPC",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-10-18",
-   "statusSince": "2026-10-18",
+   "statusSince": "2026-12-31",
    "history": [
     {
      "date": "2026-10-18",
      "status": "AWAITING_SMPC",
      "note": "entered the queue"
+    },
+    {
+     "date": "2026-12-31",
+     "status": "LABEL_VERIFIED",
+     "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2049 in section 8), retrieved 2026-12-31"
     }
    ],
    "lastChecked": "2026-12-31",
    "summary": "Treatment of type 2 diabetes mellitus",
-   "note": "weekly label refresh could not download the product information last run",
-   "alert": "no SmPC extract 133 days after the EU authorisation"
+   "label": {
+    "url": "https://ec.europa.eu/health/documents/community-register/2026/20260820171014/anx_171014_en.pdf",
+    "retrieved": "2026-12-31",
+    "detected": "2026-12-31",
+    "sha256": "53f7d9fd8e1e284e3cfe9ba6e6193ffeef44eaa8c032263d55a39b336cdd0fda",
+    "source": "European Commission decision annex of 2026-08-20 (Annex I, SmPC)",
+    "emaNumber": "EMEA/H/C/006388",
+    "euNumber": "EU/1/26/2049"
+   }
   },
   {
    "id": "EMA:EMEA/H/C/006085",
