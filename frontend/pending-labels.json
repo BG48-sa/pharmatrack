@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-31",
- "checkedAt": "2026-12-31T08:29:42Z",
+ "checkedAt": "2026-12-31T11:33:27Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -21,57 +21,7 @@
    "LABEL_VERIFIED": 100
   },
   "alerts": 5,
-  "transitions": [
-   {
-    "id": "EMA:EMEA/H/C/006892",
-    "drug": "Kizfizo",
-    "from": "AWAITING_SMPC",
-    "to": "LABEL_VERIFIED",
-    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2083 in section 8), retrieved 2026-12-31"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006632",
-    "drug": "Foundayo",
-    "from": "AWAITING_SMPC",
-    "to": "LABEL_VERIFIED",
-    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2084 in section 8), retrieved 2026-12-31"
-   },
-   {
-    "id": "EMA:EMEA/H/C/007009",
-    "drug": "Neuzafy",
-    "from": "AWAITING_SMPC",
-    "to": "LABEL_VERIFIED",
-    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2082 in section 8), retrieved 2026-12-31"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006627",
-    "drug": "Yuviwel",
-    "from": "AWAITING_SMPC",
-    "to": "LABEL_VERIFIED",
-    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2080 in section 8), retrieved 2026-12-31"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006731",
-    "drug": "Lifyorli",
-    "from": "AWAITING_SMPC",
-    "to": "LABEL_VERIFIED",
-    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2070 in section 8), retrieved 2026-12-31"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006838",
-    "drug": "Riociguat Accord",
-    "from": "AWAITING_SMPC",
-    "to": "LABEL_VERIFIED",
-    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2059 in section 8), retrieved 2026-12-31"
-   },
-   {
-    "id": "EMA:EMEA/H/C/006388",
-    "drug": "Onswik",
-    "from": "AWAITING_SMPC",
-    "to": "LABEL_VERIFIED",
-    "note": "SmPC extract verified (4.1 + 4.2, EU/1/26/2049 in section 8), retrieved 2026-12-31"
-   }
-  ],
+  "transitions": [],
   "closed": [],
   "retracted": []
  },
@@ -2463,29 +2413,28 @@
    ],
    "lastChecked": "2026-12-31",
    "checks": {
-    "applicationMatch": null,
+    "applicationMatch": true,
     "nameMatch": true,
     "nameBasis": "brand",
     "indicationsPresent": true,
-    "prescription": null,
-    "harmonised": false
+    "prescription": true,
+    "harmonised": true
    },
    "label": {
     "setId": "5023a17b-e96a-67d4-e063-6394a90a14a7",
-    "splId": "b7cd7ed2-1181-4e4c-91be-4300e12ef62a",
-    "effective": "2026-11-05",
-    "version": "4",
+    "splId": "10180672-035a-4c6e-8373-d08cf759cbc8",
+    "effective": "2026-12-29",
+    "version": "5",
     "detected": "2026-10-18",
     "retrieved": "2026-10-18",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5023a17b-e96a-67d4-e063-6394a90a14a7",
     "source": "openFDA drug label (US Prescribing Information)",
-    "usBrand": null,
-    "usGeneric": null,
-    "applicationNumber": null,
-    "harmonised": false,
+    "usBrand": "LISRAYA",
+    "usGeneric": "BREPOCITINIB",
+    "applicationNumber": "NDA220106",
+    "harmonised": true,
     "sha256": "96d223ec6dd151dd9daf2bed2900dbc1e3c727db579696c618ebe2f263ad5ff2",
-    "indications": "1 INDICATIONS AND USAGE LISRAYA is indicated for the treatment of dermatomyositis in adult patients. LISRAYA is a Janus kinase (JAK) and tyrosine kinase 2 (TYK2) inhibitor indicated for the treatment of dermatomyositis in adult patients. ( 1 ) Limitations of Use LISRAYA is not recommended for use in combination with other JAK inhibitors, other TYK2 inhibitors, or biologic DMARDs. Limitations of Use LISRAYA is not recommended for use in combination with other JAK inhibitors, other TYK2 inhibitors, or biologic DMARDs.",
-    "note": "label found in the SPL product data; openFDA has not yet linked it to the application number"
+    "indications": "1 INDICATIONS AND USAGE LISRAYA is indicated for the treatment of dermatomyositis in adult patients. LISRAYA is a Janus kinase (JAK) and tyrosine kinase 2 (TYK2) inhibitor indicated for the treatment of dermatomyositis in adult patients. ( 1 ) Limitations of Use LISRAYA is not recommended for use in combination with other JAK inhibitors, other TYK2 inhibitors, or biologic DMARDs. Limitations of Use LISRAYA is not recommended for use in combination with other JAK inhibitors, other TYK2 inhibitors, or biologic DMARDs."
    }
   },
   {

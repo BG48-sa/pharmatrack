@@ -1,15 +1,15 @@
 {
- "checkedAt": "2026-12-31T08:29:42Z",
+ "checkedAt": "2026-12-31T11:33:28Z",
  "status": "STALE",
  "probed": true,
  "currentThrough": {
   "euCatalogue": "2026-12-31",
   "euLabels": "2026-12-31",
-  "usApprovals": "2026-12-28",
+  "usApprovals": "2026-12-29",
   "usApprovalsAnnounced": "2026-12-22",
   "usApprovalsNewest": "2026-12-18",
   "usLabels": "2026-12-31",
-  "pipelineRun": "2026-12-31T08:29:42Z"
+  "pipelineRun": "2026-12-31T11:33:28Z"
  },
  "sources": {
   "ema_medicines_report": {
@@ -21,8 +21,8 @@
    "sha256": "6382f7c009f73499fb81a13467585b246351ea1481058769bcc86e7b5e250a1a",
    "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
    "sourceUpdatedAt": "2026-12-31",
-   "sourceAgeDays": 0.35,
-   "fetchedAt": "2026-12-31T08:27:40+00:00",
+   "sourceAgeDays": 0.48,
+   "fetchedAt": "2026-12-31T11:31:27+00:00",
    "fetchedAgeDays": 0.0,
    "missing": null,
    "unverified": null,
@@ -42,7 +42,7 @@
    "count": 49,
    "sha256": "1f5ac50b82ee531abcc032ebc97815e2d5ee51ba696e1d94c2b74f2ad4c685f3",
    "sourceUpdatedAt": null,
-   "fetchedAt": "2026-12-31T08:27:41+00:00",
+   "fetchedAt": "2026-12-31T11:31:28+00:00",
    "fetchedAgeDays": 0.0,
    "notes": []
   },
@@ -52,7 +52,7 @@
    "status": "OK",
    "count": 32,
    "sourceUpdatedAt": "2026-12-31",
-   "sourceAgeDays": 0.35,
+   "sourceAgeDays": 0.48,
    "notes": []
   },
   "ema_epar_documents": {
@@ -77,7 +77,7 @@
     }
    },
    "sourceUpdatedAt": "2026-12-31T05:51:37Z",
-   "sourceAgeDays": 0.11,
+   "sourceAgeDays": 0.24,
    "fetchedAt": "2026-12-31",
    "probe": {
     "value": "2026-12-31T04:45:51Z",
@@ -91,17 +91,17 @@
    "name": "openFDA Drugs@FDA (US approvals)",
    "cadence": "openFDA: weekly dataset refresh",
    "status": "OK",
-   "count": 3473,
+   "count": 3474,
    "approvals": 103,
    "newestOriginalApproval": "2026-12-18",
-   "sha256": "ecebb69a2140309a83fe97d0ebe3e6c5b73dc14915ae163a200319c2a9640ab6",
+   "sha256": "40ebe885b37067b3c880d1f59f771bcf1e283552577bd718136c85386c57cb5a",
    "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251231+TO+20270107]",
-   "sourceUpdatedAt": "2026-12-28",
-   "sourceAgeDays": 3.35,
-   "fetchedAt": "2026-12-31T08:28:18+00:00",
+   "sourceUpdatedAt": "2026-12-29",
+   "sourceAgeDays": 2.48,
+   "fetchedAt": "2026-12-31T11:32:03+00:00",
    "fetchedAgeDays": 0.0,
    "probe": {
-    "value": "2026-12-28",
+    "value": "2026-12-29",
     "kind": "meta.last_updated"
    },
    "lag": {
@@ -121,9 +121,9 @@
    "url": "https://api.fda.gov/drug/label.json",
    "sourceUpdatedAt": "2026-12-31",
    "fetchedAt": "2026-12-31",
-   "sourceAgeDays": 0.35,
+   "sourceAgeDays": 0.48,
    "probe": {
-    "value": "2026-12-29",
+    "value": "2026-12-31",
     "kind": "meta.last_updated"
    },
    "notes": []
@@ -135,7 +135,7 @@
    "count": 107,
    "fetchedAt": null,
    "sourceUpdatedAt": "2026-12-18",
-   "sourceAgeDays": 13.35,
+   "sourceAgeDays": 13.48,
    "missing": null,
    "unverified": null,
    "manualCheck": {
@@ -152,11 +152,11 @@
    "status": "OK",
    "count": 25,
    "fetchedAt": "2026-12-31",
-   "fetchedAgeDays": 0.35,
-   "fdaItems": 8,
-   "thirdPartyItems": 17,
+   "fetchedAgeDays": 0.48,
+   "fdaItems": 2,
+   "thirdPartyItems": 23,
    "sourceUpdatedAt": "2026-12-22",
-   "sourceAgeDays": 9.35,
+   "sourceAgeDays": 9.48,
    "notes": []
   },
   "fda_cber_cgt": {
@@ -173,7 +173,7 @@
     "count": 56
    },
    "sourceUpdatedAt": "2026-12-21",
-   "sourceAgeDays": 10.35,
+   "sourceAgeDays": 10.48,
    "notes": []
   },
   "fda_cdx_list": {
@@ -183,7 +183,7 @@
    "count": 237,
    "fetchedAt": "2026-12-28",
    "sourceUpdatedAt": "2026-12-16",
-   "sourceAgeDays": 15.35,
+   "sourceAgeDays": 15.48,
    "manualCheck": {
     "checked": "2026-12-28",
     "pageDate": "2026-12-16",
@@ -205,7 +205,7 @@
    "version": "2.1 (revision 1)",
    "url": "EMA/4040/2026",
    "sourceUpdatedAt": "2026-01-19",
-   "sourceAgeDays": 346.35,
+   "sourceAgeDays": 346.48,
    "notes": []
   },
   "biomarkers_table": {
@@ -214,7 +214,7 @@
    "status": "OK",
    "count": 26,
    "sourceUpdatedAt": "2026-07-13",
-   "sourceAgeDays": 171.35,
+   "sourceAgeDays": 171.48,
    "notes": []
   },
   "pdufa_watchlist": {
@@ -230,5 +230,5 @@
    "notes": []
   }
  },
- "previousCheckedAt": "2026-12-31T00:01:47Z"
+ "previousCheckedAt": "2026-12-31T08:29:42Z"
 }
