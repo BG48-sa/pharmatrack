@@ -1,0 +1,234 @@
+{
+ "checkedAt": "2026-12-31T08:29:42Z",
+ "status": "STALE",
+ "probed": true,
+ "currentThrough": {
+  "euCatalogue": "2026-12-31",
+  "euLabels": "2026-12-31",
+  "usApprovals": "2026-12-28",
+  "usApprovalsAnnounced": "2026-12-22",
+  "usApprovalsNewest": "2026-12-18",
+  "usLabels": "2026-12-31",
+  "pipelineRun": "2026-12-31T08:29:42Z"
+ },
+ "sources": {
+  "ema_medicines_report": {
+   "name": "EMA medicines report (EU catalogue)",
+   "cadence": "about weekly",
+   "status": "OK",
+   "count": 1583,
+   "pending": 17,
+   "sha256": "6382f7c009f73499fb81a13467585b246351ea1481058769bcc86e7b5e250a1a",
+   "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
+   "sourceUpdatedAt": "2026-12-31",
+   "sourceAgeDays": 0.35,
+   "fetchedAt": "2026-12-31T08:27:40+00:00",
+   "fetchedAgeDays": 0.0,
+   "missing": null,
+   "unverified": null,
+   "coverageChecked": 2376,
+   "probe": {
+    "value": "2026-12-31T05:00:08Z",
+    "kind": "Last-Modified"
+   },
+   "notes": [
+    "coverage: all 2376 products of EMA's table are in the app"
+   ]
+  },
+  "eu_union_register": {
+   "name": "EU Union Register (Commission decisions)",
+   "cadence": "daily download, no own watermark",
+   "status": "OK",
+   "count": 49,
+   "sha256": "1f5ac50b82ee531abcc032ebc97815e2d5ee51ba696e1d94c2b74f2ad4c685f3",
+   "sourceUpdatedAt": null,
+   "fetchedAt": "2026-12-31T08:27:41+00:00",
+   "fetchedAgeDays": 0.0,
+   "notes": []
+  },
+  "ema_extensions": {
+   "name": "EMA post-authorisation list (new uses)",
+   "cadence": "daily",
+   "status": "OK",
+   "count": 32,
+   "sourceUpdatedAt": "2026-12-31",
+   "sourceAgeDays": 0.35,
+   "notes": []
+  },
+  "ema_epar_documents": {
+   "name": "EMA EPAR document list (EU labels)",
+   "cadence": "EMA 06:00/18:00 Amsterdam; read weekly (Mondays)",
+   "status": "STALE",
+   "count": 1583,
+   "url": "https://www.ema.europa.eu/en/documents/report/documents-output-epar_documents_json-report_en.json",
+   "incomplete": {
+    "reason": "EMA kept blocking direct checks, cross-check suspended",
+    "unchecked": 97,
+    "changed": 0,
+    "sample": 0,
+    "sampleSize": 0,
+    "carry": 96,
+    "unlisted": 1,
+    "nolist": 0,
+    "repeat": 97,
+    "codes": {
+     "429": 6,
+     "suspended": 91
+    }
+   },
+   "sourceUpdatedAt": "2026-12-31T05:51:37Z",
+   "sourceAgeDays": 0.11,
+   "fetchedAt": "2026-12-31",
+   "probe": {
+    "value": "2026-12-31T04:45:51Z",
+    "kind": "Last-Modified"
+   },
+   "notes": [
+    "last label run incomplete: EMA kept blocking direct checks, cross-check suspended, 97 unchecked — run cut short (EMA kept blocking direct checks, cross-check suspended); 97 label(s) unchecked two runs in a row"
+   ]
+  },
+  "openfda_drugsfda": {
+   "name": "openFDA Drugs@FDA (US approvals)",
+   "cadence": "openFDA: weekly dataset refresh",
+   "status": "OK",
+   "count": 3473,
+   "approvals": 103,
+   "newestOriginalApproval": "2026-12-18",
+   "sha256": "ecebb69a2140309a83fe97d0ebe3e6c5b73dc14915ae163a200319c2a9640ab6",
+   "url": "https://api.fda.gov/drug/drugsfda.json?search=submissions.submission_status_date:[20251231+TO+20270107]",
+   "sourceUpdatedAt": "2026-12-28",
+   "sourceAgeDays": 3.35,
+   "fetchedAt": "2026-12-31T08:28:18+00:00",
+   "fetchedAgeDays": 0.0,
+   "probe": {
+    "value": "2026-12-28",
+    "kind": "meta.last_updated"
+   },
+   "lag": {
+    "behindDays": 4,
+    "reference": "2026-12-22",
+    "referenceSource": "CDER novel roster / FDA press releases"
+   },
+   "notes": [
+    "openFDA lagging: FDA announced approvals through 2026-12-22, Drugs@FDA newest original approval 2026-12-18 (4 d) — served by the Recent-Approvals overlay"
+   ]
+  },
+  "openfda_drug_label": {
+   "name": "openFDA drug label (US labels)",
+   "cadence": "openFDA: weekly; read weekly (Mondays)",
+   "status": "OK",
+   "count": 1274,
+   "url": "https://api.fda.gov/drug/label.json",
+   "sourceUpdatedAt": "2026-12-31",
+   "fetchedAt": "2026-12-31",
+   "sourceAgeDays": 0.35,
+   "probe": {
+    "value": "2026-12-29",
+    "kind": "meta.last_updated"
+   },
+   "notes": []
+  },
+  "fda_novel_roster": {
+   "name": "FDA CDER novel drug approvals (roster)",
+   "cadence": "FDA: within days of each approval; manual xlsx export",
+   "status": "OK",
+   "count": 107,
+   "fetchedAt": null,
+   "sourceUpdatedAt": "2026-12-18",
+   "sourceAgeDays": 13.35,
+   "missing": null,
+   "unverified": null,
+   "manualCheck": {
+    "checked": "2026-12-28",
+    "pageDate": "2026-12-21",
+    "year": "2026",
+    "count": 61
+   },
+   "notes": []
+  },
+  "fda_announcements": {
+   "name": "FDA press releases (announcements feed)",
+   "cadence": "daily",
+   "status": "OK",
+   "count": 25,
+   "fetchedAt": "2026-12-31",
+   "fetchedAgeDays": 0.35,
+   "fdaItems": 8,
+   "thirdPartyItems": 17,
+   "sourceUpdatedAt": "2026-12-22",
+   "sourceAgeDays": 9.35,
+   "notes": []
+  },
+  "fda_cber_cgt": {
+   "name": "FDA CBER cell & gene therapy list",
+   "cadence": "FDA: every few weeks; manual snapshot",
+   "status": "OK",
+   "count": 56,
+   "fetchedAt": null,
+   "missing": null,
+   "unverified": null,
+   "manualCheck": {
+    "checked": "2026-12-28",
+    "pageDate": "2026-12-22",
+    "count": 56
+   },
+   "sourceUpdatedAt": "2026-12-21",
+   "sourceAgeDays": 10.35,
+   "notes": []
+  },
+  "fda_cdx_list": {
+   "name": "FDA companion diagnostics list",
+   "cadence": "FDA: every few months",
+   "status": "OK",
+   "count": 237,
+   "fetchedAt": "2026-12-28",
+   "sourceUpdatedAt": "2026-12-16",
+   "sourceAgeDays": 15.35,
+   "manualCheck": {
+    "checked": "2026-12-28",
+    "pageDate": "2026-12-16",
+    "count": 237
+   },
+   "probe": {
+    "kind": "openFDA device/pma companion-diagnostic decisions after list date",
+    "count": 0,
+    "lastUpdated": null
+   },
+   "missing": null,
+   "notes": []
+  },
+  "eu_critical_medicines": {
+   "name": "EU Union list of critical medicines (curated snapshot)",
+   "cadence": "EMA/EC: about yearly (December)",
+   "status": "OK",
+   "count": 301,
+   "version": "2.1 (revision 1)",
+   "url": "EMA/4040/2026",
+   "sourceUpdatedAt": "2026-01-19",
+   "sourceAgeDays": 346.35,
+   "notes": []
+  },
+  "biomarkers_table": {
+   "name": "Biomarker / companion-test table (curated snapshot)",
+   "cadence": "manual; review quarterly",
+   "status": "OK",
+   "count": 26,
+   "sourceUpdatedAt": "2026-07-13",
+   "sourceAgeDays": 171.35,
+   "notes": []
+  },
+  "pdufa_watchlist": {
+   "name": "PDUFA watchlist (curated, unofficial)",
+   "cadence": "manual; sponsor/analyst-disclosed target dates",
+   "status": "OK",
+   "count": 38,
+   "upcoming": 13,
+   "nextDate": "2027-01-06",
+   "lastDate": "2027-06-14",
+   "fetchedAt": null,
+   "sourceUpdatedAt": null,
+   "notes": []
+  }
+ },
+ "previousCheckedAt": "2026-12-31T00:01:47Z"
+}
