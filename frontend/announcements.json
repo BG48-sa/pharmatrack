@@ -1,16 +1,6 @@
 {
-  "generated": "2026-12-31",
+  "generated": "2027-01-01",
   "items": [
-    {
-      "title": "CBER Statement on FDA Approval of Zenddmya for Relapsed or Refractory Multiple Myeloma",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQWklCOTNxdVc2S0pzcW1qVGRPY2hVLWI3cGFMblZEenBtbmxBdUtHZU5pcVZpUy15XzkxRVFoVUFEcnRsbnRwMnE0UDEzU3NVRU1uanBEbDFzV3ZscGpfaXZkYTBLVlhZYU45VzFwbGNfdHgxWFdqQnp5ZkdhSDRENUV3Nk94b0hEemhKMDBMZl9ZZlBNVTNxZUdoTS11YTJMbEYySTMyMndWRVkzdUFnSVNpTWVWa204NlVSMk5XZTdDUlNqQlRlUjZOTVFvbFVzekpHZXR2dnE?oc=5",
-      "date": "2026-12-22",
-      "source": "FDA",
-      "names": [
-        "anitocabtagene",
-        "zenddmya"
-      ]
-    },
     {
       "title": "FDA Grants Accelerated Approval for Zenddmya (anitocabtagene autoleucel) CAR T-Cell Therapy for Relapsed or Refractory Multiple Myeloma",
       "url": "https://www.drugs.com/newdrugs/fda-grants-accelerated-approval-zenddmya-anitocabtagene-autoleucel-car-t-cell-therapy-relapsed-6969.html",
@@ -30,13 +20,6 @@
         "kladglo",
         "meloxicam"
       ]
-    },
-    {
-      "title": "FDA Approves Generic Nasal Spray for Treatment-Resistant Depression,",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPaXJNOGpDSUJzWEpDczFJVEZBX09ZTF9EbUdmdDZEYjBvR1VyOTFBR2RDQ1dJVmJwNFpMTU5LUE4tWnVRV1NlRzgyMTRuWlpMS0E4eUFjM0REV0FRX1c4NGxlM1RqV1ZhQW1CX095T2pmU1lFZVRVTzFiWW5FUWpVSEliRGJ4QnlGMDQybDFWLWgycjBHS2xwUDVCdzlEOHlWTWFLRWdNSmFLNVhKZndjYWw3a1FrcHpuUUwzOFVNZ2E0SlQzam1qY0x1dkFKSkdIOWdud25mT2c0WXdaN2l5MEJn?oc=5",
-      "date": "2026-12-21",
-      "source": "FDA",
-      "names": []
     },
     {
       "title": "FDA Approves Lohypto (lorundrostat) for Adults with Hypertension Not Adequately Controlled on Other Antihypertensive Medications",
@@ -69,19 +52,6 @@
       ]
     },
     {
-      "title": "FDA Approves New Fixed-Dose Combination Therapy for Weight Reduction and Long-Term Maintenance",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNRkFiSXBnczRwckJaZXF0TnRDQzE1WHlLV3Y1TXhoNEdjQ002WFJ2aTQ0OU9DMjZNRXRpV1YzMFA2X1lBeU1hTHFlZDA0UXE3TTV4OTlLam9EZXZVYmljeTVvdXdrQnVIN2cwZzQ3Tk1zdFI1dzFpNk42Rl9TQjNSZ2RsRTRvdDNiME8tMFF0RU1ZTVlSdHhGb2lENE5XNjNhNURvOUttOWIxRGd5MUtLVGJCMTljMjlXZVgwWl9xRjJTOFlmUWRjOUZCZDVCSFBYd25xZ0t4SQ?oc=5",
-      "date": "2026-12-17",
-      "source": "FDA",
-      "names": [
-        "cagrilintide",
-        "glemway",
-        "semaglutide"
-      ],
-      "nameLabel": "Glemway (semaglutide and cagrilintide)",
-      "namesFrom": "FDA page"
-    },
-    {
       "title": "FDA Approves Glemway (semaglutide and cagrilintide) Dual GLP-1 and Amylin Peptide Combination Treatment for Weight Loss",
       "url": "https://www.drugs.com/newdrugs/fda-approves-glemway-semaglutide-cagrilintide-dual-glp-1-amylin-peptide-combination-weight-loss-6966.html",
       "date": "2026-12-17",
@@ -101,19 +71,6 @@
         "erzofri",
         "paliperidone"
       ]
-    },
-    {
-      "title": "FDA Approves First Treatment for Severe Sjögren’s Disease, a Chronic Autoimmune Condition",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOekFfRlItOWhKTzFCRkNwbWVCTklsUkhTRnl2aFkwNW1aa3dWbkFISm1JZzZycFBHQkVBR3BlOGtjdUR0S0NKOGExYkRjdEFtNDBiUXU5N3NRTkg2ZG9mOFkxbEJMdkdnM05SeDhYZ0xTNUVEeFBYLUpZV2pGbjBHVHFLUG9hcGY5bWpyeTdGclh1bldOX21IQW82T0JYVFFmdjJHc3d4MDBkRk11bXlfaGlfYk1zdzZmTzQwY3hRc1FsWGlXdUx1UUVYRkNiQQ?oc=5",
-      "date": "2026-12-15",
-      "source": "FDA",
-      "names": [
-        "ianalumab",
-        "ianalumab-bdux",
-        "khondaya"
-      ],
-      "namesFrom": "Drugs.com",
-      "nameLabel": "Khondaya (ianalumab-bdux)"
     },
     {
       "title": "FDA Approves Khondaya (ianalumab-bdux) for the Treatment of Sjögren's Disease",
@@ -159,30 +116,6 @@
       ]
     },
     {
-      "title": "FDA Approves New Oral GLP-1 Treatment for Type 2 Diabetes Mellitus",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNM29haUt2T2VUQmpfb191ZUFNRzllQ3NjbkJ3alFPUnVNVkstR05iSV84dlB2UVc3MlNJU1RibDFkLUUwc2xrY01Wc2JiNlUyX2l0MVM1bjQ3OUFWRUFTem1mZDFibEh6TC1iMW5fZDJjYWlCMU5BUWU1ek1vZ25hODBvTXd4SmlyRTlhRVo0SWNyV1B0UGJIczRQTVBiVDk4UEQ0TU9CREJEeWVkSTlMV2xn?oc=5",
-      "date": "2026-12-11",
-      "source": "FDA",
-      "names": [
-        "foundayo",
-        "orforglipron"
-      ],
-      "nameLabel": "Foundayo (orforglipron)",
-      "namesFrom": "FDA page"
-    },
-    {
-      "title": "FDA Approves First Treatment for Primary Pyruvate Dehydrogenase Complex Deficiency",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOT0FnSkVvdFhFbWhNSW5EVlQwczdPdjA3ZmhSd2E1UGpUMmxuUE5zN25VM1RlRlpINDFlWWtQMnJWVy1OX0xXQWdmS0F0bFRGOXk2Y3o2WXdDMGtkRWlJZ0JYdTNFRUZQOTh2WnlpVjlVLWxfaUp0SnFoVjJ6U2wwbnk3a0hzdTFkYXB1QlhPcXljYm9hN3F2dHVXQ1hxRGJmQ1MzRGktOVZTTEN6MEZCUE5SQVNheUJRSHNjb2F0cFc2UFNvaUFxYkN3?oc=5",
-      "date": "2026-12-11",
-      "source": "FDA",
-      "names": [
-        "dichloroacetate",
-        "kindosys"
-      ],
-      "namesFrom": "Drugs.com",
-      "nameLabel": "Kindosys (sodium dichloroacetate)"
-    },
-    {
       "title": "FDA Approves Lilly's Foundayo (orforglipron), a Once-Daily GLP-1 Pill, for Adults with Type 2 Diabetes",
       "url": "https://www.drugs.com/newdrugs/fda-approves-lilly-s-foundayo-orforglipron-once-daily-glp-1-pill-adults-type-2-diabetes-6959.html",
       "date": "2026-12-11",
@@ -190,22 +123,6 @@
       "names": [
         "foundayo",
         "orforglipron"
-      ]
-    },
-    {
-      "title": "FDA Approves First Generic Progesterone Vaginal Gel",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOb0ZuSVZKWUxlM3FZVkZBTFRkbmVuN0Jpc1pPTE1HdWQ3MTc3UHZYR1NGQlJKaGRBdzdMQ21kVDJxRWtQZ0tqd1d1UHUxbmx2X0dTcmlEYnpsbFNRSEtPX1hhQTF6TFpRTUZSdXd3UFpQUmVGT0VqZ3VmSTZhZmdmZWcxWlVnN1hDM01aYnppWWU5c19iRnlsdDNlZnU5SEFqNU5sUENuSQ?oc=5",
-      "date": "2026-12-10",
-      "source": "FDA",
-      "names": []
-    },
-    {
-      "title": "FDA approves teclistamab for relapsed or refractory multiple myeloma",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZ2l2dDE3cThhUENQVHJOYVBGLWoweWVNakhYR3pmSmJQTURJSHZ4ZlVRUHN3cHVMMXR2U2xaN3NXSzBRa00tTkdKcVFqNVBKUTZwaklNUW81UUhOd3dlZ29KYUdMbE95ZlhfMm00XzA4YjVlMnNyM1NfOWpoNHVGM0p2X3E4THJPMVdNYkZNNDROM1psX21aUm9ZcE9TaXBfSTV6NV9id1M1M00?oc=5",
-      "date": "2026-12-10",
-      "source": "FDA",
-      "names": [
-        "teclistamab"
       ]
     },
     {
@@ -264,6 +181,91 @@
         "aflibercept-cyyn",
         "eylea",
         "jyelei"
+      ]
+    },
+    {
+      "title": "FDA Approves Gomosdi (golimumab-akft), a Biosimilar to Simponi",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-gomosdi-golimumab-akft-biosimilar-simponi-6954.html",
+      "date": "2026-12-04",
+      "source": "Drugs.com",
+      "names": [
+        "golimumab",
+        "golimumab-akft",
+        "gomosdi",
+        "simponi"
+      ]
+    },
+    {
+      "title": "FDA Approves Gomosdi Vici (golimumab-akft), a Biosimilar to Simponi Aria",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-gomosdi-vici-golimumab-akft-biosimilar-simponi-aria-6958.html",
+      "date": "2026-12-04",
+      "source": "Drugs.com",
+      "names": [
+        "golimumab",
+        "golimumab-akft",
+        "gomosdi",
+        "simponi",
+        "vici"
+      ]
+    },
+    {
+      "title": "FDA Approves Genentech’s Gazyva for Systemic Lupus Erythematosus, the Most Common Form of Lupus",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-genentech-s-gazyva-systemic-lupus-erythematosus-most-common-lupus-6952.html",
+      "date": "2026-12-04",
+      "source": "Drugs.com",
+      "names": [
+        "gazyva",
+        "obinutuzumab"
+      ]
+    },
+    {
+      "title": "FDA Grants Accelerated Approval to Velexbru (tirabrutinib) for the Treatment of Primary Central Nervous System Lymphoma",
+      "url": "https://www.drugs.com/newdrugs/fda-grants-accelerated-approval-velexbru-tirabrutinib-primary-central-nervous-lymphoma-6951.html",
+      "date": "2026-12-03",
+      "source": "Drugs.com",
+      "names": [
+        "tirabrutinib",
+        "velexbru"
+      ]
+    },
+    {
+      "title": "Novo’s Ozempic Pill, the Only Oral GLP-1 Peptide for Adults with Type 2 Diabetes, Now FDA-Approved in a Higher 25 mg Dose",
+      "url": "https://www.drugs.com/newdrugs/novo-s-ozempic-pill-only-oral-glp-1-peptide-adults-type-2-diabetes-now-fda-approved-higher-25-mg-6950.html",
+      "date": "2026-12-03",
+      "source": "Drugs.com",
+      "names": [
+        "ozempic",
+        "semaglutide"
+      ]
+    },
+    {
+      "title": "FDA Approves Bacfenssi (doxycycline hyclate) Extended-Release Paste to Reduce the Occurrence of Surgical Site Infections in Patients Undergoing Colorectal Surgery",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-bacfenssi-doxycycline-hyclate-extended-release-paste-reduce-occurrence-surgical-site-6949.html",
+      "date": "2026-11-24",
+      "source": "Drugs.com",
+      "names": [
+        "bacfenssi",
+        "doxycycline"
+      ]
+    },
+    {
+      "title": "FDA Approves Ekitna (bezuclastinib) for Previously Treated Gastrointestinal Stromal Tumors",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-ekitna-bezuclastinib-previously-treated-gastrointestinal-stromal-tumors-6948.html",
+      "date": "2026-11-24",
+      "source": "Drugs.com",
+      "names": [
+        "bezuclastinib",
+        "ekitna"
+      ]
+    },
+    {
+      "title": "FDA Approves Welgemda (ribitol) for Individuals Living with Limb-Girdle Muscular Dystrophy Type 2I/R9",
+      "url": "https://www.drugs.com/newdrugs/fda-approves-welgemda-ribitol-individuals-living-limb-girdle-muscular-dystrophy-type-2i-r9-6947.html",
+      "date": "2026-11-23",
+      "source": "Drugs.com",
+      "names": [
+        "ribitol",
+        "welgemda"
       ]
     }
   ]
