@@ -1,6 +1,6 @@
 {
  "generated": "2027-01-02",
- "checkedAt": "2027-01-02T00:08:41Z",
+ "checkedAt": "2027-01-02T10:48:56Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -11,18 +11,40 @@
   "ecDecisionDays": 120
  },
  "summary": {
-  "total": 135,
-  "unresolved": 35,
+  "total": 134,
+  "unresolved": 33,
   "byStatus": {
-   "AWAITING_USPI": 19,
+   "AWAITING_USPI": 17,
    "AWAITING_EC_DECISION": 16,
    "AWAITING_SMPC": 0,
    "LABEL_AVAILABLE": 0,
-   "LABEL_VERIFIED": 100
+   "LABEL_VERIFIED": 101
   },
   "alerts": 5,
-  "transitions": [],
-  "closed": [],
+  "transitions": [
+   {
+    "id": "FDA:lohypto",
+    "drug": "Lohypto",
+    "from": "AWAITING_USPI",
+    "to": "LABEL_VERIFIED",
+    "note": "USPI verified: set ID 422ca7c1-05b7-4895-88cb-f6f4caa1d8db, label version 4 of 2026-12-30"
+   },
+   {
+    "id": "FDA:immgolis",
+    "drug": "Immgolis",
+    "from": "AWAITING_USPI",
+    "to": "LABEL_VERIFIED",
+    "note": "USPI verified: set ID 0f1d80ff-87a3-43e6-9b30-cad3c4221c89, label version 1 of 2026-06-20"
+   }
+  ],
+  "closed": [
+   {
+    "id": "FDA:immgolis",
+    "drug": "Immgolis",
+    "status": "LABEL_VERIFIED",
+    "why": "verified; approval older than 180 days — covered by the regular label corpus"
+   }
+  ],
   "retracted": []
  },
  "alerts": [
@@ -102,17 +124,47 @@
    "summary": "To treat hypertension in combination with other antihypertensive drugs in adults who are not adequately controlled on other drugs",
    "sponsor": "Mineralys Therapeutics Inc",
    "biosimilar": null,
-   "status": "AWAITING_USPI",
+   "status": "LABEL_VERIFIED",
    "firstSeen": "2026-12-21",
-   "statusSince": "2026-12-21",
+   "statusSince": "2027-01-02",
    "history": [
     {
      "date": "2026-12-21",
      "status": "AWAITING_USPI",
      "note": "entered the queue"
+    },
+    {
+     "date": "2027-01-02",
+     "status": "LABEL_VERIFIED",
+     "note": "USPI verified: set ID 422ca7c1-05b7-4895-88cb-f6f4caa1d8db, label version 4 of 2026-12-30"
     }
    ],
-   "lastChecked": "2027-01-02"
+   "lastChecked": "2027-01-02",
+   "checks": {
+    "applicationMatch": true,
+    "nameMatch": true,
+    "nameBasis": "brand",
+    "indicationsPresent": true,
+    "prescription": false,
+    "harmonised": true
+   },
+   "label": {
+    "setId": "422ca7c1-05b7-4895-88cb-f6f4caa1d8db",
+    "splId": "e3dabc71-7425-49e0-9fa5-0c6fb67384d8",
+    "effective": "2026-12-30",
+    "version": "4",
+    "detected": "2027-01-02",
+    "retrieved": "2027-01-02",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=422ca7c1-05b7-4895-88cb-f6f4caa1d8db",
+    "source": "DailyMed SPL (US Prescribing Information; not yet served by openFDA)",
+    "usBrand": "LOHYPTO",
+    "usGeneric": "lorundrostat",
+    "applicationNumber": "NDA221027",
+    "harmonised": false,
+    "sha256": "dcb976b0de29b770f4e00cce2d68a0d326bbfa64e62c7d40b1ba2998087bbd79",
+    "indications": "1 INDICATIONS AND USAGE LOHYPTO, in combination with other antihypertensive drugs, is indicated for the treatment of hypertension to lower blood pressure in adults who are not adequately controlled on other drugs. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes. There are no controlled trials demonstrating risk reduction of these events with LOHYPTO. Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve their blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the American College of Cardiology/American Heart Association (ACC/AHA). Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly. Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressure, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal. LOHYPTO is an aldosterone synthase inhibitor indicated for the treatment of hypertension in combination with other antihypertensive drugs, to lower blood pressure in adults who are not adequately controlled on other drugs. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. ( 1 )",
+    "note": "label read from DailyMed; openFDA does not serve this SPL yet"
+   }
   },
   {
    "id": "FDA:glemway",
@@ -3510,42 +3562,6 @@
    ],
    "lastChecked": "2026-11-25",
    "alert": "no US prescribing information at openFDA or DailyMed 218 days after approval"
-  },
-  {
-   "id": "FDA:immgolis",
-   "jurisdiction": "FDA",
-   "drug": "Immgolis",
-   "inn": "golimumab-sldi",
-   "applicationNumber": "BLA761452",
-   "approvalDate": "2026-05-15",
-   "sources": [
-    "drugsfda"
-   ],
-   "summary": null,
-   "sponsor": "Accord Biopharma Inc.",
-   "status": "AWAITING_USPI",
-   "firstSeen": "2026-10-18",
-   "statusSince": "2026-11-17",
-   "history": [
-    {
-     "date": "2026-10-18",
-     "status": "AWAITING_USPI",
-     "note": "entered the queue"
-    },
-    {
-     "date": "2026-10-26",
-     "status": "LABEL_AVAILABLE",
-     "note": "label record found at openFDA but failed validation: applicationMatch, prescription"
-    },
-    {
-     "date": "2026-11-17",
-     "status": "AWAITING_USPI",
-     "note": "no label record of this product at openFDA / DailyMed (the one found earlier is gone or belongs to another product)"
-    }
-   ],
-   "lastChecked": "2026-11-10",
-   "biosimilar": true,
-   "note": "biosimilar: no SPL at openFDA or DailyMed 232 days after approval — expected until commercial launch"
   },
   {
    "id": "FDA:ennumo",
