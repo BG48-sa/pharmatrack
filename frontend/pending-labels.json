@@ -1,6 +1,6 @@
 {
  "generated": "2027-01-02",
- "checkedAt": "2027-01-02T10:48:56Z",
+ "checkedAt": "2027-01-02T15:52:29Z",
  "version": 1,
  "probe": true,
  "windowDays": 180,
@@ -20,34 +20,19 @@
    "LABEL_AVAILABLE": 0,
    "LABEL_VERIFIED": 101
   },
-  "alerts": 5,
-  "transitions": [
-   {
-    "id": "FDA:lohypto",
-    "drug": "Lohypto",
-    "from": "AWAITING_USPI",
-    "to": "LABEL_VERIFIED",
-    "note": "USPI verified: set ID 422ca7c1-05b7-4895-88cb-f6f4caa1d8db, label version 4 of 2026-12-30"
-   },
-   {
-    "id": "FDA:immgolis",
-    "drug": "Immgolis",
-    "from": "AWAITING_USPI",
-    "to": "LABEL_VERIFIED",
-    "note": "USPI verified: set ID 0f1d80ff-87a3-43e6-9b30-cad3c4221c89, label version 1 of 2026-06-20"
-   }
-  ],
-  "closed": [
-   {
-    "id": "FDA:immgolis",
-    "drug": "Immgolis",
-    "status": "LABEL_VERIFIED",
-    "why": "verified; approval older than 180 days — covered by the regular label corpus"
-   }
-  ],
+  "alerts": 6,
+  "transitions": [],
+  "closed": [],
   "retracted": []
  },
  "alerts": [
+  {
+   "id": "FDA:lohypto",
+   "drug": "Lohypto",
+   "jurisdiction": "FDA",
+   "status": "LABEL_VERIFIED",
+   "message": "openFDA no longer returns the verified label — check DailyMed"
+  },
   {
    "id": "FDA:pebrilzo",
    "drug": "Pebrilzo",
@@ -164,7 +149,8 @@
     "sha256": "dcb976b0de29b770f4e00cce2d68a0d326bbfa64e62c7d40b1ba2998087bbd79",
     "indications": "1 INDICATIONS AND USAGE LOHYPTO, in combination with other antihypertensive drugs, is indicated for the treatment of hypertension to lower blood pressure in adults who are not adequately controlled on other drugs. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes. There are no controlled trials demonstrating risk reduction of these events with LOHYPTO. Control of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve their blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the American College of Cardiology/American Heart Association (ACC/AHA). Numerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly. Elevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressure, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal. LOHYPTO is an aldosterone synthase inhibitor indicated for the treatment of hypertension in combination with other antihypertensive drugs, to lower blood pressure in adults who are not adequately controlled on other drugs. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. ( 1 )",
     "note": "label read from DailyMed; openFDA does not serve this SPL yet"
-   }
+   },
+   "alert": "openFDA no longer returns the verified label — check DailyMed"
   },
   {
    "id": "FDA:glemway",
